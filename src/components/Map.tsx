@@ -155,9 +155,12 @@ function MarkerLayer({
       all.filter((a) => distanceKm(hall, a) <= START_RADIUS_KM)
     );
     const clickListener = map.addListener("click", onBackgroundClick);
+    // När kartan rör sig ligger pekaren inte längre över samma nål.
+    const moveListener = map.addListener("bounds_changed", () => setHover(null));
 
     return () => {
       clickListener.remove();
+      moveListener.remove();
       clusterer.clearMarkers();
       clusterer.setMap(null);
       markers.forEach((m) => {
@@ -170,16 +173,23 @@ function MarkerLayer({
     };
   }, [map, all, onSelectArtist, onBackgroundClick]);
 
-  // Urvalet. Den valda nålen hålls utanför klungorna så att den alltid syns.
+  // Urvalet. Den valda nålen och rundans stopp hålls utanför klungorna så att de alltid syns.
   useEffect(() => {
     const clusterer = clustererRef.current;
     if (!map || !clusterer) return;
     const markers = markersRef.current;
-    const visible = artists.flatMap((a) => (a.id === selectedId ? [] : (markers.get(a.id) ?? [])));
+    const loose = new Set(route?.map((a) => a.id));
+    if (selectedId !== undefined) loose.add(selectedId);
+    const shown = new Set(artists.map((a) => a.id));
+    const clustered = artists.flatMap((a) => (loose.has(a.id) ? [] : (markers.get(a.id) ?? [])));
     clusterer.clearMarkers(true);
-    clusterer.addMarkers(visible);
-    if (selectedId !== undefined) markers.get(selectedId)?.setMap(map);
-  }, [map, all, artists, selectedId]);
+    clusterer.addMarkers(clustered);
+    markers.forEach((marker, id) => {
+      if (loose.has(id)) marker.setMap(map);
+      // En nål som varken är med i urvalet eller ska visas för sig tas bort från kartan.
+      else if (!shown.has(id)) marker.setMap(null);
+    });
+  }, [map, all, artists, selectedId, route]);
 
   // Utseendet: bara de nålar som faktiskt bytt läge ritas om.
   useEffect(() => {
