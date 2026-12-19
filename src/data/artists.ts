@@ -32,8 +32,10 @@ export const artists: Artist[] = [
     technique: "Måleri, teckning, objekt",
     oskgUrl: "https://oskg.se/jan-bertil-andersson/",
     image: {
-      w: 1219,
-      h: 1400
+      w: 836,
+      h: 960,
+      tint: "#564128",
+      blur: "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBQCdASoRABQAPt1mrFEopSQiqAgBEBuJZAB4BcKAB4//hwY35X72msiaX3/nffIpjNoAAP7qSd9uR+c8SMNEefEgP4AVBrSXG/G4NIyWKTg3UMTV/Z4Xz19xHFfVx1h65ajekbm5oLXaa+BWhDN1zmcS/kNIELvNCNfYYT2BHD9APSst7oK7V4aa39LF2oIPjlSjlCPlncW7RIxQvFLWglL43uVXNbh4E+lkv3A6HgRHQNYrRhiz1kBJ5boAAAA="
     }
   },
   {
@@ -51,8 +53,10 @@ export const artists: Artist[] = [
     technique: "Glas, skulptur, installation",
     oskgUrl: "https://oskg.se/elisabeth-ahlqvist/",
     image: {
-      w: 1400,
-      h: 1050
+      w: 960,
+      h: 720,
+      tint: "#74615e",
+      blur: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJZACdAB9sxme9vExKVy9LXIAA/n5R9hHi20V7Ko7YfTjuGN49PiXHkW3M2/F+TcXZp8C+3TvVHIrY9M4odz1PyNI8O/NaITtUQNmqmZPCtD7GD/EjU3ClpROZAwF4NarTrsfTUDRcwC8Ru0GlO3hWcSp6I8iT/Lu+rA44ndNs7tUl58ryrfm0BdhRrtKwaPQAAA=="
     }
   },
   {
@@ -69,8 +73,10 @@ export const artists: Artist[] = [
     technique: "Måleri, skulptur",
     oskgUrl: "https://oskg.se/ake-carlstrom/",
     image: {
-      w: 1299,
-      h: 1400
+      w: 891,
+      h: 960,
+      tint: "#7c817b",
+      blur: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoTABQAPt1mq1EopSOiqAgBEBuJQBXHj28Mgd7P5aeS/GygoLXOInIaKAD+YW9QsY9yyrRpI0m2/e5/ylV2MNs/eGOJaqBreyG19of8uhfGbieAMc9fEmtLtlRYhwpkN5RU6jsFwSVbcS+BttsGUeur2yJCQ/Pm4STIOOTJlrtCTu0Z7VyuI0eFXl/5PNfRk5Tchaw7IjSqNtfkBvApSwH4UdwAAA=="
     }
   },
   {
@@ -87,8 +93,10 @@ export const artists: Artist[] = [
     technique: "Keramik",
     oskgUrl: "https://oskg.se/thomas-alexanderson/",
     image: {
-      w: 1224,
-      h: 1400
+      w: 840,
+      h: 960,
+      tint: "#8e9295",
+      blur: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoRABQAPt1mq1EopSOiqAgBEBuJZwAALc/z1WJdaHY5IiDgAAD+0yt3fRmVq0Bh+Zgv7xYRRfFUNw25YrjhNrIvJDWT6NHjdj0NU+o+DgKGzDW6/f7pWiN3/R2ntrezGSgBxtBmwfbxmCwLS6LNc0feybTw4PCu+rxybyiAAAA="
     }
   },
   {
@@ -107,8 +115,10 @@ export const artists: Artist[] = [
     technique: "Måleri, grafik",
     oskgUrl: "https://oskg.se/kit-alexi/",
     image: {
-      w: 1400,
-      h: 1327
+      w: 960,
+      h: 910,
+      tint: "#85382d",
+      blur: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBQCdASoUABMAPt1iqU+opSOjKAqpEBuJaACsLz57NxDwIVmoXywgb1My/H0yR+3DqGAAAP29nbi3oTW+ZAiBgDx/bh43LtrZLM3wD5d6P3XV8ZZaD21yPx92RdKua7INHmJgMZHqr+z5IT7ROpZWfsVHvflUoEAAAA=="
     }
   },
   {
@@ -125,8 +135,10 @@ export const artists: Artist[] = [
     technique: "Skulptur, måleri, installation",
     oskgUrl: "https://oskg.se/bertil-arkrans/",
     image: {
-      w: 1063,
-      h: 1400
+      w: 729,
+      h: 960,
+      tint: "#505755",
+      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoPABQAPt1apkyopSOiMAgBEBuJYwCdABko3+IHt1+fcCsAAP6CEF63oGQnAgm10JLFbd/7/Uary7WKcg4bWRbDHnRIjZFV1dx6ozprWw22+vqglM/h1trM6GE5PsR5AAA="
     }
   },
   {
@@ -141,8 +153,10 @@ export const artists: Artist[] = [
     technique: "Måleri, grafik",
     oskgUrl: "https://oskg.se/karin-bengtsson/",
     image: {
-      w: 1400,
-      h: 1366
+      w: 960,
+      h: 937,
+      tint: "#453b40",
+      blur: "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoUABQAPt1orVEopaQiqAgBEBuJZxwADcLxN2dimjNDi5JOdYlWCAAA/uNZV6HFq0Eh2D8gN2yaaNqWvv27atD1b8bEG5MYRhy9j9Vkkm7DXotXFi3l9Mhx9t4jjoetLf1aaPYrnq6EeWQTAVSWZAeonSW/sgXJ46BWqAAA"
     }
   },
   {
@@ -162,7 +176,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/anna-agger/",
     image: {
       w: 680,
-      h: 805
+      h: 805,
+      tint: "#9d9a8a",
+      blur: "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoRABQAPt1kqE+opSOiKAqpEBuJYwC+SAuiQlkYuzq3oMPkrV0nAADNEDI55xOF9W1uERshXunqBpI2L+flebNUhMfFj7+veDNdaDz5tEqreoTDKIGZQrQFjJ24AAAA",
+      small: true
     }
   },
   {
@@ -179,8 +196,10 @@ export const artists: Artist[] = [
     technique: "Grafik, måleri, skulptur",
     oskgUrl: "https://oskg.se/hakan-berg/",
     image: {
-      w: 1061,
-      h: 1400
+      w: 727,
+      h: 960,
+      tint: "#cccfda",
+      blur: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQAwCdASoPABQAPt1cp0yopSOiMAgBEBuJYwCw7CHfBraHEAD+9M5GHtpXEhWW2KoVU72XU5iRKNlNINLP58q8vr9v37xvz9D89ucLg6vwQQhZYAA="
     }
   },
   {
@@ -196,8 +215,10 @@ export const artists: Artist[] = [
     technique: "Kollage, teckning, fotografi",
     oskgUrl: "https://oskg.se/martin-klein/",
     image: {
-      w: 990,
-      h: 1400
+      w: 679,
+      h: 960,
+      tint: "#897167",
+      blur: "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBACdASoOABQAPt1apkyopSOiMAgBEBuJQBOmUAS2Qt7yd5jtVLrEU5GUAAD0bGsACTrTxxHAzXqWurPQTdwrZuiDUT/hmqflyuYaG3qoJOlrW1T9gAJNqLJYiDg4HsgylSUT/W8w8z2ldoYO2MxLpQzsS8LL/03Guniv9zCoM1+KsSgzhjolJQEN6vXsrLCj80nVVpuACAqKaLVPLds7JwAAAA=="
     }
   },
   {
@@ -214,8 +235,10 @@ export const artists: Artist[] = [
     technique: "Kollage, textil",
     oskgUrl: "https://oskg.se/sara-klein/",
     image: {
-      w: 1107,
-      h: 1400
+      w: 759,
+      h: 960,
+      tint: "#b5afa0",
+      blur: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoQABQAPt1apkyopSOiMAgBEBuJQBOioACn1GV4eTzpP4ksDUrbjsAA/OM+sO9b/2W0QujnDFov9Tu9XK/Ns6Alv6uSg1L9PODtj/FuiAlXPu9x1O1Kp75VSSlSYV1vdj6USc6XV9uVFpFUgm0ZTvvZeb7lOayZcOSvCOHP7FyfFnyocQykTPpRNJ1c2R/g9ggAAA=="
     }
   },
   {
@@ -232,8 +255,10 @@ export const artists: Artist[] = [
     technique: "Keramik",
     oskgUrl: "https://oskg.se/elisabeth-palm/",
     image: {
-      w: 1225,
-      h: 1216
+      w: 960,
+      h: 953,
+      tint: "#8d6563",
+      blur: "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBQCdASoUABQAPt1mq1EopSOiqAgBEBuJaACsMvUtQCPz5LJD36kH+0U98ku//HWyINIZxAD+tCVFcwoSn7o7Dq4CaPHr79eCLVGDVuLl6Gz8XOpOsbZZvgSKNXs29WMOHsMDiFGnqTs3mUKW0PUEb320OXC59dRDxga388RKdBIduTqFmMmfQLryZpahRDYtgCfZpADUpLkiAp1E9fT4wMka+7TNeIn8AAAA"
     }
   },
   {
@@ -250,8 +275,10 @@ export const artists: Artist[] = [
     technique: "Keramik",
     oskgUrl: "https://oskg.se/maria-brusewitz/",
     image: {
-      w: 1341,
-      h: 1006
+      w: 960,
+      h: 720,
+      tint: "#787956",
+      blur: "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoUAA8APt1apkyopSOiMAgBEBuJQBOmUABlfVRcCI2s2sPy5W3IAPzYqzoPjMyfiP0VUtyGO/GeLYpZy87ww7Zi7yH3WwoGyE6ebvYc0EVgmBGDER5IZqNJu1QKt7hTsb6v6DlB0Td1sbE5ABmKpcQ6qQLA7kzjXhCvDqW/FDRIgJjn5t+jhpXCTX04SxAD0QBINYxiLSuInSAA"
     }
   },
   {
@@ -270,8 +297,10 @@ export const artists: Artist[] = [
     technique: "Textil",
     oskgUrl: "https://oskg.se/maria-blombarg/",
     image: {
-      w: 1400,
-      h: 1052
+      w: 960,
+      h: 722,
+      tint: "#958c7e",
+      blur: "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAA8APt1apkyopSOiMAgBEBuJYwAANUqk+Le+jIilRADh1sttYnWRcujKI94JrIAa6JcrnSPmfkR2kyWnfVBI7J6jqggMFTu+eSvFNV05FSmYlwQTNH4zUPmwoxeAExjxplqAAAA="
     }
   },
   {
@@ -287,8 +316,10 @@ export const artists: Artist[] = [
     technique: "Måleri, blandteknik",
     oskgUrl: "https://oskg.se/hakan-blomkvist/",
     image: {
-      w: 1400,
-      h: 1062
+      w: 960,
+      h: 728,
+      tint: "#bdb6af",
+      blur: "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoUAA8APt1cp0yopSOiMAgBEBuJQBadA8vzx/s6OIwpRdAA/rO9tPaq2vsREMrpKQb/76Q3WjekA8Pp25AQhg53ki1kAzGxKNS3gxuiMCvLUWppF4TIhKHB5yd+2u51xkjN17VM/MVUuAAA"
     }
   },
   {
@@ -305,8 +336,10 @@ export const artists: Artist[] = [
     technique: "Skulptur, teckning",
     oskgUrl: "https://oskg.se/ralf-borselius/",
     image: {
-      w: 1186,
-      h: 1400
+      w: 813,
+      h: 960,
+      tint: "#918b7c",
+      blur: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwBACdASoRABQAPt1orFEopaQiqAgBEBuJZQC7ABELaKVI65zsfmCfzPc4qi04fGAA/qxDN4l/lSsuqrVKexIDbBIGote3VBnu3dVHwDkhYd9k9wnNTJ2u7uVMY2Q8oHreKCT/fSTWkjHUyePVR6bEJIiFGEcBtmgAAA=="
     }
   },
   {
@@ -324,7 +357,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/maria-borjesson/",
     image: {
       w: 480,
-      h: 640
+      h: 640,
+      tint: "#a29889",
+      blur: "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoPABQAPt1apkyopSOiMAgBEBuJZQCdABozzD/JHpZJHZOgAP7TrH1exsKnITboGC4PBrDesumYqIb6D5Iycvm578Uolkni9NRRrzsw/gFwzbzMf+dlyo/IFH76Qnr766XpcWicDpbFFDBTKACMSkAA",
+      small: true
     }
   },
   {
@@ -341,8 +377,10 @@ export const artists: Artist[] = [
     technique: "Textil, bivax",
     oskgUrl: "https://oskg.se/iris-van-hees/",
     image: {
-      w: 1400,
-      h: 1347
+      w: 960,
+      h: 924,
+      tint: "#917b64",
+      blur: "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQBACdASoUABMAPt1ipU8opaMiKA1REBuJQBYj4TgjfRXy6cSHompZsvUeLOF6AAD9S+11KRMMS67w4jH4hiUdyQRJNdluGk5aaslV6salu3mbFa2n2Nw4iYqzMcpZ0w/lIbul3ZUd12JSiourt6/zrx7/RVuR5VzSfbCkdgE7HAAA"
     }
   },
   {
@@ -358,7 +396,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/jan-dahlgren/",
     image: {
       w: 709,
-      h: 889
+      h: 889,
+      tint: "#c7c6c3",
+      blur: "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoQABQAPt1apkyopSOiMAgBEBuJaQAAXdFiEE8GjT6/tU7wAP7WswKOwDLAi9qLV0TiexUwbtU2YN0fmptcMi86PYDHS5DomDuuLtdcTSW7P5Morfb5plL4vPIJUtefRZ8pMi9/19XHFii/r2OAAA==",
+      small: true
     }
   },
   {
@@ -376,8 +417,10 @@ export const artists: Artist[] = [
     technique: "Fotografi",
     oskgUrl: "https://oskg.se/gabriella-dahlman/",
     image: {
-      w: 1400,
-      h: 980
+      w: 960,
+      h: 672,
+      tint: "#253b33",
+      blur: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABwBACdASoUAA4APt1cp0yopSOiMAgBEBuJYwCsMoR4GCf+2d4jkmTd/3RyugD+0N0ojnyIJKiYCOzYg/ixQ52a1/RppAHrkhj2aWkVGlQXbuCmQPQAAA=="
     }
   },
   {
@@ -396,8 +439,10 @@ export const artists: Artist[] = [
     technique: "Skulptur",
     oskgUrl: "https://oskg.se/sven-ake-ekberg/",
     image: {
-      w: 1261,
-      h: 1400
+      w: 865,
+      h: 960,
+      tint: "#cececb",
+      blur: "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoSABQAPt1eqE6opKOiMBgIARAbiWUAygAQqmh2jwENtcdfoAD+6nrU39ALZDXsnaGxC2iQduhMep0ondd8J4Lxnxo0XQJGIZ/yhxYqrgMzogeNzcvtyl/mTW6mPKN1MJHgWg7UCIDMuyms7oqEdnsT9ZMigAAA"
     }
   },
   {
@@ -413,8 +458,10 @@ export const artists: Artist[] = [
     technique: "Måleri, grafik, emalj",
     oskgUrl: "https://oskg.se/eddie-tjeno-ericsson/",
     image: {
-      w: 1400,
-      h: 1249
+      w: 960,
+      h: 856,
+      tint: "#9f8676",
+      blur: "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoUABIAPt1mq1EopSOiqAgBEBuJZACdM1julBvr9gKTV0T/+HTmKNVd7xqz/jAA+3JLZTLergUF64RzPHkmT/uX9+nuX2miBTdEZJQt9NI+O/Xh1915ah8DYcmzX3BIbwkJq/lGWFq7bwr4nrO1t6ooxCp9GXY4yoxMW7JxS4GLKTRsaYO+HZtf89z/msfJ5u0TyiZlfeHr9mKhsOjl+Xn8WMF8vFhHCIgR1eAIxjaAAA=="
     }
   },
   {
@@ -430,8 +477,10 @@ export const artists: Artist[] = [
     technique: "Måleri, blandteknik",
     oskgUrl: "https://oskg.se/kerstin-eriksson/",
     image: {
-      w: 1313,
-      h: 1198
+      w: 960,
+      h: 876,
+      tint: "#8da498",
+      blur: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBQCdASoUABIAPt1mq1EopSOiqAgBEBuJQBWEFWk/wD0JZ+eVodABtiEYTc3hYkOBAAD+xob6X+J2D7K7ZWsmhqyZaq5ssg4Jx+38DBce23qod2dcID8bBhmKaXjgj85x77Hjcoyxk7DydL7tW2f8wcdMo1T0KlDJTOziLc8VCjMZNJ/x19wctQmiUYsg+8uBjufz0p4+hJk/qarirmkFH8ivJgAHyAAAAA=="
     }
   },
   {
@@ -450,8 +499,10 @@ export const artists: Artist[] = [
     technique: "Textil, glas, holografiskt digitalprint",
     oskgUrl: "https://oskg.se/margareta-forslund/",
     image: {
-      w: 921,
-      h: 1027
+      w: 861,
+      h: 960,
+      tint: "#0bcf4a",
+      blur: "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoSABQAPt1iqk8opaOiKAqpEBuJZAC/OA0jjilCi6bnrZRTMr4nlYAA90Tp6EmQw1KaS60YKoL8IbupK/h3c3XrW//IMf2B/6GttpMVTd63Yw5+nMzYjMoOS2mAEePKmfbSFPKZ/ShkHUBfJTMAAA=="
     }
   },
   {
@@ -469,7 +520,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/elna-karin-helgesson/",
     image: {
       w: 423,
-      h: 444
+      h: 444,
+      tint: "#726f5b",
+      blur: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBQCdASoTABQAPt1mqlCopSOiqAgBEBuJZgCxJUE50APmXdDysC/J7gvo3k9xSMOPpyAA2SYbcSXgx4rEzyYAu6U0cqoL2zVVwc7R9HG+PAWgvn/EnYHVf0pAnLBcl7ZbQPJDq74xkRA4T4jsjNtId9y3dsqyq/ktIEywSp0ZSYjDzfiheuOasB12B2AA",
+      small: true
     }
   },
   {
@@ -486,7 +540,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/maria-hillfon/",
     image: {
       w: 202,
-      h: 320
+      h: 320,
+      tint: "#80826a",
+      blur: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoNABQAPt1cpkyopSOiMAgBEBuJZACdLwAAyQbqBVEAAP0RsekQRqgUiqNUB6i+MCJ3j4Tgsz2gl1LkLYkMB5JXelvC0mRgAAA=",
+      small: true
     }
   },
   {
@@ -501,8 +558,10 @@ export const artists: Artist[] = [
     lng: 14.1667,
     oskgUrl: "https://oskg.se/jan-erik-holst/",
     image: {
-      w: 1400,
-      h: 1050
+      w: 960,
+      h: 720,
+      tint: "#877560",
+      blur: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJZgCdMoADf35BxvLSoEFqGOAA/CAPZWCiEkmVyLv+7qGoxH1hdtu/PpqsTp99Fa7oPiYHiqZVeLKcG0na8Cu3m+w3411B5ZPlkwkMQeiSzUXmueQu8iwyddzynFRQcxJlYfCFaEZ247poAAA="
     }
   },
   {
@@ -518,8 +577,10 @@ export const artists: Artist[] = [
     technique: "Masker",
     oskgUrl: "https://oskg.se/eva-harstedt/",
     image: {
-      w: 1255,
-      h: 1400
+      w: 861,
+      h: 960,
+      tint: "#bfae9f",
+      blur: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBACdASoSABQAPt1gp04opaMiKA1REBuJQBhQAjFJ4EisL60vGpu5U89XquwA/uiiSqby2cEe2ih2/q36hFXobs3RWJTu1sVOf5sT3G2bDqr2T/6TLu02+rO9tbLaEWMTL4574T2jsdtyt4dJkw2OoQgyFv+IzuZYMvhSvuEJvzPOAAzM2T3upag3yhSxF3W5xQELzyk8E0AA"
     }
   },
   {
@@ -536,8 +597,10 @@ export const artists: Artist[] = [
     technique: "Akvarell",
     oskgUrl: "https://oskg.se/hasse-karlsson/",
     image: {
-      w: 1400,
-      h: 815
+      w: 960,
+      h: 559,
+      tint: "#7a889d",
+      blur: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQBACdASoUAAwAPt1cpkyopSOiMAgBEBuJYwCw7CHetzBgDWQmOMLADLfwAP6vDoqfkeP8DuR1NNjDgJll/W+ZKMuwhu4vp4KmRjd/8YvrDkfWU00Nd/queKoAAA=="
     }
   },
   {
@@ -554,8 +617,10 @@ export const artists: Artist[] = [
     technique: "Måleri",
     oskgUrl: "https://oskg.se/ia-karlsson/",
     image: {
-      w: 1272,
-      h: 1280
+      w: 954,
+      h: 960,
+      tint: "#d68c1a",
+      blur: "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASoUABQAPt1eqE2opSQiKA1REBuJaACdMt686BLJkWVhK0lv8J1wqWeHtZJiZAAA+do4gGaqHGAlsrfpRqbB/KlYydlcpYA/tSqFXNujshcYGwK6vfbrqYHyDG7Q/CQJw7gKOFjFUTtwTx9+8cGkjzrG0vdJPkFM7raDwAAA"
     }
   },
   {
@@ -571,8 +636,10 @@ export const artists: Artist[] = [
     technique: "Blandteknik, bild på form, ristningar på ägg, emalj",
     oskgUrl: "https://oskg.se/maria-lancing/",
     image: {
-      w: 1050,
-      h: 1400
+      w: 720,
+      h: 960,
+      tint: "#8f8b86",
+      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoPABQAPt1apkyopSOiMAgBEBuJZwDE2CIJKW4Tg0A7GAAA/uHs5PeOAWfKlYytSqtJ1fdWEAtSlgWRXGJWFJ+S+j37sBYFfRQk7ZUnnHnd1ELtK57llC2voB5GhfQUAAA="
     }
   },
   {
@@ -589,8 +656,10 @@ export const artists: Artist[] = [
     technique: "Skulptur, teckning, glas",
     oskgUrl: "https://oskg.se/jonas-larsen/",
     image: {
-      w: 1400,
-      h: 899
+      w: 960,
+      h: 616,
+      tint: "#665e4e",
+      blur: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQAwCdASoUAA0APt1apkyopSOiMAgBEBuJYgCdABdeKJZhSLgr2QAA/r9ev/A23IbbySSjctHCZL6XhqJc6va/ewyTa2QwWdvuHQoywiaqaD/BBPScuCD3cQ/AwTE75D5VgeS9eYczvYKl6deJ9/ew65F8pRDXlfw5CwH/ZQAAAA=="
     }
   },
   {
@@ -608,8 +677,10 @@ export const artists: Artist[] = [
     technique: "Grafik, teckning, kollage",
     oskgUrl: "https://oskg.se/ann-margret-malmqist/",
     image: {
-      w: 967,
-      h: 1400
+      w: 663,
+      h: 960,
+      tint: "#84807c",
+      blur: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoOABQAPt1apkyopSOiMAgBEBuJZwDKABnGw2uOvoE69TKAAP3NUWUQ4NP14PRxSW3iccYoYjAnY+WsJopJ7rR1xSa5mur2J1twc7WFGdX8J6VkvoAAAA=="
     }
   },
   {
@@ -628,8 +699,10 @@ export const artists: Artist[] = [
     technique: "Textil, tovning",
     oskgUrl: "https://oskg.se/ann-louise-mansson/",
     image: {
-      w: 1339,
-      h: 1400
+      w: 918,
+      h: 960,
+      tint: "#ae9395",
+      blur: "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoTABQAPt1gpk6opaMiKA1REBuJQBkasYxOJK5VPqG54XOiBfJbOxGMklAAAP7UrFyaxRof/ZwX5NbNKzOUjplg6hbErOE27Tn0MROIzxgQPz8d71XrD1pjP9VNOEKjTvLdfiHUnx+9Bv63jV4VRmlxESRJOi8mVjTyt764R910A0MrZrBiYGLVBFrP4Z/tznz3s6by+VHbMBIAAAA="
     }
   },
   {
@@ -648,8 +721,10 @@ export const artists: Artist[] = [
     technique: "Blandteknik",
     oskgUrl: "https://oskg.se/charlotte-elm-ravn/",
     image: {
-      w: 1400,
-      h: 1400
+      w: 960,
+      h: 960,
+      tint: "#836949",
+      blur: "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBACdASoUABQAPt1mq1CopSOiqAgBEBuJQBdgMZZHfDqKzG9D01CMdmzKWAAA/sFThts8hldGlMvcgG+HG0daCOjGO55NXQ5fQyWbYlEFFn5D2nDO1HaZ+NIXPwvim2sXRZPzafkPX7J0ZtRvgoGEIEPM1mbN0GXLkRmmbjsiiG8Qsp+5s/+UuazY+MM1dDxMiO7UxEpyFDCh5O99tCbEh1TQyvz16J7tPgAA"
     }
   },
   {
@@ -664,8 +739,10 @@ export const artists: Artist[] = [
     technique: "Blandteknik",
     oskgUrl: "https://oskg.se/lena-pettersson/",
     image: {
-      w: 721,
-      h: 984
+      w: 703,
+      h: 960,
+      tint: "#9f9388",
+      blur: "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoPABQAPt1cpkyopSOiMAgBEBuJZQCsACFw0k4ZGc7B4uLbYAD+8dAz/LatSeAI+E8bOg0cp1oxojwnC8lFLOwHX4QlORoG/Uz1l3oyfJthiR0SvUVGDKqllsD+uZONT6jZI9C766OxNBEGKC3gAA=="
     }
   },
   {
@@ -684,8 +761,10 @@ export const artists: Artist[] = [
     technique: "Glas",
     oskgUrl: "https://oskg.se/jonas-rooth/",
     image: {
-      w: 1400,
-      h: 1400
+      w: 960,
+      h: 960,
+      tint: "#e1e1df",
+      blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoUABQAPt1irE8opaSjKAqpEBuJZQDE2BEuZ6XI2josn/qoToAA/vN/EYvuU/54GSHB9T9CUQVjTaLYOlQ6XbZhdJkikTqJwRmYHFh+VNVPRUqCLfQIc5ISmFCLhyyTjS1yVcN2JgTrdXaSAAA="
     }
   },
   {
@@ -704,8 +783,10 @@ export const artists: Artist[] = [
     technique: "Måleri",
     oskgUrl: "https://oskg.se/fredrik-jensner/",
     image: {
-      w: 999,
-      h: 1400
+      w: 685,
+      h: 960,
+      tint: "#5d4927",
+      blur: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoOABQAPt1apkyopSOiMAgBEBuJbACdABjdlxJhBlt5sBrgAAD+3U8Rv6f2O3cu5BwDmxvnLm9gAcN1FvzQy6b+15kbnUJzdrXXSdolnxUXq2KwK3PKRsznqwjJC3c+Ok/NR4PIZgHJ36IGDvYzKc3VtR7wkWi0FivCas2OTuaShZ0Q7mRhMcAA"
     }
   },
   {
@@ -721,8 +802,10 @@ export const artists: Artist[] = [
     technique: "Måleri, grafik, emalj",
     oskgUrl: "https://oskg.se/my-svennberg/",
     image: {
-      w: 787,
-      h: 1400
+      w: 540,
+      h: 960,
+      tint: "#5e847c",
+      blur: "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoLABQAPt1cpkyopSOiMAgBEBuJbACdMoR4PoM4ABNL5E0FLbRAAMw1zeJ3Vxsbxyfq5Aa8agtYjCbT36YOEiHRZXojJv8b8m5kI8ov7nr/x1hcY3oteCw0wDkxrh5LknPYeugRPb6IeNt7oFIb7/5vuL+Q3XQgkAtwyi8qlsLgAAAA"
     }
   },
   {
@@ -740,8 +823,10 @@ export const artists: Artist[] = [
     technique: "Silver, bilder",
     oskgUrl: "https://oskg.se/lisa-tofft/",
     image: {
-      w: 1113,
-      h: 1400
+      w: 763,
+      h: 960,
+      tint: "#cdc1ae",
+      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoQABQAPt1apkyopSOiMAgBEBuJZQCw7Bui8Ienk9pCLuAA/uqW9SAxppx+BHD45EFg++yFeN61AnsSOFJq5Hz7s2G1oISaaj+Ieenz0pGSNyd6yro7vFaaGGITYYgAAAA="
     }
   },
   {
@@ -760,8 +845,10 @@ export const artists: Artist[] = [
     technique: "Keramik, raku",
     oskgUrl: "https://oskg.se/eva-troedson/",
     image: {
-      w: 1050,
-      h: 1400
+      w: 720,
+      h: 960,
+      tint: "#998048",
+      blur: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoPABQAPt1apkyopSOiMAgBEBuJbACdMoR3ABsSJ39EGhYimKmgAPjhs07xNCCpjJPThD9oSHB58Ktogg5+m/srXM9X6RL6XVaqMZOTJn47cPKffjP7KBawchiuzYrgY73C++nSzWKFQjxORDH3tu6YjVx8aan23/3wq44+pLDRrfgDEU5cQphL+5FwA+zXQNLAAA=="
     }
   },
   {
@@ -780,7 +867,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/irene-trotzig/",
     image: {
       w: 640,
-      h: 634
+      h: 634,
+      tint: "#63674c",
+      blur: "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBACdASoUABQAPt1mq1EopSOiqAgBEBuJagCpFBgBUYaeGbLC6SIFov/wi7johgAA/kQ1B4mtoxIDP8+9iPR07IY/Qh2OulvvP4/QZxsvPaDRLFXyLAaeJYxQB0gCzZFKfLliJSdvFVu+QGxO40xZaUvdZqGDi10Q5hq/5DfNN6qfCa9a6rt71xZcZzkyf4js256aB4bMr3aDNaiaW2TSIgWjzzjsCn8w91qV0w2yih1wvqYXUItOsyXfrIUwWjrVwMHQAAA=",
+      small: true
     }
   },
   {
@@ -795,8 +885,10 @@ export const artists: Artist[] = [
     technique: "Keramik",
     oskgUrl: "https://oskg.se/gerd-zinnerstrom/",
     image: {
-      w: 1200,
-      h: 1200
+      w: 960,
+      h: 960,
+      tint: "#cfc5bf",
+      blur: "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoUABQAPt1kqE+opaOiKAqpEBuJQBj8sYiOdPnGMJiQ1wCqVeVMtAAA/vHSjR1yuNJr6LNIt+LzoXHqfrTf0eJEks6pyM/W9d8CVS/66bS9cD40rfl28MdSqzjCwh0eO3B8Jmb+A9zlkVqCR19FPN6CrPpH0eTlPhKuEQAA"
     }
   },
   {
@@ -815,7 +907,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/per-olof-nilsson/",
     image: {
       w: 457,
-      h: 640
+      h: 640,
+      tint: "#bbbcbc",
+      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoOABQAPt1apkyopSOiMAgBEBuJaQAAUWQoPvoyN7AAAP7wi11xjtMhbmQ2//XeVmf3o92+N1lktpOefgwfrRfqlCszuxiem3Dqq3/r+mE9/3bM2lvp7MKRzMGATgAAAAA=",
+      small: true
     }
   },
   {
@@ -833,8 +928,10 @@ export const artists: Artist[] = [
     technique: "Måleri, skulptur",
     oskgUrl: "https://oskg.se/pia-carlstrom/",
     image: {
-      w: 1283,
-      h: 1400
+      w: 880,
+      h: 960,
+      tint: "#4434e5",
+      blur: "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABwBQCdASoSABQAPt1orFEopaQiqAgBEBuJbACdMtUiUITML/dfuJeVsLvgPLvn0a77NQSAAP7l+Bpwp3XXI4vly/dGy28ipg6EFSPB4ZaNjeGQkAkVmPhkmpoPlv7UhSJWrGrr+P9BHEs1jm/RJCsr/HRb3DFxEVzt6Y8SlO9n/43qXoqiGovLsaKjW2ckrcUZDPb0O+KTZhYYRPHdp+8NvUDUstsEIyY9UDVd2su5xQecaU41yH6AAAA="
     }
   },
   {
@@ -850,8 +947,10 @@ export const artists: Artist[] = [
     technique: "Måleri, silversmycken, foto",
     oskgUrl: "https://oskg.se/annika-fajersson/",
     image: {
-      w: 1278,
-      h: 1400
+      w: 876,
+      h: 960,
+      tint: "#484847",
+      blur: "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASoSABQAPt1mqlEopSOiqAgBEBuJZQDLpYuGcESQM32So0XG8DDyRfhbhlUVnAAA/uMDW7HYWT7ulMVPmanTHpt1E2JsVcvywkvIS/7wCd1vGukmFfL+OV7v1ZLxaCVd7Sev8l9naP+gs9ux+GRbs89Y8EXOQGdt8Plq6RHgKVcCi0l0edkX88MPB4ESITyAAAA="
     }
   },
   {
@@ -869,8 +968,10 @@ export const artists: Artist[] = [
     technique: "Skulptur, teckning, fotografi, assemblage",
     oskgUrl: "https://oskg.se/gert-germeraad/",
     image: {
-      w: 1400,
-      h: 1400
+      w: 960,
+      h: 960,
+      tint: "#91847b",
+      blur: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoUABQAPt1mqlCopSOiqAgBEBuJZwDA3A2/xHBcDOpMXjqK4gMp4AD9YOhJa8xhVbG4asPnHeSakl9+Ea6G1xFcR1MtAOGvbTd+1/Yg0r10Mf0glKKOeDQF2rXiGFiRM2x8Phm0WkI8sarUkg4tBkWme18yYoxgoAAAAA=="
     }
   },
   {
@@ -888,8 +989,10 @@ export const artists: Artist[] = [
     technique: "Skulptur, glas",
     oskgUrl: "https://oskg.se/karel-becvar/",
     image: {
-      w: 1400,
-      h: 1355
+      w: 960,
+      h: 929,
+      tint: "#898371",
+      blur: "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASoUABMAPt1kqlEopSOiqAgBEBuJQBUiq5As2o05xKjZbq4dSoevG5mGhQ4HAAD+WiH3iN/QRPXhIFcTRTCEvSsschjLx9gm+wrOhhorP1Li7rzFm/i/2LToRIX2P+Ua6KnSPFFf+tGpQjjOYZ8XlhsDTxQACoMJwnM41N++OCIGBQIbcuoaeVwfFCnnGGABZrTRmVoxAAA="
     }
   },
   {
@@ -907,8 +1010,10 @@ export const artists: Artist[] = [
     technique: "Foto",
     oskgUrl: "https://oskg.se/lina-karna-kippel/",
     image: {
-      w: 933,
-      h: 1400
+      w: 640,
+      h: 960,
+      tint: "#706e6b",
+      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoNABQAPt1apkyopSOiMAgBEBuJaQAAYczakdrI7zRi2IAA/sB3QCztDvRe2UEiR7igQ61Z8bcbWj5UuUh6auVPAW98jH0ZMWRhSYNDT7lF5NxgIfcElDrIistq8+XTkAA="
     }
   },
   {
@@ -924,8 +1029,10 @@ export const artists: Artist[] = [
     technique: "Skulptur, silver",
     oskgUrl: "https://oskg.se/clemens-ek/",
     image: {
-      w: 1400,
-      h: 1344
+      w: 960,
+      h: 922,
+      tint: "#4b5c6c",
+      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoUABMAPt1gq08opSQiKAqpEBuJZQAAKdKRzgBEV4QGjBR3l3UQAP6CjQDjn6Id25oI1+bNnwvS6aM8iYfHMYCErVqXyey/cPcY8nA9nzGtcfXQcL8qWjBar1QAzNCAAAA="
     }
   },
   {
@@ -943,8 +1050,10 @@ export const artists: Artist[] = [
     technique: "Måleri",
     oskgUrl: "https://oskg.se/karin-palola/",
     image: {
-      w: 1179,
-      h: 1400
+      w: 808,
+      h: 960,
+      tint: "#5d634c",
+      blur: "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoRABQAPt1orFCopaQiqAgBEBuJQBkVPwABGMyN06/4uVB1TZADq8gAAPY3RqSYgcjWgHi8EJLQKAZ9lMscSVogYY4vq8jdc+poa//4GbCN4RC8tG6vlrQltZ5Yc3hVkzn4EASXWZWZNeDbqMA2s4enwkqg8gnjZWgTZqTly8epuAPdqoBBc4ZiXVShaoA8d8hJH2bXxAAAAA=="
     }
   },
   {
@@ -964,7 +1073,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/pernilla-persson-jahangiri/",
     image: {
       w: 836,
-      h: 836
+      h: 836,
+      tint: "#878688",
+      blur: "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoUABQAPt1mq1EopSOiqAgBEBuJQBUiqNAyR3eXikss9d51Z+Rzc3l8/Or7kAD2vUucMkchcaTR51wcSnOVyr31TEFhDwNeuywadkkLaLQPSg7kt9ty5jEMUDn8op0oxt+wLOMIR30aqe18uV7rkSffvq/KpItAp2JtyYzhgXnJ4g7vnNmWUHkOUJsuOPkdVxjfFGW2ja5qAAAA",
+      small: true
     }
   },
   {
@@ -983,8 +1095,10 @@ export const artists: Artist[] = [
     technique: "Måleri",
     oskgUrl: "https://oskg.se/teresa-rooth/",
     image: {
-      w: 1400,
-      h: 970
+      w: 960,
+      h: 665,
+      tint: "#bfb69c",
+      blur: "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoUAA4APt1apkyopSOiMAgBEBuJQBWCP/wIBLniBekfE9fdF9sKiAD+xriDdRFYbceUUsKJfZvjj2bvIdTmG2qsI03WJQ0PevN1g0zBGKHluXpGfcd4qi9HpOVFKzHCj0JjUn08qBm98kYk89vqU4i04iQTrAogAAA="
     }
   },
   {
@@ -1002,8 +1116,10 @@ export const artists: Artist[] = [
     technique: "Måleri, litografi",
     oskgUrl: "https://oskg.se/anna-rochegova/",
     image: {
-      w: 1400,
-      h: 694
+      w: 960,
+      h: 476,
+      tint: "#424b50",
+      blur: "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAAoAPt1cpkyopSOiMAgBEBuJZQCdACHVIth8/fm8AP7kVHeqDDqNlv62bMD6KPJDYLi0ba6v9+KtbxahDihJpdWAAA=="
     }
   },
   {
@@ -1019,7 +1135,10 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/lena-viredius/",
     image: {
       w: 640,
-      h: 640
+      h: 640,
+      tint: "#e9eae8",
+      blur: "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASoUABQAPt1iqE2opaOiMBgIARAbiWkAAC3j65ZSspA0HXMUy/MAAP7009QCjc3xIJP1zHxPt2Z/xvK2jt01VeGfPTYmiletKnCRYNCrMjBkLXc9gdwbCHSP7le3Gjtks6W8AMhG9yOAAA==",
+      small: true
     }
   },
   {
@@ -1036,8 +1155,10 @@ export const artists: Artist[] = [
     technique: "Keramik",
     oskgUrl: "https://oskg.se/gunilla-maria-akesson/",
     image: {
-      w: 1400,
-      h: 934
+      w: 960,
+      h: 640,
+      tint: "#9f9887",
+      blur: "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoUAA0APt1cpkyopSOiMAgBEBuJZQCdAB8rHQR7Ao/cIgAA/MFLLker2JdKIZFYtSstWZeKk1vsybZiNENYKxCH+tyaRHn1dzpXOkv5p6g20AAA"
     }
   },
   {
@@ -1053,8 +1174,10 @@ export const artists: Artist[] = [
     technique: "Måleri, teckning, skulptur, keramik",
     oskgUrl: "https://oskg.se/niklas-alexanderson/",
     image: {
-      w: 1383,
-      h: 1400
+      w: 949,
+      h: 960,
+      tint: "#8f8d84",
+      blur: "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoUABQAPt1orVEopaQiqAgBEBuJZQDCgA9aJ/nWil65Nzb5wAD+jOleIYbyk4Ns9uwULQV/dnrgeblTUnGdv1zl/cBiLKgKaamYlTEw2Zboqv3ckbZn5YPKqIBLWkQcKoAAAA=="
     }
   },
   {
@@ -1071,8 +1194,10 @@ export const artists: Artist[] = [
     technique: "Installation, assemblage",
     oskgUrl: "https://oskg.se/elin-kristine-johansson/",
     image: {
-      w: 1400,
-      h: 957
+      w: 960,
+      h: 656,
+      tint: "#3f2e24",
+      blur: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAwCdASoUAA4APt1cpkyopSOiMAgBEBuJYwCdAC0HnI4FeEAA/u8P19b5AR69xSv5X0kv0Ut77cmbtoZ2dXVL+iUtiqb3HPtoVT2GbaE076nMIrXpFfdPowAAAA=="
     }
   },
   {
@@ -1088,8 +1213,10 @@ export const artists: Artist[] = [
     lng: 14.317878,
     oskgUrl: "https://oskg.se/elna-melusine-jolom/",
     image: {
-      w: 1400,
-      h: 1001
+      w: 960,
+      h: 686,
+      tint: "#abb2a8",
+      blur: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoUAA4APt1apkyopSOiMAgBEBuJYgCdABuLOKz438YAAPi/3hWWgpeSUiMBeGwOziR7sLZTJwLzVyYQ8Tyr4W2zeZlNdMYbdJxFaIwAAAA="
     }
   },
   {
@@ -1106,8 +1233,10 @@ export const artists: Artist[] = [
     technique: "Måleri",
     oskgUrl: "https://oskg.se/robert-czysty/",
     image: {
-      w: 1269,
-      h: 963
+      w: 960,
+      h: 729,
+      tint: "#654c3e",
+      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAA8APt1apkyopSOiMAgBEBuJQBOgAbrXQIUAbtZTJQAA/sFmiKdgQ53YCNQwQXdbJu6ZMK+tedzVp/qEcMwXz3TunFqSIUUUQXW106S+ne/aIVYy2iFoazwxbAyAAAA="
     }
   },
   {
@@ -1125,8 +1254,10 @@ export const artists: Artist[] = [
     technique: "Textil, bildväv",
     oskgUrl: "https://oskg.se/kattarina-yxhufvud/",
     image: {
-      w: 988,
-      h: 960
+      w: 960,
+      h: 933,
+      tint: "#4d5b65",
+      blur: "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBQCdASoUABMAPt1orFEopaQiqAgBEBuJZACdMuIkfB49ZI9JBwGtJkLNU/icqRS2AAD+41nsMNt/igw48Ktfz/ma37+wWEA+7vrrope2v7BnpO0wJSF3R6jJFillTtYIy0K+3arzuHDJP94VMUSJ3ah3GrLHweZP5Q1Rd1XidNX9t/swEuL3ouDptwrBBuRoNvJuVVOY1RSWDkJJ0Bxjcrc+ZFjmspH0zmt++6SnsUv2JGyjAAAA"
     }
   },
   {
@@ -1144,8 +1275,10 @@ export const artists: Artist[] = [
     technique: "Måleri, akvarell",
     oskgUrl: "https://oskg.se/anja-richardt-krabbe/",
     image: {
-      w: 1050,
-      h: 1400
+      w: 720,
+      h: 960,
+      tint: "#a79d98",
+      blur: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoPABQAPt1apkyopSOiMAgBEBuJZgCsACHiDrLv3M1CsKVXMNSAAP5Zh2nZExd9/3v/18vbvibTYUpRcoc8s8KoA4vVQ3zB1ork00UwviKaHVQ1UQ5rKKNs+qC0vTcPmZ6+JUGcF/hXv0IY9G1rk4zO5BAAAA=="
     }
   },
   {
@@ -1164,8 +1297,10 @@ export const artists: Artist[] = [
     technique: "Måleri, skulptur",
     oskgUrl: "https://oskg.se/charlotte-adde/",
     image: {
-      w: 1362,
-      h: 1400
+      w: 934,
+      h: 960,
+      tint: "#b3b4b5",
+      blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoTABQAPt1gq08opSQiKAqpEBuJaQAAKTI/HVNcHF9PikqcRiAA/vAx1uoPEGOQ0hT5XGEXatddNqQ6uB7l5bGTa65pZZMj2c96Qr9kfCeQ4JOhWEECHko3JyTcy6+oXod7FV8gVoyrIDGeAAA="
     }
   },
   {
@@ -1182,8 +1317,10 @@ export const artists: Artist[] = [
     technique: "Blandteknik på duk",
     oskgUrl: "https://oskg.se/robina-doxi/",
     image: {
-      w: 1006,
-      h: 1280
+      w: 754,
+      h: 960,
+      tint: "#a9a08a",
+      blur: "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoQABQAPt1apkyopSOiMAgBEBuJQBadAkbFG+eUJ9dFuAD+sKd/i85fzm0TkuJDrM5l7Yh5THpydORJcNeV73zFK68eBqc94KjyJVfLP8Luhn4ScOwf5FdKK2gmievpV8HGUUbgoAA="
     }
   },
   {
@@ -1201,8 +1338,10 @@ export const artists: Artist[] = [
     technique: "Assemblage, grafik, skulptur",
     oskgUrl: "https://oskg.se/magnus-lonn/",
     image: {
-      w: 854,
-      h: 1400
+      w: 585,
+      h: 960,
+      tint: "#91887e",
+      blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoMABQAPt1cpkyopSOiMAgBEBuJZwC06CLCsomn0Lu1oWPAAP6w44qva9LFwxwBA9zjcsdTVDgLGu6DnjCCvA+TWhFjBMkAXNvC6th7GgsRUAHA1kX7cM7WKu9sAGxSwxD53cqajhKybjIAAAA="
     }
   },
   {
@@ -1219,8 +1358,10 @@ export const artists: Artist[] = [
     technique: "Måleri",
     oskgUrl: "https://oskg.se/sarah-selander/",
     image: {
-      w: 1050,
-      h: 1400
+      w: 720,
+      h: 960,
+      tint: "#6b685c",
+      blur: "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoPABQAPt1apkyopSOiMAgBEBuJYwAAXK2IOWJjHJEUqeAA/tzGfYHufwy/J2pKpMubWDxEHYppaDvs/g51XY38cjUAJQIXbxxTVxqWoF0wQ2tHAAA="
     }
   },
   {
@@ -1240,7 +1381,9 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/celestine-soumah-stuermer/",
     image: {
       w: 861,
-      h: 913
+      h: 913,
+      tint: "#c6c8d1",
+      blur: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoTABQAPt1gqU4opaOiMBgIARAbiWcAyrQQ7/HuteARdt68AAD+5weg2MA0c/uTTwoc7KFlY+PJirG9zy/cYqBdvVXsD59rmXK1cj5F/zAAAA=="
     }
   },
   {
@@ -1258,8 +1401,10 @@ export const artists: Artist[] = [
     technique: "Akvarell",
     oskgUrl: "https://oskg.se/anna-greta-lindstam/",
     image: {
-      w: 1400,
-      h: 1033
+      w: 960,
+      h: 708,
+      tint: "#7a7c82",
+      blur: "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUAA8APt1cpkyopSOiMAgBEBuJYwAAYek/7o77otOEi9vEAP7p4RvzDEg5A0e5I2yMH2QWLs82HHkP2KzCEUiIcdyPobRwvlvoh0fI9pJFXGScrbPC+CJ9H+TDz4AbEa1MUzzYAAA="
     }
   },
   {
@@ -1275,8 +1420,10 @@ export const artists: Artist[] = [
     technique: "Måleri",
     oskgUrl: "https://oskg.se/echi-aberg/",
     image: {
-      w: 1173,
-      h: 1400
+      w: 805,
+      h: 960,
+      tint: "#6c4337",
+      blur: "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoRABQAPt1kp02opaOiMBgIARAbiUATpltISQYYFFbgAAD+663SSuZP8AqUNN2hrWRgIu0ESGXuM3eH5LwdeK0WrN4BFwLXc3G8qJr7IMsyxctigoFvhoB6idX3HOwD9yItyFUAAAA="
     }
   },
   {
@@ -1294,8 +1441,10 @@ export const artists: Artist[] = [
     technique: "Akvarell, gouache",
     oskgUrl: "https://oskg.se/helene-modigh/",
     image: {
-      w: 1040,
-      h: 1400
+      w: 713,
+      h: 960,
+      tint: "#6a88ac",
+      blur: "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoPABQAPt1apkyopSOiMAgBEBuJbACdMoMYAEoDqq5eRqEMkYAA/dsV0BvhD3Aiop0O+Gdo3NxBYWheZRuG++Bzn/CPwia3HU68LX1pvCLD35qAAJidty4eXut0p6hCrQs2zXgadOAajLUnj6W6GqktScNZrrkAAAA="
     }
   },
   {
@@ -1313,8 +1462,10 @@ export const artists: Artist[] = [
     technique: "Måleri, keramik",
     oskgUrl: "https://oskg.se/ingalill-nystrom/",
     image: {
-      w: 1400,
-      h: 1050
+      w: 960,
+      h: 720,
+      tint: "#7b7368",
+      blur: "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJYwCdACHZivECs/ZWqCMLpAAA/pT6o9WWT1mhV0plMhtFO85CARslZiTut6uU6Frxu5sKiECGtAi+hnG/qnyXnsJyJw5nknXSrG7DsskXS2k1poAAAA=="
     }
   },
   {
@@ -1330,8 +1481,10 @@ export const artists: Artist[] = [
     technique: "Keramik-skulptur",
     oskgUrl: "https://oskg.se/maria-daubenbuchel/",
     image: {
-      w: 1400,
-      h: 1050
+      w: 960,
+      h: 720,
+      tint: "#948c80",
+      blur: "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJYwC7MoADDb7QKNsezAHx9Z3PMADh7FkyFDwMbKdn5WwnLVyu+rnZMk0fA4hxFo4cgoTxgOCHB4Ph2eVsK6kI5xHjrX1HokUQOf0s7e5AAAAA"
     }
   },
   {
@@ -1347,8 +1500,10 @@ export const artists: Artist[] = [
     technique: "Måleri, kollage, trä, plåt",
     oskgUrl: "https://oskg.se/6257-2/",
     image: {
-      w: 1050,
-      h: 1400
+      w: 720,
+      h: 960,
+      tint: "#beb9af",
+      blur: "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoPABQAPt1apkyopSOlsAgBEBuJZwAAW/F4FuGUSnwsAAD+3mb/Rhs3vL/L4YaFgqN803t9GNMnnW2j5QBSzWJVUtQg9NL110ckNylhhkPZLIAA"
     }
   },
   {
@@ -1367,8 +1522,10 @@ export const artists: Artist[] = [
     technique: "Glas, stål, trä, aluminium",
     oskgUrl: "https://oskg.se/alexander-lervik/",
     image: {
-      w: 1050,
-      h: 1400
+      w: 720,
+      h: 960,
+      tint: "#a29fa3",
+      blur: "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoPABQAPt1epkyopSOiMAgBEBuJZwAAUktLUfWrqFUmgADdV8FfNFZofsh3T4ECIBzBSZ7DCvnZDiSaWYAAAA=="
     }
   },
   {
@@ -1386,8 +1543,10 @@ export const artists: Artist[] = [
     technique: "Måleri, textil",
     oskgUrl: "https://oskg.se/anki-blomqvist/",
     image: {
-      w: 1279,
-      h: 1400
+      w: 877,
+      h: 960,
+      tint: "#99a7a7",
+      blur: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoSABQAPt1kp1AopSMiqAqpEBuJZQAALnOrHCdXrr+QeNggxbLNPCc8HvjAAP7neVZcNu9U1WudW/sxjHjfGT0SS5zI/5djopCq3vWJSEEJBCGwxLOLJLbeM1ELJ+Q8i4H5To58M3rl9fMSFFQm17iVTqTbwVU4j7Tvr5C6m9gEwLPvRIWzNzAA"
     }
   },
   {
@@ -1406,8 +1565,10 @@ export const artists: Artist[] = [
     technique: "Keramik",
     oskgUrl: "https://oskg.se/carl-gustav-eriksson/",
     image: {
-      w: 1400,
-      h: 1050
+      w: 960,
+      h: 720,
+      tint: "#928f87",
+      blur: "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJZQAD5Pm1M5Vr5so2uzMFvC8sAAD+04j0gAE3wijdIuuBuzuq2WMHfQ597vDW97Y4PgdMMU0XKyxpcTTTx0rdOZeobGYD+me1xy3MsKRa7YBoUZb/vu+iekBFESHH7TmOc9nR2GM6hqdmZZvwTTRNgAA="
     }
   },
   {
@@ -1426,8 +1587,10 @@ export const artists: Artist[] = [
     technique: "Fotografi, våtplåtsfotografi",
     oskgUrl: "https://oskg.se/hans-jonsson/",
     image: {
-      w: 1400,
-      h: 1121
+      w: 960,
+      h: 768,
+      tint: "#3f3933",
+      blur: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoUABAAPt1cpkyopSOiMAgBEBuJZwC/OB6MrS0/507sGBXAAP7pnF8KzWQ87FoNhkWG7HOvLAmBiAqQb8JmHvD8ot5cGOhqeN1uBn3aDaea7Tq7OgUW+YAA"
     }
   },
   {
@@ -1446,8 +1609,10 @@ export const artists: Artist[] = [
     technique: "Möbel, trä, metall, textil, scagliola",
     oskgUrl: "https://oskg.se/lukas-carpelan/",
     image: {
-      w: 1400,
-      h: 1045
+      w: 960,
+      h: 717,
+      tint: "#d1c3c2",
+      blur: "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACQBACdASoUAA8APt1apkyopSOiMAgBEBuJQBdkCbk/wHkSt+5V2utptYnfjIAA/vJOk0zunn7oyhanmIUk8Dkuq8V1tCLHrQg3cOmijd+J6RhV/ITU/U59rNgONFHVikfhUxwEekrGP+ebJwLyn2X/+C6uJvwNglzznq9H56a0lk+fqTIGuYvHAAA="
     }
   },
   {
@@ -1464,8 +1629,10 @@ export const artists: Artist[] = [
     technique: "Grafik, foto, blandteknik",
     oskgUrl: "https://oskg.se/pamela-nilsdotter/",
     image: {
-      w: 1400,
-      h: 1400
+      w: 960,
+      h: 960,
+      tint: "#b39e8e",
+      blur: "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoUABQAPt1mq1EopSOiqAgBEBuJZQCdMwnBqsSdSIxHAuk/X/ejkW1yOt8wAP2/K02PcTC8+JGxmrPkYvtYssNR/77wvkqpPWAUMJgeZYcS9OY05ELFforPt7V1h4fpEkk6Nj35WS3+kk/GXsPXriQYAAA="
     }
   },
   {
@@ -1483,8 +1650,10 @@ export const artists: Artist[] = [
     technique: "Måleri, blandteknik",
     oskgUrl: "https://oskg.se/sonya-hukaylo/",
     image: {
-      w: 1400,
-      h: 996
+      w: 960,
+      h: 683,
+      tint: "#6c80a0",
+      blur: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoUAA4APt1apkyopSOiMAgBEBuJbACdMoMYHYSgV8doSgwmTH30IBJ5gADOCKUz2geytiJ9zdAFXiKX6FqWPGoPdMdoEQHhcn1KsDK8gZZPf4OLkEArn5xD7UOkXoPX4CEItfRrYYeqLWeinbolhQoeEVf3L6HX/sTYy40WXT/TUDk/CDZyOKLu4bo/tYA7F4ybuKaSTnNbBN940KXFe1kuaFkAAA=="
     }
   },
   {
@@ -1501,8 +1670,10 @@ export const artists: Artist[] = [
     technique: "Fotografi",
     oskgUrl: "https://oskg.se/torun-bortz/",
     image: {
-      w: 1400,
-      h: 933
+      w: 960,
+      h: 640,
+      tint: "#865a47",
+      blur: "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBACdASoUAA0APt1apkyopSOiMAgBEBuJbACdMoMrZ0idlFG/HgmHzXoAAPv6pKO/bgunjSCcVWpPptuTNqlt9bIZGmDDIEvkl92xLNkCTPxMCMYzhcl+JE2OvE1QytGZKL2M3xoAyiN+Z/cLxnlmhLbFpc2k3XW9hRHCvCl1i0b4XuOcN3VIIVaY/lQVlDWzSKG6JLhXZsjG1Vkde08S0s8cMgAA"
     }
   },
   {
@@ -1520,8 +1691,10 @@ export const artists: Artist[] = [
     technique: "Installation",
     oskgUrl: "https://oskg.se/katarina-elvira-gudrunsdotter/",
     image: {
-      w: 934,
-      h: 1400
+      w: 640,
+      h: 960,
+      tint: "#d5b9b4",
+      blur: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoNABQAPt1cqE0opSQiMAgBEBuJZACdMoADYCdgx+kXXKdOwAD+4KYMlbrR/ZvaHDkhK+v+Vz59VaiNGPr2tifvuj9ZGcdFbBXo2Ix0AAA="
     }
   }
 ];

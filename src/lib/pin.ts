@@ -75,8 +75,17 @@ function ringPin(label: string, s: PinState): PinIcon {
   return toIcon(svg, w, w, c, c);
 }
 
+const pinCache = new Map<string, PinIcon>();
+
+/** Samma nål ritas bara en gång: bilden sparas per nummer och läge. */
 export function pinIcon(id: number, state: PinState = {}, style: "plate" | "ring" = SITE.pinStyle): PinIcon {
-  return style === "ring" ? ringPin(String(id), state) : platePin(String(id), state);
+  const key = `${style}:${id}:${state.hall ? "h" : ""}${state.favorite ? "f" : ""}${state.selected ? "s" : ""}`;
+  let icon = pinCache.get(key);
+  if (!icon) {
+    icon = style === "ring" ? ringPin(String(id), state) : platePin(String(id), state);
+    pinCache.set(key, icon);
+  }
+  return icon;
 }
 
 /** Flera nålar nära varandra: bollen som ring med antalet i mitten. */

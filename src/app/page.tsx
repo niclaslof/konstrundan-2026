@@ -76,7 +76,7 @@ export default function Home() {
   const favoriteArtists = useMemo(() => artists.filter((a) => favoriteIds.includes(a.id)), [favoriteIds]);
 
   const bottomButton =
-    "pointer-events-auto inline-flex items-center gap-2 h-11 px-5 rounded-full text-sm font-semibold shadow-lg transition-opacity hover:opacity-90";
+    "pointer-events-auto inline-flex items-center gap-2 h-12 px-5 rounded-full text-[0.9375rem] font-semibold shadow-[0_2px_12px_rgb(0_0_0/0.3)] transition-transform active:scale-[0.97]";
 
   return (
     <>
@@ -91,14 +91,18 @@ export default function Home() {
       />
 
       <MapComponent
+        all={artists}
         artists={filtered}
         selectedArtist={selectedArtist}
         onSelectArtist={selectArtist}
+        onBackgroundClick={closePanel}
         isFavorite={isFavorite}
+        isDark={isDark}
       />
 
       <ArtistList
         artists={filtered}
+        total={artists.length}
         isOpen={listOpen}
         onClose={() => setListOpen(false)}
         onSelect={selectArtist}
@@ -126,17 +130,17 @@ export default function Home() {
       <InfoSheet open={infoOpen} onClose={() => setInfoOpen(false)} count={artistCount} />
 
       <div
-        className={`fixed bottom-5 left-16 right-3 z-30 gap-2 justify-center pointer-events-none ${
+        className={`fixed bottom-5 left-[4.5rem] right-3 z-30 gap-2 justify-center pointer-events-none ${
           listOpen ? "hidden md:flex" : "flex"
-        }`}
+        } ${selectedArtist ? "md:right-[calc(var(--side)+0.75rem)]" : ""}`}
       >
         <button onClick={() => setListOpen(!listOpen)} className={`${bottomButton} bg-ink text-panel`}>
-          <ListIcon className="w-4 h-4" />
-          Lista ({filtered.length})
+          <ListIcon className="w-[1.125rem] h-[1.125rem]" />
+          {filtered.length === artists.length ? "Lista" : `Lista (${filtered.length})`}
         </button>
         {favoriteCount > 0 && (
-          <button onClick={() => setRouteOpen(true)} className={`${bottomButton} bg-oskg-red text-white`}>
-            <HeartIcon className="w-4 h-4" filled />
+          <button onClick={() => setRouteOpen(true)} className={`${bottomButton} bg-oskg-yellow text-black`}>
+            <HeartIcon className="w-[1.125rem] h-[1.125rem] text-oskg-red" filled />
             Min runda ({favoriteCount})
           </button>
         )}

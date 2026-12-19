@@ -127,21 +127,21 @@ export default function RoutePlanner({
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/45 z-[60]" onClick={onClose} />
+      <div className="fade-in fixed inset-0 bg-black/40 z-[70]" onClick={onClose} />
 
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] max-w-[95vw] max-h-[85vh] bg-panel rounded-2xl shadow-2xl z-[61] overflow-hidden flex flex-col">
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] max-w-[95vw] max-h-[85vh] bg-panel rounded-xl shadow-[0_20px_60px_rgb(0_0_0/0.35)] z-[71] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="px-5 py-4 flex items-center justify-between shrink-0 border-b border-line">
           <div>
-            <h2 className="font-display text-xl font-bold tracking-tight">Planera din runda</h2>
-            <p className="text-xs text-muted mt-0.5">
+            <h2 className="text-[1.375rem] leading-tight font-bold tracking-[-0.01em]">Planera din runda</h2>
+            <p className="text-sm text-muted mt-0.5">
               {favorites.length} {favorites.length === 1 ? "favorit" : "favoriter"}
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Stäng"
-            className="w-9 h-9 -mr-2 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-chip"
+            className="w-11 h-11 -mr-3 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-chip"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -154,7 +154,7 @@ export default function RoutePlanner({
               <span className="inline-flex items-center gap-1.5">
                 <PinIcon className="w-4 h-4" /> Rutten börjar där du är
               </span>
-              <button onClick={() => setUserPos(null)} className="text-xs text-muted hover:text-ink underline">
+              <button onClick={() => setUserPos(null)} className="link text-sm text-muted hover:text-ink">
                 Ta bort
               </button>
             </div>
@@ -162,7 +162,7 @@ export default function RoutePlanner({
             <button
               onClick={handleGetPosition}
               disabled={gettingPos}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-line text-sm font-medium hover:border-muted transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-line text-sm font-medium hover:border-ink transition-colors disabled:opacity-50"
             >
               <PinIcon className="w-4 h-4" />
               {gettingPos ? "Hämtar din position…" : "Börja där jag är"}
@@ -174,16 +174,16 @@ export default function RoutePlanner({
         {route.length > 1 && (
           <div className="flex gap-6 px-5 py-3 bg-chip border-b border-line shrink-0">
             <div>
-              <div className="text-lg font-bold">{route.length}</div>
-              <div className="text-[0.65rem] text-muted uppercase tracking-wide">Stopp</div>
+              <div className="text-lg font-bold leading-tight tabular-nums">{route.length}</div>
+              <div className="text-[0.8125rem] text-muted">Stopp</div>
             </div>
             <div>
-              <div className="text-lg font-bold">ca {distance.toFixed(0)} km</div>
-              <div className="text-[0.65rem] text-muted uppercase tracking-wide">Fågelvägen</div>
+              <div className="text-lg font-bold leading-tight tabular-nums">ca {distance.toFixed(0)} km</div>
+              <div className="text-[0.8125rem] text-muted">Fågelvägen</div>
             </div>
             <div>
-              <div className="text-lg font-bold">ca {driveTime} min</div>
-              <div className="text-[0.65rem] text-muted uppercase tracking-wide">Körtid</div>
+              <div className="text-lg font-bold leading-tight tabular-nums">ca {driveTime} min</div>
+              <div className="text-[0.8125rem] text-muted">Körtid</div>
             </div>
           </div>
         )}
@@ -197,20 +197,19 @@ export default function RoutePlanner({
               className="flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer hover:bg-chip transition-colors"
             >
               <div className="flex flex-col items-center shrink-0">
-                <span className="w-7 h-7 rounded-full bg-ink text-panel flex items-center justify-center text-xs font-bold">
+                <span className="w-7 h-7 rounded-full bg-ink text-panel flex items-center justify-center text-[0.8125rem] font-bold tabular-nums">
                   {i + 1}
                 </span>
                 {i < route.length - 1 && <div className="w-0.5 h-4 bg-line mt-1" />}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-semibold text-sm truncate">{artist.name}</div>
-                <div className="text-xs text-muted truncate">
-                  {artist.isHall ? "Konsthall" : `Nr ${artist.id}`}
-                  {artist.location && ` · ${artist.location}`}
+                <div className="font-semibold truncate">{artist.name}</div>
+                <div className="text-sm text-muted truncate">
+                  Nr {artist.id}, {artist.location}
                 </div>
               </div>
               {i > 0 && (
-                <div className="ml-auto text-xs text-muted shrink-0">
+                <div className="ml-auto text-sm text-muted shrink-0 tabular-nums">
                   {calcDistance(route[i - 1].lat, route[i - 1].lng, artist.lat, artist.lng).toFixed(1)} km
                 </div>
               )}
@@ -223,19 +222,19 @@ export default function RoutePlanner({
           {route.length > 2 && (
             <button
               onClick={handleOptimize}
-              className="w-full h-11 rounded-full border border-line text-sm font-semibold hover:border-muted transition-colors"
+              className="w-full h-12 rounded-lg border border-line text-[0.9375rem] font-semibold hover:border-ink transition-colors"
             >
               Sortera i kortaste ordning
             </button>
           )}
           <button
             onClick={handleOpenGoogleMaps}
-            className="w-full h-11 rounded-full bg-ink text-panel text-sm font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2"
+            className="w-full h-12 rounded-lg bg-ink text-panel text-[0.9375rem] font-semibold hover:opacity-85 transition-opacity inline-flex items-center justify-center gap-2"
           >
             <RouteIcon className="w-4 h-4" /> Öppna rutten i Google Maps
           </button>
           {route.length > 10 && (
-            <p className="text-xs text-muted text-center">
+            <p className="text-[0.8125rem] text-muted text-center">
               Google Maps tar tio stopp åt gången, så länken innehåller de tio första.
             </p>
           )}

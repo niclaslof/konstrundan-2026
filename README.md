@@ -53,6 +53,15 @@ Där finns också två val:
   `true` slår på teknikraden och teknikfiltret.
 - `pinStyle` – `"plate"` (boll med nummerskylt) eller `"ring"` (boll med numret i mitten).
 
+## Utseende
+
+- Färgerna ligger som variabler överst i `src/app/globals.css`: vit vägg, svart text och ÖSKG:s gula.
+  Rött används bara för hjärtat (favoriter) och felmeddelanden.
+- Typsnittet är Familjen Grotesk och sätts i `src/app/layout.tsx`.
+- Varje bild sparas i tre storlekar: `<nr>-t.webp` (listan), `<nr>.webp` (konstnärspanelen) och
+  `<nr>-l.webp` (helskärm). Alla verk visas i samma ram, hela och utan beskärning. Ramens höjd
+  ställs i `src/components/ArtistPicture.tsx`.
+
 ## Släppa kartan
 
 1. Sätt `SITE_PUBLIC=true` och `SITE_URL` i Vercel och bygg om.

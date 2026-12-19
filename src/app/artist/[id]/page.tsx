@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArtistFacts, ArtistHeading, ArtistPicture, DirectionsButton, OskgLink } from "@/components/ArtistDetails";
+import { ArtistFacts, ArtistHeading, DirectionsButton } from "@/components/ArtistDetails";
+import ArtistPicture from "@/components/ArtistPicture";
 import { ArrowLeftIcon } from "@/components/Icons";
 import Logo from "@/components/Logo";
 import { artists } from "@/data/artists";
@@ -43,30 +44,25 @@ export default async function ArtistPage({ params }: Props) {
   if (!artist) notFound();
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-panel">
       <header className="sticky top-0 z-10 h-14 bg-panel border-b border-line flex items-center gap-3 px-3 md:px-5">
         <Logo height={32} />
         <div className="w-px h-8 bg-line" />
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent">
-          <ArrowLeftIcon className="w-4 h-4" /> Till kartan
+        <Link href="/" className="inline-flex items-center gap-2 h-11 text-[0.9375rem] font-semibold">
+          <ArrowLeftIcon className="w-[1.125rem] h-[1.125rem]" /> <span className="link">Till kartan</span>
         </Link>
       </header>
 
-      <main className="max-w-2xl mx-auto md:py-8">
-        <div className="bg-panel md:rounded-2xl md:shadow-sm overflow-hidden">
-          <ArtistPicture artist={artist} priority />
-          <div className="p-5 md:p-8">
-            <ArtistHeading artist={artist} as="h1" />
-            <ArtistFacts artist={artist} />
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-6">
-              <DirectionsButton artist={artist} />
-              <OskgLink artist={artist} />
-            </div>
-          </div>
+      <main className="mx-auto max-w-5xl md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:px-8 md:py-10">
+        <ArtistPicture artist={artist} variant="page" eager />
+        <div className="px-5 pt-6 pb-10 md:p-0">
+          <ArtistHeading artist={artist} as="h1" />
+          <ArtistFacts artist={artist} />
+          <DirectionsButton artist={artist} className="mt-6 w-full md:w-auto" />
+          <p className="text-[0.8125rem] text-muted mt-8">
+            {SITE.title}, {SITE.dates}. {SITE.org}.
+          </p>
         </div>
-        <p className="text-xs text-muted text-center py-6 px-5">
-          {SITE.title} · {SITE.dates} · {SITE.org}
-        </p>
       </main>
     </div>
   );

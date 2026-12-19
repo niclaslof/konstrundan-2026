@@ -34,8 +34,9 @@ export const BRAND = {
   ink: "#141414",
 } as const;
 
-export function artistImage(id: number, thumb = false) {
-  return `/images/artists/${id}${thumb ? "-t" : ""}.webp`;
+/** m: konstnärspanelen (960 px), t: listan (320 px), l: helskärm (1800 px). */
+export function artistImage(id: number, size: "m" | "t" | "l" = "m") {
+  return `/images/artists/${id}${size === "m" ? "" : `-${size}`}.webp`;
 }
 
 export function directionsUrl(lat: number, lng: number) {

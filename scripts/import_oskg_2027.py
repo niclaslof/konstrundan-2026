@@ -6,12 +6,12 @@ Bygger 2027 års data för ÖSKG-kartan.
 Läser ÖSKG:s Excel-lista och bildmapp, lägger på rättelserna i
 data/oskg-2027/overrides.json och skriver:
   - src/data/artists.ts
-  - public/images/artists/<nr>.webp  (max 1400 px) och <nr>-t.webp (320 px)
+  - public/images/artists/<nr>.webp (960 px), <nr>-l.webp (1800 px) och <nr>-t.webp (320 px)
 
 Excel-listan gäller före allt annat. Koordinater och teknik som inte finns i
 listan hämtas från overrides.json och från 2026 års data (data/oskg-2027/base-2026.json).
 """
-import json, os, re, sys, unicodedata, difflib
+import base64, io, json, os, re, sys, unicodedata, difflib
 from pathlib import Path
 
 import openpyxl
@@ -120,13 +120,22 @@ def process_image(src, nr):
         im = bg
     elif im.mode != "RGB":
         im = im.convert("RGB")
-    big = im.copy()
-    big.thumbnail((1400, 1400), Image.LANCZOS)
-    big.save(IMG_OUT / f"{nr}.webp", "WEBP", quality=80, method=6)
-    th = im.copy()
-    th.thumbnail((320, 320), Image.LANCZOS)
-    th.save(IMG_OUT / f"{nr}-t.webp", "WEBP", quality=72, method=6)
-    return big.size
+    # l: helskärmsvisning, m: konstnärspanelen, t: listan och den suddiga platshållaren
+    for suffix, side, quality in (("-l", 1800, 80), ("", 960, 78), ("-t", 320, 72)):
+        v = im.copy()
+        v.thumbnail((side, side), Image.LANCZOS)
+        v.save(IMG_OUT / f"{nr}{suffix}.webp", "WEBP", quality=quality, method=6)
+        if suffix == "":
+            size = v.size
+    # Pytteliten version som bäddas in i datan och visas medan bilden laddas.
+    tiny = im.copy()
+    tiny.thumbnail((20, 20), Image.LANCZOS)
+    buf = io.BytesIO()
+    tiny.save(buf, "WEBP", quality=45, method=6)
+    blur = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+    # Verkets medelfärg: väggen bakom bilden tonas svagt åt det hållet.
+    r, g, b = im.resize((1, 1), Image.BOX).getpixel((0, 0))
+    return size, im.size, blur, f"#{r:02x}{g:02x}{b:02x}"
 
 
 def main(xlsx, img_dir):
@@ -173,8 +182,11 @@ def main(xlsx, img_dir):
                     warn.append(f"nr {nr} {name}: bilden {f.name} används redan")
                 used.add(f)
                 try:
-                    w, h = process_image(f, nr)
-                    a["image"] = {"w": w, "h": h}
+                    (w, h), (ow, oh), blur, tint = process_image(f, nr)
+                    a["image"] = {"w": w, "h": h, "tint": tint, "blur": blur}
+                    # Lågupplösta original ska inte förstoras mer än de tål.
+                    if max(ow, oh) < 900:
+                        a["image"]["small"] = True
                 except Exception as e:  # noqa: BLE001
                     warn.append(f"nr {nr} {name}: bilden {f.name} gick inte att läsa ({e})")
         if not a["location"]:

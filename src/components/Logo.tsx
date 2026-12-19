@@ -11,7 +11,7 @@ export default function Logo({ height = 32 }: { height?: number }) {
         width={width}
         height={height}
         unoptimized
-        priority
+        loading="eager"
         className="dark:hidden"
       />
       <Image
@@ -20,7 +20,7 @@ export default function Logo({ height = 32 }: { height?: number }) {
         width={width}
         height={height}
         unoptimized
-        priority
+        loading="eager"
         className="hidden dark:block"
       />
     </>

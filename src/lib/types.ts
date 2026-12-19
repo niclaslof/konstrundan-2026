@@ -20,8 +20,17 @@ export interface Artist {
   /** Kan ta emot bussar. */
   bus?: boolean;
   technique?: string;
-  /** Mått på public/images/artists/<id>.webp. */
-  image?: { w: number; h: number };
+  image?: {
+    /** Mått på public/images/artists/<id>.webp. */
+    w: number;
+    h: number;
+    /** Verkets medelfärg, tonar väggen bakom bilden. */
+    tint: string;
+    /** Pytteliten version av bilden som visas medan den riktiga laddas. */
+    blur: string;
+    /** Originalet är lågupplöst. */
+    small?: boolean;
+  };
   /** Konstnärens medlemssida på oskg.se. */
   oskgUrl?: string;
 }

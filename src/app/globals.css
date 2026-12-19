@@ -3,28 +3,38 @@
 /* dark: följer klassen .dark på <html>, som sätts av ljust/mörkt-knappen. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Färgerna: vit vägg, svart text och ÖSKG:s gula som enda signalfärg.
+ * Rött används bara för hjärtat (sparade favoriter) och för felmeddelanden.
+ */
 :root {
-  --paper: #f7f5f2;
+  --paper: #f3f3f1;
   --panel: #ffffff;
-  --ink: #141414;
-  --muted: #6a655f;
-  --line: #e6e2dc;
-  --chip: #f2efea;
-  --accent: #d1060f;
+  --ink: #000000;
+  --muted: #5c5c5a;
+  --line: #e2e2df;
+  --rule: #b4b4b0;
+  --chip: #efefec;
+  --error: #c2000b;
+  --wall: #ededea;
   --oskg-yellow: #feed00;
   --oskg-red: #e30713;
   /* Höjden på sidhuvud + sökrad; kartan och listan börjar under den. */
-  --top: 104px;
+  --top: 108px;
+  /* Bredden på konstnärspanelen på stora skärmar. */
+  --side: 420px;
 }
 
 html.dark {
-  --paper: #121110;
-  --panel: #1b1a18;
-  --ink: #f3f1ee;
-  --muted: #a9a39c;
-  --line: #302e2a;
-  --chip: #282623;
-  --accent: #ff5a5f;
+  --paper: #0e0e0e;
+  --panel: #181818;
+  --ink: #f6f6f4;
+  --muted: #a4a4a0;
+  --line: #2e2e2c;
+  --rule: #6a6a66;
+  --chip: #262625;
+  --error: #ff7a7a;
+  --wall: #202020;
 }
 
 @theme inline {
@@ -34,11 +44,10 @@ html.dark {
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-chip: var(--chip);
-  --color-accent: var(--accent);
+  --color-error: var(--error);
   --color-oskg-yellow: var(--oskg-yellow);
   --color-oskg-red: var(--oskg-red);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-barlow), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -52,6 +61,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -69,6 +81,59 @@ button {
 ::-webkit-scrollbar-thumb {
   background: var(--line);
   border-radius: 3px;
+}
+
+/* Länkar i löptext och faktarader: textens egen färg, tunn understrykning. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Väggen bakom verket tonas svagt åt verkets egen färg, så att varje bild får samma ram. */
+.art-wall {
+  background: color-mix(in oklab, var(--tint, var(--wall)) 13%, var(--wall));
+}
+html.dark .art-wall {
+  background: color-mix(in oklab, var(--tint, var(--wall)) 16%, var(--wall));
+}
+
+/* Konstnärspanelen: glider upp från botten på mobilen, in från höger på stora skärmar. */
+.sheet {
+  max-height: 76vh;
+  max-height: 76dvh;
+  animation: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 768px) {
+  .sheet {
+    max-height: none;
+    animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(28%);
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateX(8%);
+    opacity: 0;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.16s ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .gm-style-iw {

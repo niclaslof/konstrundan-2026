@@ -1,169 +1,131 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Artist } from "@/lib/types";
-import { artistImage, directionsUrl, displayUrl, SITE, telHref } from "@/lib/site";
-import {
-  AccessibleIcon,
-  Ball,
-  BusIcon,
-  GlobeIcon,
-  InstagramIcon,
-  MailIcon,
-  PhoneIcon,
-  PinIcon,
-  RouteIcon,
-} from "./Icons";
+import { directionsUrl, displayUrl, SITE, telHref } from "@/lib/site";
+import { AccessibleIcon, BusIcon, RouteIcon } from "./Icons";
 
-/** Bilden visas hel, utan beskärning, oavsett om den är stående eller liggande. */
-export function ArtistPicture({
-  artist,
-  priority,
-  compact,
-}: {
-  artist: Artist;
-  priority?: boolean;
-  /** Lägre bild på mobilen, så att namn och adress syns utan att rulla. */
-  compact?: boolean;
-}) {
-  if (!artist.image) {
-    return (
-      <div className="h-44 bg-chip flex flex-col items-center justify-center gap-3">
-        <Ball size={64} />
-        {artist.isHall && <p className="text-sm font-medium text-muted">Samlingsutställning</p>}
-      </div>
-    );
-  }
-  const { w, h } = artist.image;
+/** Konstnärens nummer, samma som på nålen och på den tryckta Konstkartan. */
+export function NumberTag({ id, className = "" }: { id: number; className?: string }) {
   return (
-    <div className="bg-chip flex justify-center">
-      <Image
-        src={artistImage(artist.id)}
-        alt={`Verk av ${artist.name}`}
-        width={w}
-        height={h}
-        unoptimized
-        priority={priority}
-        className={`block w-auto h-auto max-w-full object-contain ${compact ? "max-h-[40vh] md:max-h-[56vh]" : "max-h-[60vh]"}`}
-      />
-    </div>
-  );
-}
-
-function Row({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <div className="flex gap-3 items-start text-sm">
-      <span className="mt-0.5 text-muted shrink-0">{icon}</span>
-      <div className="min-w-0 break-words">{children}</div>
-    </div>
-  );
-}
-
-export function ArtistFacts({ artist }: { artist: Artist }) {
-  const link = "text-accent hover:underline underline-offset-2";
-  return (
-    <>
-      {(artist.accessible || artist.bus) && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          {artist.accessible && (
-            <span className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-chip text-xs font-medium">
-              <AccessibleIcon className="w-3.5 h-3.5" /> Tillgängligt
-            </span>
-          )}
-          {artist.bus && (
-            <span className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-chip text-xs font-medium">
-              <BusIcon className="w-3.5 h-3.5" /> Tar emot bussar
-            </span>
-          )}
-        </div>
-      )}
-
-      {artist.isHall && (
-        <p className="text-sm text-muted leading-relaxed mb-4">
-          Samlingsutställning med ett verk av varje deltagande konstnär. Börja gärna här och åk sedan vidare ut till
-          ateljéerna.
-        </p>
-      )}
-
-      <div className="flex flex-col gap-3">
-        <Row icon={<PinIcon className="w-4 h-4" />}>
-          {artist.address}
-          {artist.approx && (
-            <span className="block text-xs text-muted mt-0.5">Nålen visar byn, följ skyltningen sista biten.</span>
-          )}
-        </Row>
-        <Row icon={<PhoneIcon className="w-4 h-4" />}>
-          <a href={telHref(artist.phone)} className={link}>
-            {artist.phone}
-          </a>
-        </Row>
-        {artist.email && (
-          <Row icon={<MailIcon className="w-4 h-4" />}>
-            <a href={`mailto:${artist.email}`} className={link}>
-              {artist.email}
-            </a>
-          </Row>
-        )}
-        {artist.website && (
-          <Row icon={<GlobeIcon className="w-4 h-4" />}>
-            <a href={`https://${artist.website}`} target="_blank" rel="noopener noreferrer" className={link}>
-              {displayUrl(artist.website)}
-            </a>
-          </Row>
-        )}
-        {artist.instagram && (
-          <Row icon={<InstagramIcon className="w-4 h-4" />}>
-            <a
-              href={`https://www.instagram.com/${artist.instagram}/`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={link}
-            >
-              @{artist.instagram}
-            </a>
-          </Row>
-        )}
-      </div>
-    </>
+    <span
+      className={`inline-flex items-center justify-center min-w-9 h-7 px-1.5 rounded-[3px] bg-oskg-yellow text-black text-[0.9375rem] font-bold leading-none tabular-nums ${className}`}
+    >
+      <span className="sr-only">Nummer </span>
+      {id}
+    </span>
   );
 }
 
 export function ArtistHeading({ artist, as: Tag = "h2" }: { artist: Artist; as?: "h1" | "h2" }) {
   return (
-    <div className="mb-4">
-      <p className="text-xs font-semibold text-muted mb-1 flex items-center gap-1.5">
-        <Ball size={12} />
-        {artist.isHall ? "Konsthall" : `Nr ${artist.id}`}
-        {artist.location && <span className="font-normal">· {artist.location}</span>}
+    <div>
+      <p className="flex items-center gap-2.5 text-[0.9375rem] text-muted">
+        <NumberTag id={artist.id} />
+        {artist.location}
       </p>
-      <Tag className="font-display font-bold text-2xl md:text-[1.75rem] leading-tight tracking-tight">{artist.name}</Tag>
-      {SITE.showTechnique && artist.technique && <p className="text-sm text-muted mt-1">{artist.technique}</p>}
+      <Tag className="mt-2.5 text-[1.875rem] md:text-[2rem] font-bold leading-[1.08] tracking-[-0.015em] text-balance">
+        {artist.name}
+      </Tag>
+      {(artist.accessible || artist.bus) && (
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          {artist.accessible && (
+            <li className="inline-flex items-center gap-1.5">
+              <AccessibleIcon className="w-4 h-4" /> Tillgängligt
+            </li>
+          )}
+          {artist.bus && (
+            <li className="inline-flex items-center gap-1.5">
+              <BusIcon className="w-4 h-4" /> Tar emot bussar
+            </li>
+          )}
+        </ul>
+      )}
     </div>
   );
 }
 
-export function DirectionsButton({ artist }: { artist: Artist }) {
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[5.25rem_minmax(0,1fr)] gap-x-3 items-baseline border-t border-line py-3">
+      <dt className="text-[0.8125rem] text-muted">{label}</dt>
+      <dd className="text-base md:text-[0.9375rem] break-words">{children}</dd>
+    </div>
+  );
+}
+
+/** Adress och kontaktuppgifter, uppställda som på en verksskylt. */
+export function ArtistFacts({ artist }: { artist: Artist }) {
+  const firstName = artist.name.split(" ")[0];
+  return (
+    <>
+      {artist.isHall && (
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
+          Samlingsutställning med ett verk av varje deltagande konstnär. Börja gärna här och åk sedan vidare ut till
+          ateljéerna.
+        </p>
+      )}
+
+      <dl className="mt-5 border-b border-line">
+        <Fact label="Adress">
+          {artist.address}
+          {artist.approx && (
+            <span className="block text-[0.8125rem] text-muted mt-0.5">
+              Nålen visar byn, följ skyltningen sista biten.
+            </span>
+          )}
+        </Fact>
+        {SITE.showTechnique && artist.technique && <Fact label="Teknik">{artist.technique}</Fact>}
+        <Fact label="Telefon">
+          <a href={telHref(artist.phone)} className="link tabular-nums">
+            {artist.phone}
+          </a>
+        </Fact>
+        {artist.email && (
+          <Fact label="E-post">
+            <a href={`mailto:${artist.email}`} className="link">
+              {artist.email}
+            </a>
+          </Fact>
+        )}
+        {artist.website && (
+          <Fact label="Webb">
+            <a href={`https://${artist.website}`} target="_blank" rel="noopener noreferrer" className="link">
+              {displayUrl(artist.website)}
+            </a>
+          </Fact>
+        )}
+        {artist.instagram && (
+          <Fact label="Instagram">
+            <a
+              href={`https://www.instagram.com/${artist.instagram}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              @{artist.instagram}
+            </a>
+          </Fact>
+        )}
+        {artist.oskgUrl && (
+          <Fact label="ÖSKG">
+            <a href={artist.oskgUrl} target="_blank" rel="noopener noreferrer" className="link">
+              Mer om {firstName} på oskg.se
+            </a>
+          </Fact>
+        )}
+      </dl>
+    </>
+  );
+}
+
+export function DirectionsButton({ artist, className = "" }: { artist: Artist; className?: string }) {
   return (
     <a
       href={directionsUrl(artist.lat, artist.lng)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-ink text-panel text-sm font-semibold hover:opacity-90 transition-opacity"
+      className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-ink text-panel text-[0.9375rem] font-semibold hover:opacity-85 transition-opacity ${className}`}
     >
-      <RouteIcon className="w-4 h-4" /> Vägbeskrivning
-    </a>
-  );
-}
-
-export function OskgLink({ artist }: { artist: Artist }) {
-  if (!artist.oskgUrl) return null;
-  return (
-    <a
-      href={artist.oskgUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 text-sm text-accent hover:underline underline-offset-2"
-    >
-      Mer om {artist.name.split(" ")[0]} på oskg.se
+      <RouteIcon className="w-[1.125rem] h-[1.125rem]" /> Vägbeskrivning
     </a>
   );
 }

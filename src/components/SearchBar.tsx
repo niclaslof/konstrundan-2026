@@ -28,30 +28,30 @@ export default function SearchBar({
   techniques,
 }: SearchBarProps) {
   const chip = (on: boolean) =>
-    `shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border transition-colors ${
-      on ? "bg-ink text-panel border-ink" : "bg-panel text-ink border-line hover:border-muted"
+    `shrink-0 inline-flex items-center gap-2 h-10 px-3.5 rounded-lg text-sm font-medium border transition-colors ${
+      on ? "bg-ink text-panel border-ink" : "bg-panel text-ink border-line hover:border-ink"
     }`;
 
   return (
-    <div className="fixed top-14 left-0 right-0 z-40 h-12 bg-panel/95 backdrop-blur-sm border-b border-line">
+    <div className="fixed top-14 left-0 right-0 z-40 h-13 bg-panel border-b border-line">
       <div className="h-full flex items-center gap-2 px-3 md:px-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <label className="relative shrink-0 w-44 md:w-64">
+        <label className="relative shrink-0 w-[13.5rem] md:w-72">
           <span className="sr-only">Sök konstnär eller ort</span>
-          <SearchIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
+          <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-[1.125rem] h-[1.125rem] text-muted pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Sök namn, ort"
-            className="w-full h-8 pl-8 pr-7 rounded-full border border-line bg-paper text-[16px] md:text-sm placeholder:text-muted outline-none focus:border-ink [&::-webkit-search-cancel-button]:hidden"
+            placeholder="Sök namn eller ort"
+            className="w-full h-10 pl-10 pr-3 rounded-lg border border-transparent bg-chip text-base placeholder:text-muted outline-none focus:border-ink focus:bg-panel [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
               onClick={() => onQueryChange("")}
               aria-label="Rensa sökningen"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center text-muted hover:text-ink"
+              className="absolute right-0 top-0 w-10 h-10 flex items-center justify-center text-muted hover:text-ink"
             >
-              <CloseIcon className="w-3.5 h-3.5" />
+              <CloseIcon className="w-4 h-4" />
             </button>
           )}
         </label>
@@ -62,7 +62,7 @@ export default function SearchBar({
             aria-pressed={filters.favorites}
             className={chip(filters.favorites)}
           >
-            <HeartIcon className="w-3.5 h-3.5" filled />
+            <HeartIcon className="w-4 h-4 text-oskg-red" filled />
             Favoriter ({favoriteCount})
           </button>
         )}
@@ -71,7 +71,7 @@ export default function SearchBar({
           aria-pressed={filters.accessible}
           className={chip(filters.accessible)}
         >
-          <AccessibleIcon className="w-3.5 h-3.5" />
+          <AccessibleIcon className="w-4 h-4" />
           Tillgängligt
         </button>
         <button
@@ -79,7 +79,7 @@ export default function SearchBar({
           aria-pressed={filters.bus}
           className={chip(filters.bus)}
         >
-          <BusIcon className="w-3.5 h-3.5" />
+          <BusIcon className="w-4 h-4" />
           Tar emot bussar
         </button>
 

@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Semi_Condensed, Inter } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { artists } from "@/data/artists";
 import { IS_PUBLIC, SITE } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const barlow = Barlow_Semi_Condensed({
-  variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
+// Familjen Grotesk: en svensk grotesk med egen karaktär, läsbar även i små storlekar.
+const grotesk = Familjen_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], display: "swap" });
 
 const count = artists.filter((a) => !a.isHall).length;
 const description = `Karta över ${count} konstnärer som öppnar sina ateljéer i östra Skåne ${SITE.dates} ${SITE.year}. Sök, spara favoriter och planera din runda.`;
@@ -18,7 +14,7 @@ const description = `Karta över ${count} konstnärer som öppnar sina ateljéer
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#1b1a18" },
+    { media: "(prefers-color-scheme: dark)", color: "#181818" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -46,9 +42,12 @@ const themeScript = `try{var s=localStorage.getItem("konstrundan-dark");if(s==="
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="sv" className={`${inter.variable} ${barlow.variable}`} suppressHydrationWarning>
+    <html lang="sv" className={grotesk.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Kartan hämtas från Google: öppna förbindelserna i förväg. */}
+        <link rel="preconnect" href="https://maps.googleapis.com" />
+        <link rel="preconnect" href="https://maps.gstatic.com" crossOrigin="" />
       </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         {children}

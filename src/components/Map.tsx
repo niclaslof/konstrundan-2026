@@ -5,12 +5,19 @@ import { APIProvider, Map as GoogleMap, useMap } from "@vis.gl/react-google-maps
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 import type { Artist } from "@/lib/types";
 import { clusterIcon, pinIcon, type PinIcon } from "@/lib/pin";
+import { artistImage } from "@/lib/site";
 
 interface MapProps {
+  /** Alla konstnärer. Nålarna skapas en gång, av dem. */
+  all: Artist[];
+  /** De som ska synas just nu (efter sökning och filter). */
   artists: Artist[];
   selectedArtist: Artist | null;
   onSelectArtist: (artist: Artist) => void;
+  /** Klick på kartan, utanför nålarna. */
+  onBackgroundClick: () => void;
   isFavorite: (id: number) => boolean;
+  isDark: boolean;
 }
 
 function toGoogleIcon(pin: PinIcon): google.maps.Icon {
@@ -21,34 +28,31 @@ function toGoogleIcon(pin: PinIcon): google.maps.Icon {
   };
 }
 
-function MarkerLayer({ artists, selectedArtist, onSelectArtist, isFavorite }: MapProps) {
+const isWide = () => window.matchMedia("(min-width: 768px)").matches;
+
+/** Hämtar konstnärens bild i förväg när pekaren är över nålen, så att panelen öppnas direkt. */
+const preloaded = new Set<number>();
+function preloadImage(artist: Artist) {
+  if (!artist.image || preloaded.has(artist.id)) return;
+  preloaded.add(artist.id);
+  new window.Image().src = artistImage(artist.id);
+}
+
+function MarkerLayer({ all, artists, selectedArtist, onSelectArtist, onBackgroundClick, isFavorite }: MapProps) {
   const map = useMap();
   const markersRef = useRef(new Map<number, google.maps.Marker>());
+  const iconStateRef = useRef(new Map<number, string>());
   const clustererRef = useRef<MarkerClusterer | null>(null);
-  const fittedRef = useRef(false);
+  const selectedId = selectedArtist?.id;
 
-  // Första gången: visa hela området med alla nålar.
-  useEffect(() => {
-    if (!map || fittedRef.current || artists.length === 0) return;
-    const bounds = new google.maps.LatLngBounds();
-    artists.forEach((a) => bounds.extend({ lat: a.lat, lng: a.lng }));
-    map.fitBounds(bounds, 48);
-    fittedRef.current = true;
-  }, [map, artists]);
-
-  useEffect(() => {
-    if (map && selectedArtist) {
-      map.panTo({ lat: selectedArtist.lat, lng: selectedArtist.lng });
-      if ((map.getZoom() ?? 0) < 13) map.setZoom(13);
-    }
-  }, [map, selectedArtist]);
-
-  // Nålarna skapas om när urvalet ändras, inte när en favorit eller markering ändras.
+  // Nålarna skapas en gång. Sökning, filter, favoriter och markering ändrar bara det som behövs.
   useEffect(() => {
     if (!map) return;
     const markers = markersRef.current;
+    const iconState = iconStateRef.current;
+    const bounds = new google.maps.LatLngBounds();
 
-    artists.forEach((artist) => {
+    all.forEach((artist) => {
       const marker = new google.maps.Marker({
         position: { lat: artist.lat, lng: artist.lng },
         title: artist.isHall ? artist.name : `${artist.id} ${artist.name}`,
@@ -57,12 +61,15 @@ function MarkerLayer({ artists, selectedArtist, onSelectArtist, isFavorite }: Ma
         optimized: true,
       });
       marker.addListener("click", () => onSelectArtist(artist));
+      marker.addListener("mouseover", () => preloadImage(artist));
       markers.set(artist.id, marker);
+      iconState.set(artist.id, "");
+      bounds.extend({ lat: artist.lat, lng: artist.lng });
     });
 
     const clusterer = new MarkerClusterer({
       map,
-      markers: [...markers.values()],
+      markers: [],
       renderer: {
         render: ({ count, position }) =>
           new google.maps.Marker({
@@ -75,25 +82,77 @@ function MarkerLayer({ artists, selectedArtist, onSelectArtist, isFavorite }: Ma
     });
     clustererRef.current = clusterer;
 
-    return () => {
-      clusterer.clearMarkers();
-      markers.forEach((m) => m.setMap(null));
-      markers.clear();
-    };
-  }, [map, artists, onSelectArtist]);
+    // Första vyn: hela området med alla nålar.
+    map.fitBounds(bounds, { top: 40, right: 32, bottom: 84, left: 32 });
+    const clickListener = map.addListener("click", onBackgroundClick);
 
+    return () => {
+      clickListener.remove();
+      clusterer.clearMarkers();
+      clusterer.setMap(null);
+      markers.forEach((m) => {
+        google.maps.event.clearInstanceListeners(m);
+        m.setMap(null);
+      });
+      markers.clear();
+      iconState.clear();
+      clustererRef.current = null;
+    };
+  }, [map, all, onSelectArtist, onBackgroundClick]);
+
+  // Urvalet. Den valda nålen hålls utanför klungorna så att den alltid syns.
+  useEffect(() => {
+    const clusterer = clustererRef.current;
+    if (!map || !clusterer) return;
+    const markers = markersRef.current;
+    const visible = artists.flatMap((a) => (a.id === selectedId ? [] : (markers.get(a.id) ?? [])));
+    clusterer.clearMarkers(true);
+    clusterer.addMarkers(visible);
+    if (selectedId !== undefined) markers.get(selectedId)?.setMap(map);
+  }, [map, all, artists, selectedId]);
+
+  // Utseendet: bara de nålar som faktiskt bytt läge ritas om.
   useEffect(() => {
     if (!map) return;
-    artists.forEach((artist) => {
+    all.forEach((artist) => {
       const marker = markersRef.current.get(artist.id);
       if (!marker) return;
-      const selected = selectedArtist?.id === artist.id;
-      marker.setIcon(
-        toGoogleIcon(pinIcon(artist.id, { hall: artist.isHall, favorite: isFavorite(artist.id), selected }))
-      );
+      const selected = selectedId === artist.id;
+      const favorite = isFavorite(artist.id);
+      const state = `${favorite ? "f" : ""}${selected ? "s" : ""}`;
+      if (iconStateRef.current.get(artist.id) === state) return;
+      iconStateRef.current.set(artist.id, state);
+      marker.setIcon(toGoogleIcon(pinIcon(artist.id, { hall: artist.isHall, favorite, selected })));
       marker.setZIndex(selected ? 1000 : artist.isHall ? 500 : undefined);
     });
-  }, [map, artists, selectedArtist, isFavorite]);
+  }, [map, all, selectedId, isFavorite]);
+
+  // Flytta kartan till den valda nålen. På mobilen täcker panelen nedre delen av kartan,
+  // så nålen läggs i remsan ovanför den.
+  useEffect(() => {
+    if (!map || !selectedArtist) return;
+    const zoom = Math.max(map.getZoom() ?? 0, 13);
+    if ((map.getZoom() ?? 0) < zoom) map.setZoom(zoom);
+
+    const target = new google.maps.LatLng(selectedArtist.lat, selectedArtist.lng);
+    const projection = map.getProjection();
+    if (projection && !isWide()) {
+      const mapHeight = map.getDiv().clientHeight;
+      const strip = mapHeight - window.innerHeight * 0.76;
+      const pinY = Math.min(64, Math.max(34, strip / 2));
+      const point = projection.fromLatLngToPoint(target);
+      if (point) {
+        const center = projection.fromPointToLatLng(
+          new google.maps.Point(point.x, point.y + (mapHeight / 2 - pinY) / 2 ** zoom)
+        );
+        if (center) {
+          map.panTo(center);
+          return;
+        }
+      }
+    }
+    map.panTo(target);
+  }, [map, selectedArtist]);
 
   return null;
 }
@@ -152,7 +211,7 @@ function UserLocationDot() {
   return (
     <button
       onClick={centerOnMe}
-      className="fixed bottom-5 left-3 z-10 w-11 h-11 rounded-full bg-panel shadow-lg flex items-center justify-center hover:bg-chip transition-colors"
+      className="fixed bottom-5 left-3 z-10 w-12 h-12 rounded-full bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.25)] flex items-center justify-center hover:bg-chip transition-colors"
       aria-label="Visa var jag är"
       title="Visa var jag är"
     >
@@ -177,21 +236,44 @@ function MapTypeToggle() {
   return (
     <button
       onClick={toggle}
-      className="fixed top-[calc(var(--top)+10px)] right-3 z-10 h-9 px-3.5 rounded-full bg-panel shadow-md text-xs font-semibold hover:bg-chip transition-colors"
+      className="fixed top-[calc(var(--top)+12px)] left-3 z-10 h-10 px-4 rounded-full bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.25)] text-sm font-semibold hover:bg-chip transition-colors"
     >
       {isSatellite ? "Karta" : "Satellit"}
     </button>
   );
 }
 
-const MAP_STYLES: google.maps.MapTypeStyle[] = [
-  { elementType: "geometry", stylers: [{ color: "#f4f1ec" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#f4f1ec" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#6a655f" }] },
+/** Ljus karta: neutral grund, så att nålarna och vägarna är det som syns. */
+const LIGHT_MAP: google.maps.MapTypeStyle[] = [
+  { elementType: "geometry", stylers: [{ color: "#f1f1ee" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#55554f" }] },
+  { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#1c1c1a" }] },
+  { featureType: "landscape.natural.landcover", elementType: "geometry", stylers: [{ color: "#e6ebdd" }] },
   { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#e2ddd5" }] },
-  { featureType: "water", elementType: "geometry", stylers: [{ color: "#bcd3e3" }] },
-  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#dde8d0" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#deded9" }] },
+  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#fbf3bf" }] },
+  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#e2d78f" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#bcd8e8" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#4d7187" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#dce7cf" }] },
+  { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+];
+
+const DARK_MAP: google.maps.MapTypeStyle[] = [
+  { elementType: "geometry", stylers: [{ color: "#1d1d1c" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#141414" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#a6a6a0" }] },
+  { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#e9e9e4" }] },
+  { featureType: "landscape.natural.landcover", elementType: "geometry", stylers: [{ color: "#1f241d" }] },
+  { featureType: "road", elementType: "geometry", stylers: [{ color: "#333331" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#1d1d1c" }] },
+  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#4a4635" }] },
+  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#1d1d1c" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#0d1a22" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5c7f93" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#1c261b" }] },
   { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] },
   { featureType: "transit", stylers: [{ visibility: "off" }] },
 ];
@@ -199,12 +281,15 @@ const MAP_STYLES: google.maps.MapTypeStyle[] = [
 export default function MapComponent(props: MapProps) {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
   const [mapLoaded, setMapLoaded] = useState(false);
-  const frame = "fixed top-[var(--top)] left-0 right-0 bottom-0";
+  // På pekskärm zoomar man med fingrarna; knapparna behövs bara med mus.
+  const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
+  // På stora skärmar ligger konstnärspanelen bredvid kartan, inte ovanpå den.
+  const frame = `fixed top-[var(--top)] left-0 bottom-0 right-0 ${props.selectedArtist ? "md:right-[var(--side)]" : ""}`;
 
   if (!apiKey) {
     return (
       <div className={`${frame} flex items-center justify-center bg-chip p-6`}>
-        <div className="text-center p-6 bg-panel rounded-2xl shadow-lg max-w-sm">
+        <div className="text-center p-6 bg-panel rounded-xl max-w-sm">
           <p className="font-semibold mb-1">Kartan kan inte visas</p>
           <p className="text-sm text-muted">
             Google Maps-nyckeln saknas. Lägg in <code className="text-xs">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> i
@@ -219,7 +304,7 @@ export default function MapComponent(props: MapProps) {
     <>
       {!mapLoaded && (
         <div className={`${frame} flex items-center justify-center bg-paper z-10`}>
-          <p className="text-sm text-muted">Laddar kartan…</p>
+          <p className="text-sm text-muted">Hämtar kartan…</p>
         </div>
       )}
       <div className={`${frame} z-0`}>
@@ -229,12 +314,13 @@ export default function MapComponent(props: MapProps) {
             defaultZoom={10}
             gestureHandling="greedy"
             mapTypeControl={false}
-            zoomControl={true}
+            zoomControl={!touch}
             streetViewControl={false}
             fullscreenControl={false}
             clickableIcons={false}
             className="w-full h-full"
-            styles={MAP_STYLES}
+            backgroundColor={props.isDark ? "#1d1d1c" : "#f1f1ee"}
+            styles={props.isDark ? DARK_MAP : LIGHT_MAP}
           >
             <MarkerLayer {...props} />
             <UserLocationDot />
