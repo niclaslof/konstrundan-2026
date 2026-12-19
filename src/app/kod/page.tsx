@@ -13,6 +13,8 @@ export default async function KodPage({
   const params = await searchParams;
   const wrong = params.fel === "1";
   const next = safeNext(params.till);
+  // Utan kod i Vercel kan ingen släppas in. Säg det rakt ut i stället för att avvisa varje försök.
+  const configured = Boolean(process.env.SITE_ACCESS_CODE?.trim());
 
   return (
     <main className="min-h-screen flex items-center justify-center p-6">
@@ -20,9 +22,11 @@ export default async function KodPage({
         <Logo height={40} />
         <h1 className="font-display font-bold text-2xl tracking-tight mt-6">{SITE.title}</h1>
         <p className="text-sm text-muted mt-2 leading-relaxed">
-          Kartan är inte släppt än. Ange koden du har fått för att förhandsgranska den.
+          {configured
+            ? "Kartan är inte släppt än. Ange koden du har fått för att förhandsgranska den."
+            : "Kartan är inte släppt än och förhandsvisningen är inte påslagen. Ingen kod är inlagd för sajten."}
         </p>
-        <form action="/api/kod" method="post" className="mt-5">
+        <form action="/api/kod" method="post" className={configured ? "mt-5" : "hidden"}>
           <input type="hidden" name="till" value={next} />
           <label htmlFor="kod" className="block text-xs font-semibold mb-1.5">
             Kod
