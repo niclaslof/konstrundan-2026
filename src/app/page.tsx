@@ -15,8 +15,10 @@ import type { Artist } from "@/lib/types";
 import { SITE } from "@/lib/site";
 import { useFavorites } from "@/lib/useFavorites";
 import { useDarkMode } from "@/lib/useDarkMode";
+import { useSelectedId } from "@/lib/useSelectedId";
 
 const artistCount = artists.filter((a) => !a.isHall).length;
+const byId = new Map(artists.map((a) => [a.id, a]));
 
 const techniques = [
   ...new Set(artists.flatMap((a) => (a.isHall ? [] : (a.technique ?? "").split(",").map((t) => t.trim())))),
@@ -35,7 +37,6 @@ function fold(s: string) {
 export default function Home() {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<Filters>({ accessible: false, bus: false, favorites: false, technique: "" });
-  const [selectedArtist, setSelectedArtist] = useState<Artist | null>(null);
   const [listOpen, setListOpen] = useState(false);
   const [routeOpen, setRouteOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
@@ -43,13 +44,17 @@ export default function Home() {
   const { favoriteIds, favoriteCount, toggleFavorite, isFavorite } = useFavorites();
   const { isDark, toggle: toggleDark } = useDarkMode();
 
-  const selectArtist = useCallback((artist: Artist) => {
-    setSelectedArtist(artist);
-    // Underlag till sammanställningen efter Konstrundan: vilka konstnärer som visas mest.
-    track("konstnar_visad", { nr: artist.id, namn: artist.name });
-  }, []);
+  const { selectedId, select, clear: closePanel } = useSelectedId();
+  const selectedArtist = selectedId === null ? null : (byId.get(selectedId) ?? null);
 
-  const closePanel = useCallback(() => setSelectedArtist(null), []);
+  const selectArtist = useCallback(
+    (artist: Artist) => {
+      select(artist.id);
+      // Underlag till sammanställningen efter Konstrundan: vilka konstnärer som visas mest.
+      track("konstnar_visad", { nr: artist.id, namn: artist.name });
+    },
+    [select]
+  );
 
   const onlyFavorites = filters.favorites && favoriteCount > 0;
 
@@ -88,6 +93,11 @@ export default function Home() {
         onFiltersChange={setFilters}
         favoriteCount={favoriteCount}
         techniques={techniques}
+        results={filtered}
+        onSelect={(artist) => {
+          setQuery("");
+          selectArtist(artist);
+        }}
       />
 
       <MapComponent
@@ -112,6 +122,8 @@ export default function Home() {
 
       <ArtistPanel
         artist={selectedArtist}
+        all={artists}
+        onSelect={selectArtist}
         onClose={closePanel}
         isFavorite={selectedArtist ? isFavorite(selectedArtist.id) : false}
         onToggleFavorite={() => selectedArtist && toggleFavorite(selectedArtist.id)}

@@ -62,6 +62,13 @@ Där finns också två val:
   `<nr>-l.webp` (helskärm). Alla verk visas i samma ram, hela och utan beskärning. Ramens höjd
   ställs i `src/components/ArtistPicture.tsx`.
 
+## Länkar
+
+- `/?nr=101` öppnar kartan med konstnär nr 101 vald. Adressen följer med när man klickar runt,
+  så bakåtknappen stänger panelen.
+- `/artist/101` är konstnärens egen sida. Det är den som delas från panelen, eftersom den har
+  namn och bild i förhandsvisningen när länken klistras in i t.ex. Facebook eller sms.
+
 ## Släppa kartan
 
 1. Sätt `SITE_PUBLIC=true` och `SITE_URL` i Vercel och bygg om.

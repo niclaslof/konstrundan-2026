@@ -53,6 +53,11 @@ html.dark {
 html {
   color-scheme: light;
 }
+/* Kartan fyller sidan: ingen "dra för att ladda om" när man drar i en panel. */
+html,
+body {
+  overscroll-behavior: none;
+}
 html.dark {
   color-scheme: dark;
 }

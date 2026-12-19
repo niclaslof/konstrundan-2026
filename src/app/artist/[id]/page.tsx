@@ -48,8 +48,8 @@ export default async function ArtistPage({ params }: Props) {
       <header className="sticky top-0 z-10 h-14 bg-panel border-b border-line flex items-center gap-3 px-3 md:px-5">
         <Logo height={32} />
         <div className="w-px h-8 bg-line" />
-        <Link href="/" className="inline-flex items-center gap-2 h-11 text-[0.9375rem] font-semibold">
-          <ArrowLeftIcon className="w-[1.125rem] h-[1.125rem]" /> <span className="link">Till kartan</span>
+        <Link href={`/?nr=${artist.id}`} className="inline-flex items-center gap-2 h-11 text-[0.9375rem] font-semibold">
+          <ArrowLeftIcon className="w-[1.125rem] h-[1.125rem]" /> <span className="link">Visa på kartan</span>
         </Link>
       </header>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState, type CSSProperties } from "react";
 import type { Artist } from "@/lib/types";
 import { artistImage } from "@/lib/site";
 import { AccessibleIcon, Ball, BusIcon, CloseIcon, HeartIcon } from "./Icons";
@@ -25,6 +26,18 @@ export default function ArtistList({
   onToggleFavorite,
 }: ArtistListProps) {
   const sorted = [...artists].sort((a, b) => a.id - b.id);
+  const [view, setView] = useState<"list" | "pictures">("list");
+
+  // Bildvyn: två spalter där nästa verk alltid läggs i den kortaste, så att numren går i läsordning.
+  const columns: Artist[][] = [[], []];
+  const heights = [0, 0];
+  for (const artist of sorted) {
+    const shorter = heights[1] < heights[0] ? 1 : 0;
+    columns[shorter].push(artist);
+    heights[shorter] += (artist.image ? artist.image.h / artist.image.w : 0.75) + 0.3;
+  }
+  const tab = (on: boolean) =>
+    `h-8 px-3 rounded-md text-sm font-semibold transition-colors ${on ? "bg-panel text-ink shadow-[0_1px_2px_rgb(0_0_0/0.18)]" : "text-muted hover:text-ink"}`;
 
   return (
     <div
@@ -38,6 +51,18 @@ export default function ArtistList({
         <h2 className="font-bold text-base">
           {artists.length === total ? `${total} platser` : `${artists.length} av ${total}`}
         </h2>
+        <div role="group" aria-label="Visa som" className="ml-auto mr-1 flex p-1 rounded-lg bg-chip">
+          <button onClick={() => setView("list")} aria-pressed={view === "list"} className={tab(view === "list")}>
+            Lista
+          </button>
+          <button
+            onClick={() => setView("pictures")}
+            aria-pressed={view === "pictures"}
+            className={tab(view === "pictures")}
+          >
+            Bilder
+          </button>
+        </div>
         <button
           onClick={onClose}
           aria-label="Stäng listan"
@@ -47,7 +72,57 @@ export default function ArtistList({
         </button>
       </div>
 
-      <ul className="overflow-y-auto overscroll-contain flex-1">
+      {view === "pictures" && (
+        <div className="overflow-y-auto overscroll-contain flex-1 p-3">
+          {sorted.length === 0 && (
+            <p className="px-1 py-3 text-muted">Ingen konstnär matchar. Prova ett annat namn eller en annan ort.</p>
+          )}
+          {/* Varje verk behåller sitt eget format. */}
+          <div className="grid grid-cols-2 gap-3 items-start">
+            {columns.map((column, index) => (
+              <ul key={index} className="min-w-0">
+                {column.map((artist) => (
+                  <li key={artist.id} className="mb-4">
+                    <button
+                      onClick={() => {
+                        onSelect(artist);
+                        onClose();
+                      }}
+                      className="group block w-full text-left"
+                    >
+                      {artist.image ? (
+                        <Image
+                          src={artistImage(artist.id, "t")}
+                          alt={`Verk av ${artist.name}`}
+                          width={artist.image.w}
+                          height={artist.image.h}
+                          unoptimized
+                          loading="lazy"
+                          className="art-wall block w-full h-auto rounded-[3px]"
+                          style={{ "--tint": artist.image.tint } as CSSProperties}
+                        />
+                      ) : (
+                        <span className="art-wall flex items-center justify-center aspect-[4/3] rounded-[3px]">
+                          <Ball size={40} />
+                        </span>
+                      )}
+                      <span className="mt-1.5 flex items-baseline gap-2">
+                        <span className="font-bold tabular-nums">{artist.id}</span>
+                        <span className="min-w-0 flex-1 text-sm leading-snug group-hover:underline underline-offset-2">
+                          {artist.name}
+                        </span>
+                        {isFavorite(artist.id) && <HeartIcon className="w-3.5 h-3.5 shrink-0 text-oskg-red" filled />}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <ul className={`overflow-y-auto overscroll-contain flex-1 ${view === "list" ? "" : "hidden"}`}>
         {sorted.length === 0 && (
           <li className="px-4 py-6 text-muted">Ingen konstnär matchar. Prova ett annat namn eller en annan ort.</li>
         )}
