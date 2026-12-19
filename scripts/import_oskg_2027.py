@@ -229,6 +229,10 @@ def main(xlsx, img_dir):
     print(f"{len(out)} poster, {len(used)} bilder")
     for w in warn:
         print("VARNING:", w)
+    # Körsträckorna hör ihop med adresserna: bygg om tabellen och varna om någon adress saknas.
+    import import_drive
+
+    import_drive.main()
 
 
 if __name__ == "__main__":

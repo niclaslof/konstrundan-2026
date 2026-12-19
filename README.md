@@ -66,6 +66,21 @@ Där finns också två val:
   `<nr>-l.webp` (helskärm). Alla verk visas i samma ram, hela och utan beskärning. Ramens höjd
   ställs i `src/components/ArtistPicture.tsx`.
 
+## Körsträckor
+
+Körtid och körsträcka i "Min runda" och "I närheten" kommer från Google Maps, men hämtas inte när
+besökarna använder kartan. Alla sträckor mellan adresserna är hämtade en gång och ligger i
+`data/oskg-2027/drive.json`. Därför kostar det ingenting per besökare, och det fungerar utan uppkoppling.
+
+- När adresser läggs till eller flyttas behöver tabellen hämtas om. `scripts/import_oskg_2027.py` varnar
+  för de nummer som saknas. Tills dess visar appen en uppskattning för just dem, med "ca" framför.
+- Hämta om: följ anvisningen överst i `scripts/drive_matrix.js` (körs i webbläsarens konsol på kartan),
+  lägg filen som `data/oskg-2027/drive.json` och kör `python scripts/import_drive.py`.
+- Kostnad hos Google: ett anrop per par av adresser, 76 adresser ger 5 776. De första 10 000 per månad
+  är utan kostnad, därefter 5 USD per 1 000. En hämtning ryms alltså i det som är gratis, två samma
+  månad gör det inte.
+- "Närmast mig" i listan räknar fågelvägen, eftersom besökarens position inte finns i tabellen.
+
 ## Språk
 
 Alla texter i gränssnittet finns på svenska och engelska i `src/lib/i18n.ts`. Svenska är förvalt, och

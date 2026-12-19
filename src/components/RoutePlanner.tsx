@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import type { Artist } from "@/lib/types";
-import { distanceKm, formatDistance, shortestOrder } from "@/lib/geo";
+import { driveBetween, formatMinutes, quickestOrder } from "@/lib/drive";
+import { distanceKm, formatDistance } from "@/lib/geo";
 import { useLang } from "@/lib/i18n";
-import { CloseIcon, PinIcon, RouteIcon, ShareIcon } from "./Icons";
+import { SITE } from "@/lib/site";
+import { CloseIcon, PinIcon, PrintIcon, RouteIcon, ShareIcon } from "./Icons";
 
 interface RoutePlannerProps {
   /** Favoriterna i den ordning rundan körs. */
@@ -30,10 +32,12 @@ export default function RoutePlanner({
   const [gettingPos, setGettingPos] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const legs = route.map((stop, i) => (i === 0 ? 0 : distanceKm(route[i - 1], stop)));
-  const distance = legs.reduce((sum, km) => sum + km, 0);
-  // Grov uppskattning: fågelvägen i 50 km/h.
-  const driveTime = Math.round((distance / 50) * 60);
+  // Körsträcka och körtid mellan stoppen, från tabellen som hämtats från Google Maps.
+  const legs = route.map((stop, i) => (i === 0 ? null : driveBetween(route[i - 1], stop)));
+  const km = legs.reduce((sum, leg) => sum + (leg?.km ?? 0), 0);
+  const minutes = legs.reduce((sum, leg) => sum + (leg?.min ?? 0), 0);
+  // Någon sträcka är uppskattad (adressen saknas i tabellen): säg "ca".
+  const approx = legs.some((leg) => leg && !leg.exact) ? `${t.approximately} ` : "";
 
   const handleGetPosition = () => {
     setGettingPos(true);
@@ -45,6 +49,16 @@ export default function RoutePlanner({
       () => setGettingPos(false),
       { enableHighAccuracy: true, timeout: 10000 }
     );
+  };
+
+  const handleSort = () => {
+    if (!userPos) {
+      onReorder(quickestOrder(route).map((a) => a.id));
+      return;
+    }
+    // Börja med det stopp som ligger närmast besökaren, och ordna resten efter det.
+    const nearest = route.reduce((best, stop) => (distanceKm(userPos, stop) < distanceKm(userPos, best) ? stop : best));
+    onReorder(quickestOrder([nearest, ...route.filter((a) => a !== nearest)], true).map((a) => a.id));
   };
 
   const handleOpenGoogleMaps = () => {
@@ -139,49 +153,60 @@ export default function RoutePlanner({
               <div className="text-[0.8125rem] text-muted">{t.stops}</div>
             </div>
             <div>
-              <div className="text-lg font-bold leading-tight tabular-nums">{t.approxKm(distance.toFixed(0))}</div>
-              <div className="text-[0.8125rem] text-muted">{t.crowFlies}</div>
+              <div className="text-lg font-bold leading-tight tabular-nums">
+                {approx}
+                {formatDistance(km, lang)}
+              </div>
+              <div className="text-[0.8125rem] text-muted">{t.driveDistance}</div>
             </div>
             <div>
-              <div className="text-lg font-bold leading-tight tabular-nums">{t.approxMin(driveTime)}</div>
+              <div className="text-lg font-bold leading-tight tabular-nums">
+                {approx}
+                {formatMinutes(minutes)}
+              </div>
               <div className="text-[0.8125rem] text-muted">{t.driveTime}</div>
             </div>
           </div>
         )}
 
         <ol className="overflow-y-auto flex-1 px-2 py-2">
-          {route.map((artist, i) => (
-            <li key={artist.id}>
-              <button
-                onClick={() => onSelectArtist(artist)}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left hover:bg-chip transition-colors"
-              >
-                <span className="flex flex-col items-center shrink-0">
-                  <span className="w-7 h-7 rounded-full bg-ink text-panel flex items-center justify-center text-[0.8125rem] font-bold tabular-nums">
-                    {i + 1}
+          {route.map((artist, i) => {
+            const leg = legs[i];
+            return (
+              <li key={artist.id}>
+                <button
+                  onClick={() => onSelectArtist(artist)}
+                  className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left hover:bg-chip transition-colors"
+                >
+                  <span className="flex flex-col items-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-ink text-panel flex items-center justify-center text-[0.8125rem] font-bold tabular-nums">
+                      {i + 1}
+                    </span>
+                    {i < route.length - 1 && <span className="w-0.5 h-4 bg-line mt-1" />}
                   </span>
-                  {i < route.length - 1 && <span className="w-0.5 h-4 bg-line mt-1" />}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold truncate">{artist.name}</span>
-                  <span className="block text-sm text-muted truncate">{t.nr(artist.id, artist.location)}</span>
-                </span>
-                {i > 0 && (
-                  <span className="ml-auto text-sm text-muted shrink-0 tabular-nums">
-                    {formatDistance(legs[i], lang)}
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold truncate">{artist.name}</span>
+                    <span className="block text-sm text-muted truncate">{t.nr(artist.id, artist.location)}</span>
                   </span>
-                )}
-              </button>
-            </li>
-          ))}
+                  {leg &&
+                    (leg.km < 0.05 ? (
+                      <span className="ml-auto shrink-0 text-sm text-muted">{t.samePlace}</span>
+                    ) : (
+                      <span className="ml-auto shrink-0 text-right tabular-nums">
+                        <span className="block text-sm font-semibold">{formatMinutes(leg.min)}</span>
+                        <span className="block text-[0.8125rem] text-muted">{formatDistance(leg.km, lang)}</span>
+                      </span>
+                    ))}
+                </button>
+              </li>
+            );
+          })}
+          {route.length > 1 && <li className="px-3 pt-2 pb-1 text-[0.8125rem] text-muted">{t.routeNote}</li>}
         </ol>
 
         <div className="px-5 py-4 border-t border-line flex flex-col gap-2 shrink-0">
           {route.length > 2 && (
-            <button
-              onClick={() => onReorder(shortestOrder(route, userPos ?? undefined).map((a) => a.id))}
-              className={`${secondary} w-full`}
-            >
+            <button onClick={handleSort} className={`${secondary} w-full`}>
               {t.sortShortest}
             </button>
           )}
@@ -194,7 +219,7 @@ export default function RoutePlanner({
             <button
               onClick={handleShare}
               title={t.shareRound}
-              className={`${secondary} relative ${route.length > 1 ? "px-4" : "flex-1"}`}
+              className={`${secondary} relative ${route.length > 1 ? "w-12" : "flex-1"}`}
             >
               <ShareIcon className="w-4 h-4" />
               {route.length > 1 ? <span className="sr-only">{t.shareRound}</span> : t.shareRound}
@@ -207,6 +232,10 @@ export default function RoutePlanner({
                 </span>
               )}
             </button>
+            <button onClick={() => window.print()} title={t.printRound} className={`${secondary} w-12`}>
+              <PrintIcon className="w-4 h-4" />
+              <span className="sr-only">{t.printRound}</span>
+            </button>
           </div>
           <button
             onClick={handleOpenGoogleMaps}
@@ -217,6 +246,50 @@ export default function RoutePlanner({
           {route.length > 10 && <p className="text-[0.8125rem] text-muted text-center">{t.tenStops}</p>}
         </div>
       </div>
+
+      {/* Syns bara på utskriften: rundan som en lista att ha med i bilen. */}
+      <section className="print-sheet">
+        <h1>
+          {SITE.title}: {t.printTitle}
+        </h1>
+        <p className="print-meta">
+          {t.dates}. {t.stops}: {route.length}
+          {route.length > 1 && `. ${t.driveDistance}: ${approx}${formatDistance(km, lang)}. ${t.driveTime}: ${approx}${formatMinutes(minutes)}`}
+          .
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>{t.printStop}</th>
+              <th>{t.number}</th>
+              <th>{t.address}</th>
+              <th>{t.phone}</th>
+              <th>{t.printFromPrevious}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {route.map((artist, i) => {
+              const leg = legs[i];
+              return (
+                <tr key={artist.id}>
+                  <td>{i + 1}</td>
+                  <td>{artist.id}</td>
+                  <td>
+                    <strong>{artist.name}</strong>
+                    <br />
+                    {artist.address}
+                  </td>
+                  <td>{artist.phone}</td>
+                  <td>{leg ? (leg.km < 0.05 ? t.samePlace : `${formatMinutes(leg.min)}, ${formatDistance(leg.km, lang)}`) : ""}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="print-note">
+          {t.routeNote} {SITE.org}, {SITE.orgUrl.replace("https://", "")}.
+        </p>
+      </section>
     </>
   );
 }

@@ -151,3 +151,71 @@ html.dark .art-wall {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Utskrift av Min runda: bara listan skrivs ut, svart på vitt. */
+.print-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .print-sheet,
+  .print-sheet * {
+    visibility: visible !important;
+  }
+  .print-sheet {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    color: #000;
+    background: #fff;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+  .print-sheet h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .print-sheet .print-meta {
+    margin: 4pt 0 14pt;
+  }
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .print-sheet th {
+    text-align: left;
+    font-size: 9pt;
+    font-weight: 400;
+    color: #444;
+    padding: 0 8pt 4pt 0;
+    border-bottom: 1pt solid #000;
+  }
+  .print-sheet td {
+    vertical-align: top;
+    padding: 6pt 8pt 6pt 0;
+    border-bottom: 0.5pt solid #999;
+  }
+  .print-sheet th,
+  .print-sheet td:nth-child(n + 4) {
+    white-space: nowrap;
+  }
+  .print-sheet tr {
+    break-inside: avoid;
+  }
+  .print-sheet .print-note {
+    margin-top: 12pt;
+    font-size: 9pt;
+    color: #444;
+  }
+}

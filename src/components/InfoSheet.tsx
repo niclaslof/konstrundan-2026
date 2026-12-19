@@ -3,6 +3,7 @@
 import { AccessibleIcon, Ball, BusIcon, CheckIcon, CloseIcon, HeartIcon } from "./Icons";
 import { SITE } from "@/lib/site";
 import { useT } from "@/lib/i18n";
+import { useInstall } from "@/lib/useInstall";
 
 interface InfoSheetProps {
   open: boolean;
@@ -14,6 +15,7 @@ interface InfoSheetProps {
 
 export default function InfoSheet({ open, onClose, count, isDark, onToggleDark }: InfoSheetProps) {
   const t = useT();
+  const { help, install } = useInstall();
   if (!open) return null;
   return (
     <>
@@ -61,11 +63,27 @@ export default function InfoSheet({ open, onClose, count, isDark, onToggleDark }
           </li>
         </ul>
 
+        {help !== "none" && (
+          <div className="mt-6 border-t border-line pt-4">
+            <h3 className="font-bold mb-1.5">{t.installTitle}</h3>
+            {help === "button" ? (
+              <button
+                onClick={install}
+                className="mt-1 h-12 px-5 rounded-lg bg-ink text-panel text-[0.9375rem] font-semibold hover:opacity-85 transition-opacity"
+              >
+                {t.installButton}
+              </button>
+            ) : (
+              <p className="text-muted">{help === "ios" ? t.installIos : t.installOther}</p>
+            )}
+          </div>
+        )}
+
         <button
           role="switch"
           aria-checked={isDark}
           onClick={onToggleDark}
-          className="mt-6 w-full flex items-center justify-between border-t border-line pt-4 font-semibold"
+          className={`w-full flex items-center justify-between border-t border-line pt-4 font-semibold ${help === "none" ? "mt-6" : "mt-4"}`}
         >
           {t.darkMode}
           <span

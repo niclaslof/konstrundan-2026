@@ -113,6 +113,7 @@ export default function ArtistList({
           </button>
         </div>
         {wantNearest && position.status === "asking" && <p className="w-full text-muted">{t.gettingPosition}</p>}
+        {here && <p className="w-full text-[0.8125rem] text-muted">{t.crowFromYou}</p>}
         {wantNearest && position.status === "denied" && (
           <p role="alert" className="w-full text-error">
             {t.positionDenied}

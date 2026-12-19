@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import type { Artist } from "@/lib/types";
-import { distanceKm, formatDistance } from "@/lib/geo";
+import { driveBetween, formatMinutes } from "@/lib/drive";
+import { formatDistance } from "@/lib/geo";
 import { artistImage } from "@/lib/site";
 import { ArtistFacts, ArtistHeading, DirectionsButton } from "./ArtistDetails";
 import ArtistPicture from "./ArtistPicture";
@@ -60,10 +61,11 @@ export default function ArtistPanel({
 
   const nearby = useMemo(() => {
     if (!artist) return [];
+    // De tre som går fortast att köra till.
     return all
       .filter((a) => a.id !== artist.id)
-      .map((a) => ({ artist: a, km: distanceKm(artist, a) }))
-      .sort((a, b) => a.km - b.km)
+      .map((a) => ({ artist: a, leg: driveBetween(artist, a) }))
+      .sort((a, b) => a.leg.min - b.leg.min || a.leg.km - b.leg.km)
       .slice(0, 3);
   }, [all, artist]);
 
@@ -176,7 +178,7 @@ export default function ArtistPanel({
 
           <h3 className="mt-7 mb-1 font-bold">{t.nearby}</h3>
           <ul>
-            {nearby.map(({ artist: other, km }) => (
+            {nearby.map(({ artist: other, leg }) => (
               <li key={other.id} className="border-b border-line last:border-b-0">
                 <button
                   onClick={() => onSelect(other)}
@@ -201,12 +203,19 @@ export default function ArtistPanel({
                     <span className="block font-semibold leading-snug truncate">{other.name}</span>
                     <span className="block text-sm text-muted truncate">{t.nr(other.id, other.location)}</span>
                   </span>
-                  <span className="shrink-0 text-sm text-muted tabular-nums">{formatDistance(km, lang, t.samePlace)}</span>
+                  {leg.km < 0.05 ? (
+                    <span className="shrink-0 text-sm text-muted">{t.samePlace}</span>
+                  ) : (
+                    <span className="shrink-0 text-right tabular-nums">
+                      <span className="block text-sm font-semibold">{formatMinutes(leg.min)}</span>
+                      <span className="block text-[0.8125rem] text-muted">{formatDistance(leg.km, lang)}</span>
+                    </span>
+                  )}
                 </button>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[0.8125rem] text-muted">{t.asCrowFlies}</p>
+          <p className="mt-2 text-[0.8125rem] text-muted">{t.byCar}</p>
         </div>
       </div>
 
