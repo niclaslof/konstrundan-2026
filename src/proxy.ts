@@ -13,7 +13,7 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname === "/kod" || pathname === "/api/kod") return hidden(NextResponse.next());
 
-  const code = process.env.SITE_ACCESS_CODE;
+  const code = process.env.SITE_ACCESS_CODE?.trim();
   const cookie = request.cookies.get(ACCESS_COOKIE)?.value;
   if (code && cookie && cookie === (await accessToken(code))) return hidden(NextResponse.next());
 

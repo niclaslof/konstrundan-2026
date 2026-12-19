@@ -5,7 +5,8 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const given = String(form.get("kod") ?? "").trim();
   const next = safeNext(form.get("till"));
-  const code = process.env.SITE_ACCESS_CODE;
+  // Ett mellanslag eller radbrott som följt med när koden klistrades in i Vercel ska inte låsa ute någon.
+  const code = process.env.SITE_ACCESS_CODE?.trim();
 
   if (!code || given.toLowerCase() !== code.toLowerCase()) {
     const back = new URL("/kod", request.url);
