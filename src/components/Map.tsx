@@ -134,6 +134,12 @@ function MarkerLayer({
     clusterTitle.current = t.cluster;
   }, [t]);
 
+  // Den senast valda konstnären, för läsning när kartan just har laddats.
+  const selectedRef = useRef(selectedArtist);
+  useEffect(() => {
+    selectedRef.current = selectedArtist;
+  }, [selectedArtist]);
+
   // Nålarna skapas en gång. Sökning, filter, favoriter och markering ändrar bara det som behövs.
   useEffect(() => {
     if (!map) return;
@@ -180,10 +186,17 @@ function MarkerLayer({
     });
     clustererRef.current = clusterer;
 
-    fitTo(
-      map,
-      all.filter((a) => distanceKm(hall, a) <= START_RADIUS_KM)
-    );
+    const first = selectedRef.current;
+    if (first) {
+      // Sidan öppnades med en länk till en konstnär: börja där i stället för i översikten.
+      map.setCenter({ lat: first.lat, lng: first.lng });
+      map.setZoom(14);
+    } else {
+      fitTo(
+        map,
+        all.filter((a) => distanceKm(hall, a) <= START_RADIUS_KM)
+      );
+    }
     const clickListener = map.addListener("click", onBackgroundClick);
     // När kartan rör sig ligger pekaren inte längre över samma nål.
     const moveListener = map.addListener("bounds_changed", () => setHover(null));
@@ -243,27 +256,38 @@ function MarkerLayer({
   // så nålen läggs i remsan ovanför den.
   useEffect(() => {
     if (!map || !selectedArtist) return;
-    const zoom = Math.max(map.getZoom() ?? 0, 13);
-    if ((map.getZoom() ?? 0) < zoom) map.setZoom(zoom);
 
-    const target = new google.maps.LatLng(selectedArtist.lat, selectedArtist.lng);
-    const projection = map.getProjection();
-    if (projection && !isWide()) {
-      const mapHeight = map.getDiv().clientHeight;
-      const strip = mapHeight - window.innerHeight * 0.76;
-      const pinY = Math.min(64, Math.max(34, strip / 2));
-      const point = projection.fromLatLngToPoint(target);
-      if (point) {
-        const center = projection.fromPointToLatLng(
-          new google.maps.Point(point.x, point.y + (mapHeight / 2 - pinY) / 2 ** zoom)
-        );
-        if (center) {
-          map.panTo(center);
-          return;
+    const go = () => {
+      const zoom = Math.max(map.getZoom() ?? 0, 13);
+      if ((map.getZoom() ?? 0) < zoom) map.setZoom(zoom);
+
+      const target = new google.maps.LatLng(selectedArtist.lat, selectedArtist.lng);
+      const projection = map.getProjection();
+      if (projection && !isWide()) {
+        const mapHeight = map.getDiv().clientHeight;
+        const strip = mapHeight - window.innerHeight * 0.76;
+        const pinY = Math.min(64, Math.max(34, strip / 2));
+        const point = projection.fromLatLngToPoint(target);
+        if (point) {
+          const center = projection.fromPointToLatLng(
+            new google.maps.Point(point.x, point.y + (mapHeight / 2 - pinY) / 2 ** zoom)
+          );
+          if (center) {
+            map.panTo(center);
+            return;
+          }
         }
       }
+      map.panTo(target);
+    };
+
+    if (map.getProjection()) {
+      go();
+      return;
     }
-    map.panTo(target);
+    // Kartan har just skapats: vänta tills den kan räkna om koordinater till bildpunkter.
+    const once = google.maps.event.addListenerOnce(map, "projection_changed", go);
+    return () => once.remove();
   }, [map, selectedArtist]);
 
   // Rundan: en streckad linje mellan stoppen, i ordning. Den går fågelvägen, inte längs vägarna.
