@@ -1,136 +1,106 @@
 "use client";
 
-import { useState } from "react";
-import { RegionId, REGIONS, TechniqueFilter, techniques } from "@/lib/types";
+import { AccessibleIcon, BusIcon, CloseIcon, HeartIcon, SearchIcon } from "./Icons";
+import { SITE } from "@/lib/site";
+
+export interface Filters {
+  accessible: boolean;
+  bus: boolean;
+  favorites: boolean;
+  technique: string;
+}
 
 interface SearchBarProps {
   query: string;
   onQueryChange: (q: string) => void;
-  activeFilters: TechniqueFilter[];
-  onFilterToggle: (f: TechniqueFilter) => void;
-  onClearFilters: () => void;
-  activeRegions: RegionId[];
-  onRegionToggle: (r: RegionId) => void;
-  availableRegions: RegionId[];
-  showFavoritesOnly: boolean;
-  onToggleFavorites: () => void;
+  filters: Filters;
+  onFiltersChange: (f: Filters) => void;
   favoriteCount: number;
+  techniques: string[];
 }
 
 export default function SearchBar({
   query,
   onQueryChange,
-  activeFilters,
-  onFilterToggle,
-  onClearFilters,
-  activeRegions,
-  onRegionToggle,
-  availableRegions,
-  showFavoritesOnly,
-  onToggleFavorites,
+  filters,
+  onFiltersChange,
   favoriteCount,
+  techniques,
 }: SearchBarProps) {
-  const [filtersOpen, setFiltersOpen] = useState(false);
-
-  const pill =
-    "px-2 py-0.5 md:px-2.5 md:py-1 rounded-full text-[0.6rem] md:text-[0.65rem] font-semibold cursor-pointer whitespace-nowrap transition-all border";
-
-  const activeCount = activeFilters.length;
+  const chip = (on: boolean) =>
+    `shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border transition-colors ${
+      on ? "bg-ink text-panel border-ink" : "bg-panel text-ink border-line hover:border-muted"
+    }`;
 
   return (
-    <div className="fixed top-[36px] md:top-[40px] left-0 right-0 z-40">
-      {/* Main bar */}
-      <div className="bg-white/95 dark:bg-stone-900/95 backdrop-blur-sm border-b border-stone-200 dark:border-stone-700 px-2 py-1 md:px-4 md:py-1.5">
-        <div className="flex items-center gap-1.5">
-          {/* Search */}
+    <div className="fixed top-14 left-0 right-0 z-40 h-12 bg-panel/95 backdrop-blur-sm border-b border-line">
+      <div className="h-full flex items-center gap-2 px-3 md:px-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <label className="relative shrink-0 w-44 md:w-64">
+          <span className="sr-only">Sök konstnär eller ort</span>
+          <SearchIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
           <input
-            type="text"
+            type="search"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Sök konstnär..."
-            className="px-2 py-1 rounded-full border border-stone-300 dark:border-stone-600 text-[0.65rem] md:text-xs w-28 md:w-44 bg-white dark:bg-stone-800 dark:text-stone-100 outline-none focus:border-[#b45309] transition-colors shrink-0"
+            placeholder="Sök namn, ort"
+            className="w-full h-8 pl-8 pr-7 rounded-full border border-line bg-paper text-[16px] md:text-sm placeholder:text-muted outline-none focus:border-ink [&::-webkit-search-cancel-button]:hidden"
           />
-
-          {/* Favorites */}
-          {favoriteCount > 0 && (
+          {query && (
             <button
-              onClick={onToggleFavorites}
-              className={`${pill} ${
-                showFavoritesOnly
-                  ? "bg-amber-500 border-amber-500 text-white"
-                  : "bg-white dark:bg-stone-800 border-amber-300 text-amber-600"
-              }`}
+              onClick={() => onQueryChange("")}
+              aria-label="Rensa sökningen"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center text-muted hover:text-ink"
             >
-              ♥{favoriteCount}
+              <CloseIcon className="w-3.5 h-3.5" />
             </button>
           )}
+        </label>
 
-          {/* Region pills – always visible */}
-          {availableRegions.map((rid) => {
-            const r = REGIONS[rid];
-            const on = activeRegions.includes(rid);
-            return (
-              <button
-                key={rid}
-                onClick={() => onRegionToggle(rid)}
-                className={`${pill} ${on ? "text-white" : "text-stone-500 bg-white dark:bg-stone-800"}`}
-                style={{
-                  backgroundColor: on ? r.color : undefined,
-                  borderColor: on ? r.color : "#d6d3d1",
-                }}
-              >
-                {r.shortName}
-              </button>
-            );
-          })}
-
-          {/* Filter toggle */}
+        {favoriteCount > 0 && (
           <button
-            onClick={() => setFiltersOpen(!filtersOpen)}
-            className={`${pill} ml-auto ${
-              activeCount > 0
-                ? "bg-stone-800 border-stone-800 text-white"
-                : "bg-white dark:bg-stone-800 border-stone-300 text-stone-500"
-            }`}
+            onClick={() => onFiltersChange({ ...filters, favorites: !filters.favorites })}
+            aria-pressed={filters.favorites}
+            className={chip(filters.favorites)}
           >
-            {activeCount > 0 ? `Teknik (${activeCount})` : "Teknik ▾"}
+            <HeartIcon className="w-3.5 h-3.5" filled />
+            Favoriter ({favoriteCount})
           </button>
-        </div>
-      </div>
+        )}
+        <button
+          onClick={() => onFiltersChange({ ...filters, accessible: !filters.accessible })}
+          aria-pressed={filters.accessible}
+          className={chip(filters.accessible)}
+        >
+          <AccessibleIcon className="w-3.5 h-3.5" />
+          Tillgängligt
+        </button>
+        <button
+          onClick={() => onFiltersChange({ ...filters, bus: !filters.bus })}
+          aria-pressed={filters.bus}
+          className={chip(filters.bus)}
+        >
+          <BusIcon className="w-3.5 h-3.5" />
+          Tar emot bussar
+        </button>
 
-      {/* Expandable technique filter */}
-      {filtersOpen && (
-        <div className="bg-white/95 dark:bg-stone-900/95 backdrop-blur-sm border-b border-stone-200 dark:border-stone-700 px-2 py-1.5 md:px-4">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <button
-              onClick={() => { onClearFilters(); setFiltersOpen(false); }}
-              className={`${pill} ${
-                activeCount === 0
-                  ? "bg-stone-800 border-stone-800 text-white"
-                  : "bg-white dark:bg-stone-800 border-stone-300 text-stone-500"
-              }`}
+        {SITE.showTechnique && techniques.length > 0 && (
+          <label className="shrink-0">
+            <span className="sr-only">Teknik</span>
+            <select
+              value={filters.technique}
+              onChange={(e) => onFiltersChange({ ...filters, technique: e.target.value })}
+              className={`${chip(Boolean(filters.technique))} appearance-none pr-3`}
             >
-              Alla
-            </button>
-            {techniques.map((t) => {
-              const on = activeFilters.includes(t as TechniqueFilter);
-              return (
-                <button
-                  key={t}
-                  onClick={() => onFilterToggle(t as TechniqueFilter)}
-                  className={`${pill} ${
-                    on
-                      ? "bg-stone-800 border-stone-800 text-white"
-                      : "bg-white dark:bg-stone-800 border-stone-300 text-stone-500"
-                  }`}
-                >
+              <option value="">Alla tekniker</option>
+              {techniques.map((t) => (
+                <option key={t} value={t}>
                   {t}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
     </div>
   );
 }

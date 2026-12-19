@@ -1,59 +1,60 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 
-const STORAGE_KEY = "konstrundan-favorites";
+const KEY = "konstrundan-oskg-favoriter";
+const EMPTY: readonly number[] = [];
 
-export function useFavorites() {
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
-  const [loaded, setLoaded] = useState(false);
+let cache: readonly number[] | null = null;
+const listeners = new Set<() => void>();
 
-  // Load from localStorage on mount
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const ids = JSON.parse(stored) as string[];
-        setFavorites(new Set(ids));
-      }
-    } catch {
-      // Ignore parse errors
+function read(): readonly number[] {
+  if (cache) return cache;
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    cache = Array.isArray(raw) ? raw.filter((n) => typeof n === "number") : EMPTY;
+  } catch {
+    cache = EMPTY;
+  }
+  return cache;
+}
+
+function write(next: readonly number[]) {
+  cache = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // Privat läge eller fullt lagringsutrymme: favoriterna gäller då bara tills sidan stängs.
+  }
+  listeners.forEach((l) => l());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === KEY) {
+      cache = null;
+      listener();
     }
-    setLoaded(true);
-  }, []);
-
-  // Save to localStorage on change
-  useEffect(() => {
-    if (loaded) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));
-    }
-  }, [favorites, loaded]);
-
-  const toggleFavorite = useCallback((regionId: string, artistId: number) => {
-    const key = `${regionId}-${artistId}`;
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) {
-        next.delete(key);
-      } else {
-        next.add(key);
-      }
-      return next;
-    });
-  }, []);
-
-  const isFavorite = useCallback(
-    (regionId: string, artistId: number) => {
-      return favorites.has(`${regionId}-${artistId}`);
-    },
-    [favorites]
-  );
-
-  return {
-    favorites,
-    favoriteCount: favorites.size,
-    toggleFavorite,
-    isFavorite,
-    loaded,
   };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+/** Favoriter sparas i besökarens webbläsare, per konstnärsnummer. */
+export function useFavorites() {
+  const ids = useSyncExternalStore(subscribe, read, () => EMPTY);
+  const set = useMemo(() => new Set(ids), [ids]);
+
+  const toggleFavorite = useCallback((id: number) => {
+    const current = read();
+    write(current.includes(id) ? current.filter((n) => n !== id) : [...current, id]);
+  }, []);
+
+  const isFavorite = useCallback((id: number) => set.has(id), [set]);
+
+  return { favoriteIds: ids, favoriteCount: ids.length, toggleFavorite, isFavorite };
 }

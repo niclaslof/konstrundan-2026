@@ -1,0 +1,66 @@
+# Konstrundan – ÖSKG:s digitala karta
+
+Karta över konstnärerna i Östra Skånes Konstnärsgrupps Konstrunda. Den här grenen (`oskg-2027`) är
+2027 års version: bara ÖSKG:s konstnärer, ÖSKG:s profil, 26 mars–4 april 2027.
+
+Den äldre versionen med hela Skåne ligger kvar på grenen `dev` och på konstrundan-2026.vercel.app.
+
+## Köra lokalt
+
+```
+npm install
+cp .env.example .env.local   # fyll i värdena
+npm run dev
+```
+
+## Miljövariabler (Vercel → Settings → Environment Variables)
+
+| Variabel | Vad den gör |
+|---|---|
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Google Maps-nyckeln. Utan den visas listan och konstnärssidorna men ingen karta. |
+| `SITE_ACCESS_CODE` | Koden för förhandsvisning. |
+| `SITE_PUBLIC` | `true` öppnar sajten för alla och släpper in sökmotorer. Sätts på släppdagen. |
+| `SITE_URL` | Sajtens adress när den fått egen domän, t.ex. `https://karta.oskg.se`. |
+
+Så länge `SITE_PUBLIC` inte är `true` är allt stängt bakom koden, även bilderna. Saknas både
+`SITE_PUBLIC` och `SITE_ACCESS_CODE` släpps ingen in. Spärren håller allmänheten och sökmotorer ute;
+den är inget skydd för hemligheter.
+
+## Uppdatera konstnärerna
+
+All data kommer från ÖSKG:s Excel-lista och bildmapp:
+
+```
+pip install openpyxl pillow pillow-heif
+python scripts/import_oskg_2027.py <konstnarlista.xlsx> <bildmapp>
+```
+
+Skriptet skriver `src/data/artists.ts` och `public/images/artists/`. Ändra inte de filerna för hand.
+
+- **Rättelser** (felstavningar, ort som saknas, Instagram-konton) läggs i `data/oskg-2027/overrides.json`.
+- **Koordinater** för nya eller flyttade adresser läggs i samma fil under `coords`. Finns ingen där
+  används 2026 års koordinat från `data/oskg-2027/base-2026.json`.
+- **Bilder** paras ihop med konstnären via filnamnet. Stämmer inte namnet anges filen under `image`.
+- Skriptet varnar för konstnärer utan bild, bilder utan konstnär och Instagram-fält som inte är kontonamn.
+
+## Det som byts varje år
+
+`src/lib/site.ts`: årtal, datum, vilken Konstrunda i ordningen, sponsor.
+
+Där finns också två val:
+
+- `showTechnique` – teknik finns i datan men är avstängd tills den är komplett och godkänd av ÖSKG.
+  `true` slår på teknikraden och teknikfiltret.
+- `pinStyle` – `"plate"` (boll med nummerskylt) eller `"ring"` (boll med numret i mitten).
+
+## Släppa kartan
+
+1. Sätt `SITE_PUBLIC=true` och `SITE_URL` i Vercel och bygg om.
+2. Lägg till domänen (karta.oskg.se) på projektet i Vercel och DNS-raden hos ÖSKG:s domänleverantör.
+3. Lägg till domänen bland tillåtna adresser för Maps-nyckeln i Google Cloud.
+4. Sätt dygnsgränsen för kartvisningar i Google Cloud enligt det kostnadstak som avtalats med ÖSKG.
+
+## Statistik
+
+Vercel Analytics räknar besök och enheter. Varje gång en konstnär öppnas på kartan skickas händelsen
+`konstnar_visad` med nummer och namn, som underlag till sammanställningen efter Konstrundan.

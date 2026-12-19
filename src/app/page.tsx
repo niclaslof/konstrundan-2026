@@ -1,128 +1,116 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { track } from "@vercel/analytics";
 import Header from "@/components/Header";
-import SearchBar from "@/components/SearchBar";
+import SearchBar, { type Filters } from "@/components/SearchBar";
 import MapComponent from "@/components/Map";
 import ArtistPanel from "@/components/ArtistPanel";
 import ArtistList from "@/components/ArtistList";
 import RoutePlanner from "@/components/RoutePlanner";
-import { allArtists } from "@/data/artists";
-import { Artist, RegionId, TechniqueFilter, techniques } from "@/lib/types";
+import InfoSheet from "@/components/InfoSheet";
+import { HeartIcon, ListIcon } from "@/components/Icons";
+import { artists } from "@/data/artists";
+import type { Artist } from "@/lib/types";
+import { SITE } from "@/lib/site";
 import { useFavorites } from "@/lib/useFavorites";
 import { useDarkMode } from "@/lib/useDarkMode";
 
-const availableRegions = [
-  ...new Set(allArtists.map((a) => a.regionId)),
-] as RegionId[];
+const artistCount = artists.filter((a) => !a.isHall).length;
+
+const techniques = [
+  ...new Set(artists.flatMap((a) => (a.isHall ? [] : (a.technique ?? "").split(",").map((t) => t.trim())))),
+]
+  .filter(Boolean)
+  .map((t) => t[0].toUpperCase() + t.slice(1))
+  .sort((a, b) => a.localeCompare(b, "sv"));
+
+function fold(s: string) {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
 export default function Home() {
   const [query, setQuery] = useState("");
-  const [activeFilters, setActiveFilters] = useState<TechniqueFilter[]>([]);
-  const [activeRegions, setActiveRegions] =
-    useState<RegionId[]>(availableRegions);
+  const [filters, setFilters] = useState<Filters>({ accessible: false, bus: false, favorites: false, technique: "" });
   const [selectedArtist, setSelectedArtist] = useState<Artist | null>(null);
   const [listOpen, setListOpen] = useState(false);
-  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [routeOpen, setRouteOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
 
-  const { favorites, favoriteCount, toggleFavorite, isFavorite } =
-    useFavorites();
+  const { favoriteIds, favoriteCount, toggleFavorite, isFavorite } = useFavorites();
   const { isDark, toggle: toggleDark } = useDarkMode();
 
-  const handleRegionToggle = (regionId: RegionId) => {
-    setActiveRegions((prev) => {
-      if (prev.includes(regionId)) {
-        if (prev.length === 1) return prev;
-        return prev.filter((r) => r !== regionId);
-      }
-      return [...prev, regionId];
-    });
-  };
+  const selectArtist = useCallback((artist: Artist) => {
+    setSelectedArtist(artist);
+    // Underlag till sammanställningen efter Konstrundan: vilka konstnärer som visas mest.
+    track("konstnar_visad", { nr: artist.id, namn: artist.name });
+  }, []);
+
+  const closePanel = useCallback(() => setSelectedArtist(null), []);
+
+  const onlyFavorites = filters.favorites && favoriteCount > 0;
 
   const filtered = useMemo(() => {
-    const q = query.toLowerCase();
-    let result = allArtists.filter((a) => {
-      if (showFavoritesOnly && !isFavorite(a.regionId, a.id)) return false;
-
-      const matchesRegion = activeRegions.includes(a.regionId);
-      const matchesSearch =
-        !q ||
-        a.name.toLowerCase().includes(q) ||
-        a.technique.toLowerCase().includes(q) ||
-        a.address.toLowerCase().includes(q) ||
-        a.location.toLowerCase().includes(q);
-      const matchesFilter =
-        activeFilters.length === 0 ||
-        activeFilters.some((f) =>
-          a.technique.toLowerCase().includes(f.toLowerCase())
-        );
-
-      return matchesRegion && matchesSearch && matchesFilter;
+    const q = fold(query.trim());
+    const nr = /^\d+$/.test(q) ? Number(q) : null;
+    return artists.filter((a) => {
+      if (onlyFavorites && !favoriteIds.includes(a.id)) return false;
+      if (filters.accessible && !a.accessible) return false;
+      if (filters.bus && !a.bus) return false;
+      if (SITE.showTechnique && filters.technique && !fold(a.technique ?? "").includes(fold(filters.technique)))
+        return false;
+      if (!q) return true;
+      if (nr !== null) return a.id === nr;
+      return (
+        fold(a.name).includes(q) ||
+        fold(a.location).includes(q) ||
+        fold(a.address).includes(q) ||
+        (SITE.showTechnique && fold(a.technique ?? "").includes(q))
+      );
     });
+  }, [query, filters, onlyFavorites, favoriteIds]);
 
-    return result;
-  }, [query, activeFilters, activeRegions, showFavoritesOnly, isFavorite]);
+  const favoriteArtists = useMemo(() => artists.filter((a) => favoriteIds.includes(a.id)), [favoriteIds]);
 
-  const favoriteArtists = allArtists.filter((a) =>
-    isFavorite(a.regionId, a.id)
-  );
+  const bottomButton =
+    "pointer-events-auto inline-flex items-center gap-2 h-11 px-5 rounded-full text-sm font-semibold shadow-lg transition-opacity hover:opacity-90";
 
   return (
     <>
-      <Header
-        artistCount={filtered.length}
-        activeRegions={activeRegions}
-        favoriteCount={favoriteCount}
-        isDark={isDark}
-        onToggleDark={toggleDark}
-      />
+      <Header isDark={isDark} onToggleDark={toggleDark} onOpenInfo={() => setInfoOpen(true)} />
       <SearchBar
         query={query}
         onQueryChange={setQuery}
-        activeFilters={activeFilters}
-        onFilterToggle={(f: TechniqueFilter) => {
-          setActiveFilters((prev) =>
-            prev.includes(f) ? prev.filter((x) => x !== f) : [...prev, f]
-          );
-        }}
-        onClearFilters={() => setActiveFilters([])}
-        activeRegions={activeRegions}
-        onRegionToggle={handleRegionToggle}
-        availableRegions={availableRegions}
-        showFavoritesOnly={showFavoritesOnly}
-        onToggleFavorites={() => setShowFavoritesOnly(!showFavoritesOnly)}
+        filters={{ ...filters, favorites: onlyFavorites }}
+        onFiltersChange={setFilters}
         favoriteCount={favoriteCount}
+        techniques={techniques}
       />
 
       <MapComponent
         artists={filtered}
         selectedArtist={selectedArtist}
-        onSelectArtist={setSelectedArtist}
+        onSelectArtist={selectArtist}
         isFavorite={isFavorite}
-      />
-
-      <ArtistPanel
-        artist={selectedArtist}
-        onClose={() => setSelectedArtist(null)}
-        isFavorite={
-          selectedArtist
-            ? isFavorite(selectedArtist.regionId, selectedArtist.id)
-            : false
-        }
-        onToggleFavorite={() => {
-          if (selectedArtist)
-            toggleFavorite(selectedArtist.regionId, selectedArtist.id);
-        }}
       />
 
       <ArtistList
         artists={filtered}
         isOpen={listOpen}
         onClose={() => setListOpen(false)}
-        onSelect={setSelectedArtist}
+        onSelect={selectArtist}
         isFavorite={isFavorite}
         onToggleFavorite={toggleFavorite}
+      />
+
+      <ArtistPanel
+        artist={selectedArtist}
+        onClose={closePanel}
+        isFavorite={selectedArtist ? isFavorite(selectedArtist.id) : false}
+        onToggleFavorite={() => selectedArtist && toggleFavorite(selectedArtist.id)}
       />
 
       <RoutePlanner
@@ -131,24 +119,25 @@ export default function Home() {
         onClose={() => setRouteOpen(false)}
         onSelectArtist={(a) => {
           setRouteOpen(false);
-          setSelectedArtist(a);
+          selectArtist(a);
         }}
       />
 
-      {/* Bottom bar – clean, minimal */}
-      <div className="fixed bottom-4 left-3 right-3 z-50 flex gap-2 justify-center pointer-events-none">
-        <button
-          onClick={() => setListOpen(!listOpen)}
-          className="pointer-events-auto px-4 py-2 rounded-full bg-ink/90 backdrop-blur-sm text-paper text-xs font-medium shadow-lg hover:bg-ink transition-colors cursor-pointer"
-        >
+      <InfoSheet open={infoOpen} onClose={() => setInfoOpen(false)} count={artistCount} />
+
+      <div
+        className={`fixed bottom-5 left-16 right-3 z-30 gap-2 justify-center pointer-events-none ${
+          listOpen ? "hidden md:flex" : "flex"
+        }`}
+      >
+        <button onClick={() => setListOpen(!listOpen)} className={`${bottomButton} bg-ink text-panel`}>
+          <ListIcon className="w-4 h-4" />
           Lista ({filtered.length})
         </button>
         {favoriteCount > 0 && (
-          <button
-            onClick={() => setRouteOpen(true)}
-            className="pointer-events-auto px-4 py-2 rounded-full bg-accent/90 backdrop-blur-sm text-paper text-xs font-medium shadow-lg hover:bg-accent transition-colors cursor-pointer"
-          >
-            Planera rutt ♥ {favoriteCount}
+          <button onClick={() => setRouteOpen(true)} className={`${bottomButton} bg-oskg-red text-white`}>
+            <HeartIcon className="w-4 h-4" filled />
+            Min runda ({favoriteCount})
           </button>
         )}
       </div>

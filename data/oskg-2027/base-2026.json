@@ -1,0 +1,446 @@
+{
+ "1": {
+  "name": "Tjörnedala konsthall",
+  "technique": "SAMLINGSUTSTÄLLNING",
+  "lat": 55.598081,
+  "lng": 14.302788
+ },
+ "2": {
+  "name": "Jan-Bertil Andersson",
+  "technique": "MÅLERI, TECKNING, OBJEKT",
+  "lat": 55.507342,
+  "lng": 14.295749
+ },
+ "4": {
+  "name": "Elisabeth Ahlqvist",
+  "technique": "GLAS, SKULPTUR, INSTALLATION",
+  "lat": 55.434305,
+  "lng": 14.034787
+ },
+ "5": {
+  "name": "Åke Carlström",
+  "technique": "MÅLERI, SKULPTUR",
+  "lat": 55.800597,
+  "lng": 14.157504
+ },
+ "6": {
+  "name": "Thomas Alexanderson",
+  "technique": "KERAMIK",
+  "lat": 55.58,
+  "lng": 14.12
+ },
+ "7": {
+  "name": "Kit Alexi",
+  "technique": "MÅLERI, GRAFIK",
+  "lat": 55.72,
+  "lng": 14.0
+ },
+ "8": {
+  "name": "Bertil Arkrans",
+  "technique": "SKULPTUR, MÅLERI, INSTALLATION",
+  "lat": 55.543519,
+  "lng": 13.954539
+ },
+ "11": {
+  "name": "Karin Bengtsson",
+  "technique": "MÅLERI, GRAFIK",
+  "lat": 55.684469,
+  "lng": 14.225998
+ },
+ "12": {
+  "name": "Anna Agger",
+  "technique": "TRÄ, GLAS",
+  "lat": 55.473367,
+  "lng": 14.277169
+ },
+ "13": {
+  "name": "Håkan Berg",
+  "technique": "GRAFIK, MÅLERI, SKULPTUR",
+  "lat": 55.768229,
+  "lng": 14.150247
+ },
+ "16": {
+  "name": "Martin Klein",
+  "technique": "KOLLAGE, TECKNING, FOTOGRAFI",
+  "lat": 55.699741,
+  "lng": 14.051078
+ },
+ "17": {
+  "name": "Sara Klein",
+  "technique": "KOLLAGE, TEXTIL",
+  "lat": 55.699741,
+  "lng": 14.051078
+ },
+ "18": {
+  "name": "Elisabeth Palm",
+  "technique": "KERAMIK",
+  "lat": 55.47,
+  "lng": 14.177
+ },
+ "19": {
+  "name": "Maria Brusewitz",
+  "technique": "KERAMIK",
+  "lat": 56.03,
+  "lng": 14.155
+ },
+ "20": {
+  "name": "Maria Blombärg",
+  "technique": "TEXTIL",
+  "lat": 55.823757,
+  "lng": 14.194608
+ },
+ "21": {
+  "name": "Håkan Blomkvist",
+  "technique": "MÅLERI, BLANDTEKNIK",
+  "lat": 55.45,
+  "lng": 14.19
+ },
+ "23": {
+  "name": "Ralf Borselius",
+  "technique": "SKULPTUR, TECKNING",
+  "lat": 55.432,
+  "lng": 14.207
+ },
+ "25": {
+  "name": "Maria Börjesson",
+  "technique": "KERAMIK",
+  "lat": 56.045824,
+  "lng": 14.15377
+ },
+ "26": {
+  "name": "Iris van Hees",
+  "technique": "TEXTIL, BIVAX",
+  "lat": 55.667252,
+  "lng": 14.219271
+ },
+ "27": {
+  "name": "Jan Dahlgren",
+  "technique": "GRAFIK, MÅLERI, TECKNING",
+  "lat": 55.59,
+  "lng": 14.095
+ },
+ "28": {
+  "name": "Gabriella Dahlman",
+  "technique": "FOTOGRAFI",
+  "lat": 55.549702,
+  "lng": 14.115625
+ },
+ "29": {
+  "name": "Sven-Åke Ekberg",
+  "technique": "SKULPTUR",
+  "lat": 55.679983,
+  "lng": 14.22247
+ },
+ "32": {
+  "name": "Eddie Tjeno Ericsson",
+  "technique": "MÅLERI, GRAFIK, EMALJ",
+  "lat": 55.64,
+  "lng": 14.05
+ },
+ "33": {
+  "name": "Kerstin Eriksson",
+  "technique": "MÅLERI, BLANDTEKNIK",
+  "lat": 55.5,
+  "lng": 14.2
+ },
+ "39": {
+  "name": "Margareta Forslund",
+  "technique": "TEXTIL, GLAS, HOLOGRAFISKT DIGITALPRINT",
+  "lat": 55.72,
+  "lng": 14.1
+ },
+ "47": {
+  "name": "Elna-Karin Helgesson",
+  "technique": "KERAMIK",
+  "lat": 55.390363,
+  "lng": 14.083984
+ },
+ "49": {
+  "name": "Maria Hillfon",
+  "technique": "MÅLERI, GRAFIK, TEXTIL",
+  "lat": 55.684943,
+  "lng": 13.881078
+ },
+ "54": {
+  "name": "Eva Härstedt",
+  "technique": "MASKER",
+  "lat": 55.657594,
+  "lng": 14.138502
+ },
+ "58": {
+  "name": "Hasse Karlsson",
+  "technique": "AKVARELL",
+  "lat": 55.699964,
+  "lng": 14.204148
+ },
+ "59": {
+  "name": "Ia Karlsson",
+  "technique": "MÅLERI",
+  "lat": 55.699964,
+  "lng": 14.204148
+ },
+ "67": {
+  "name": "Jonas Larsen",
+  "technique": "SKULPTUR, TECKNING, GLAS",
+  "lat": 55.551299,
+  "lng": 14.119139
+ },
+ "71": {
+  "name": "Ann-Margret Malmqvist",
+  "technique": "GRAFIK, TECKNING, KOLLAGE",
+  "lat": 55.553503,
+  "lng": 14.169837
+ },
+ "78": {
+  "name": "Ann-Louise Månsson",
+  "technique": "TEXTIL, TOVNING",
+  "lat": 55.459324,
+  "lng": 14.101582
+ },
+ "80": {
+  "name": "Charlotte Elm Ravn",
+  "technique": "BLANDTEKNIK",
+  "lat": 55.50332,
+  "lng": 14.149912
+ },
+ "85": {
+  "name": "Lena Pettersson",
+  "technique": "BLANDTEKNIK",
+  "lat": 55.626304,
+  "lng": 14.083873
+ },
+ "90": {
+  "name": "Jonas Rooth",
+  "technique": "GLAS",
+  "lat": 55.76856,
+  "lng": 14.153327
+ },
+ "93": {
+  "name": "Fredrik Jensner",
+  "technique": "MÅLERI",
+  "lat": 55.724086,
+  "lng": 13.671027
+ },
+ "97": {
+  "name": "My Svennberg",
+  "technique": "MÅLERI, GRAFIK, EMALJ",
+  "lat": 55.615608,
+  "lng": 13.997167
+ },
+ "101": {
+  "name": "Lisa Tofft",
+  "technique": "SILVER, BILDER",
+  "lat": 55.661446,
+  "lng": 14.23217
+ },
+ "102": {
+  "name": "Eva Troedson",
+  "technique": "KERAMIK, RAKU",
+  "lat": 55.51,
+  "lng": 14.002
+ },
+ "103": {
+  "name": "Irene Trotzig",
+  "technique": "MÅLERI",
+  "lat": 55.777801,
+  "lng": 14.096413
+ },
+ "110": {
+  "name": "Gerd Zinnerström",
+  "technique": "KERAMIK",
+  "lat": 55.543471,
+  "lng": 14.041532
+ },
+ "116": {
+  "name": "Per-Olof Nilsson",
+  "technique": "MÅLERI, TECKNING, GRAFIK",
+  "lat": 55.417494,
+  "lng": 14.109792
+ },
+ "124": {
+  "name": "Pia Carlström",
+  "technique": "MÅLERI, SKULPTUR",
+  "lat": 55.800597,
+  "lng": 14.157504
+ },
+ "126": {
+  "name": "Annika Fajersson",
+  "technique": "MÅLERI, SILVERSMYCKEN, FOTO",
+  "lat": 55.77,
+  "lng": 14.158
+ },
+ "138": {
+  "name": "Karel Becvar",
+  "technique": "SKULPTUR, GLAS",
+  "lat": 55.441602,
+  "lng": 14.110897
+ },
+ "141": {
+  "name": "Clemens Ek",
+  "technique": "SKULPTUR, SILVER",
+  "lat": 55.54,
+  "lng": 14.168
+ },
+ "143": {
+  "name": "Karin Palola",
+  "technique": "MÅLERI",
+  "lat": 55.428475,
+  "lng": 14.150901
+ },
+ "147": {
+  "name": "Pernilla Persson Jahangiri",
+  "technique": "MÅLERI, TECKNING, SKULPTUR",
+  "lat": 55.638329,
+  "lng": 14.225649
+ },
+ "148": {
+  "name": "Teresa Rooth",
+  "technique": "MÅLERI",
+  "lat": 55.76856,
+  "lng": 14.153327
+ },
+ "149": {
+  "name": "Anna Rochegova Cederholm",
+  "technique": "MÅLERI, LITOGRAFI",
+  "lat": 55.771242,
+  "lng": 14.15106
+ },
+ "154": {
+  "name": "Niklas Alexanderson",
+  "technique": "MÅLERI, TECKNING, SKULPTUR, KERAMIK",
+  "lat": 55.65,
+  "lng": 14.143
+ },
+ "160": {
+  "name": "Robert Czysty",
+  "technique": "MÅLERI",
+  "lat": 55.725034,
+  "lng": 14.101628
+ },
+ "164": {
+  "name": "Kattarina Yxhufvud",
+  "technique": "TEXTIL, BILDVÄV",
+  "lat": 55.48,
+  "lng": 14.28
+ },
+ "166": {
+  "name": "Anja Richardt Krabbe",
+  "technique": "MÅLERI, AKVARELL",
+  "lat": 55.625813,
+  "lng": 13.898898
+ },
+ "167": {
+  "name": "Charlotte Adde",
+  "technique": "MÅLERI, SKULPTUR",
+  "lat": 55.52,
+  "lng": 14.25
+ },
+ "169": {
+  "name": "Robina Doxi",
+  "technique": "BLANDTEKNIK PÅ DUK",
+  "lat": 55.43,
+  "lng": 14.202
+ },
+ "171": {
+  "name": "Magnus Lönn",
+  "technique": "ASSEMBLAGE, GRAFIK, SKULPTUR",
+  "lat": 55.631051,
+  "lng": 14.256016
+ },
+ "173": {
+  "name": "Sarah Selander",
+  "technique": "MÅLERI",
+  "lat": 55.683681,
+  "lng": 14.15063
+ },
+ "174": {
+  "name": "Celestine Soumah Stuermer",
+  "technique": "SMYCKESFORMGIVNING",
+  "lat": 55.589047,
+  "lng": 14.3078
+ },
+ "176": {
+  "name": "Anna-Greta Lindstam",
+  "technique": "AKVARELL",
+  "lat": 55.457593,
+  "lng": 14.049385
+ },
+ "178": {
+  "name": "Echi Åberg",
+  "technique": "MÅLERI",
+  "lat": 55.558101,
+  "lng": 14.347756
+ },
+ "179": {
+  "name": "Hélène Modigh",
+  "technique": "AKVARELL, GOUACHE",
+  "lat": 55.571506,
+  "lng": 14.311068
+ },
+ "180": {
+  "name": "Ingalill Nyström",
+  "technique": "MÅLERI, KERAMIK",
+  "lat": 55.679914,
+  "lng": 14.232485
+ },
+ "183": {
+  "name": "Maria Daubenbüchel",
+  "technique": "KERAMIK-SKULPTUR",
+  "lat": 55.64,
+  "lng": 14.13
+ },
+ "184": {
+  "name": "Peter Öhman",
+  "technique": "MÅLERI, KOLLAGE, TRÄ, PLÅT",
+  "lat": 55.643627,
+  "lng": 14.225316
+ },
+ "187": {
+  "name": "Alexander Lervik",
+  "technique": "GLAS, STÅL, TRÄ, ALUMINIUM",
+  "lat": 55.57018,
+  "lng": 14.294558
+ },
+ "188": {
+  "name": "Anki Blomqvist",
+  "technique": "MÅLERI, TEXTIL",
+  "lat": 55.49,
+  "lng": 14.18
+ },
+ "189": {
+  "name": "Carl-Gustav Eriksson",
+  "technique": "KERAMIK",
+  "lat": 55.725,
+  "lng": 14.092
+ },
+ "190": {
+  "name": "Hans Jonsson",
+  "technique": "FOTOGRAFI, VÅTPLÅTSFOTOGRAFI",
+  "lat": 55.559323,
+  "lng": 13.889718
+ },
+ "191": {
+  "name": "Lukas Carpelan",
+  "technique": "MÖBEL, TRÄ, METALL, TEXTIL, SCAGLIOLA",
+  "lat": 55.685808,
+  "lng": 14.154279
+ },
+ "192": {
+  "name": "Pamela Nilsdotter",
+  "technique": "GRAFIK, FOTO, BLANDTEKNIK",
+  "lat": 55.434858,
+  "lng": 14.033511
+ },
+ "193": {
+  "name": "Sonya Hukaylo",
+  "technique": "MÅLERI, BLANDTEKNIK",
+  "lat": 55.696969,
+  "lng": 14.210961
+ },
+ "194": {
+  "name": "Torun Börtz",
+  "technique": "FOTOGRAFI",
+  "lat": 55.547963,
+  "lng": 14.186508
+ }
+}

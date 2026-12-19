@@ -1,0 +1,302 @@
+{
+  "_comment": "Rättelser och kompletteringar till ÖSKG:s Excel-lista 2027. Excel-filen gäller i övrigt. Nycklarna är konstnärsnummer.",
+  "name": {
+    "93": "Fredrik Jensner",
+    "147": "Pernilla Persson Jahangiri",
+    "183": "Maria Daubenbüchel"
+  },
+  "email": {
+    "93": "fredrik.jensner@gmail.com"
+  },
+  "instagram": {
+    "19": null,
+    "65": null,
+    "150": null,
+    "191": "lukascarpelan"
+  },
+  "website": {
+    "1": "oskg.se"
+  },
+  "location": {
+    "1": "Baskemölla",
+    "6": "Onslunda",
+    "27": "S:t Olof",
+    "39": "Vik",
+    "47": "Kåseberga",
+    "54": "Almdala",
+    "65": "Skillinge",
+    "78": "Örum",
+    "85": "Onslunda",
+    "110": "Kverrestad",
+    "126": "Maglehem",
+    "150": "Onslunda",
+    "152": "Listarum",
+    "183": "S:t Olof",
+    "187": "Gladsax"
+  },
+  "coords": {
+    "6": [
+      55.6351356,
+      14.0586708,
+      "osm-hus"
+    ],
+    "7": [
+      55.7082441,
+      13.9623376,
+      "google"
+    ],
+    "8": [
+      55.5644198,
+      13.9578586,
+      "google"
+    ],
+    "18": [
+      55.5919902,
+      14.3128744,
+      "osm-hus"
+    ],
+    "19": [
+      56.0122445,
+      14.1005213,
+      "google"
+    ],
+    "21": [
+      55.459352,
+      14.1842059,
+      "google"
+    ],
+    "23": [
+      55.4965008,
+      14.2031853,
+      "google"
+    ],
+    "27": "=85",
+    "28": [
+      55.5010418,
+      14.1559755,
+      "google"
+    ],
+    "32": [
+      55.6155912,
+      13.9971468,
+      "osm-hus"
+    ],
+    "33": [
+      55.6656572,
+      14.2193615,
+      "osm-hus"
+    ],
+    "39": [
+      55.619091,
+      14.2769069,
+      "osm-hus"
+    ],
+    "50": [
+      56.0351433,
+      14.1667,
+      "google"
+    ],
+    "65": [
+      55.4730798,
+      14.27949,
+      "google"
+    ],
+    "67": "=28",
+    "80": [
+      55.6310506,
+      14.2560157,
+      "google"
+    ],
+    "102": [
+      55.4807902,
+      14.0633051,
+      "google"
+    ],
+    "124": [
+      55.8007139,
+      14.1571833,
+      "google"
+    ],
+    "126": [
+      55.7819914,
+      14.1592604,
+      "google"
+    ],
+    "128": [
+      55.6945366,
+      14.0374433,
+      "google"
+    ],
+    "139": [
+      55.5312702,
+      13.8996383,
+      "google"
+    ],
+    "141": [
+      55.6337736,
+      14.2262894,
+      "osm-hus"
+    ],
+    "150": "=6",
+    "152": [
+      55.5778729,
+      14.1455506,
+      "google"
+    ],
+    "154": [
+      55.6939759,
+      14.1421382,
+      "google"
+    ],
+    "155": [
+      55.7080007,
+      14.1522498,
+      "google"
+    ],
+    "157": [
+      55.5896698,
+      14.3178778,
+      "google"
+    ],
+    "164": [
+      55.4740008,
+      14.270676,
+      "google"
+    ],
+    "167": [
+      55.5614844,
+      14.2856068,
+      "google"
+    ],
+    "169": [
+      55.4986134,
+      14.2031079,
+      "google"
+    ],
+    "171": [
+      55.7501983,
+      14.0686404,
+      "google"
+    ],
+    "173": "=155",
+    "183": [
+      55.6278935,
+      14.1542742,
+      "google"
+    ],
+    "188": [
+      55.5569736,
+      14.3515594,
+      "google"
+    ],
+    "189": [
+      55.7320351,
+      14.0546093,
+      "google-by"
+    ],
+    "195": [
+      55.8999081,
+      14.0738023,
+      "google"
+    ]
+  },
+  "approx": [
+    189
+  ],
+  "technique": {
+    "65": "Blandteknik, bild på form, ristningar på ägg, emalj",
+    "128": "Skulptur, teckning, fotografi, assemblage",
+    "139": "Foto",
+    "152": "Keramik",
+    "155": "Installation, assemblage",
+    "195": "Installation"
+  },
+  "image": {
+    "149": "Anna Rochegova.jpeg",
+    "157": "Elan Jolom.jpeg"
+  },
+  "oskgSlug": {
+    "2": "jan-bertil-andersson",
+    "4": "elisabeth-ahlqvist",
+    "5": "ake-carlstrom",
+    "6": "thomas-alexanderson",
+    "7": "kit-alexi",
+    "8": "bertil-arkrans",
+    "11": "karin-bengtsson",
+    "12": "anna-agger",
+    "13": "hakan-berg",
+    "16": "martin-klein",
+    "17": "sara-klein",
+    "18": "elisabeth-palm",
+    "19": "maria-brusewitz",
+    "20": "maria-blombarg",
+    "21": "hakan-blomkvist",
+    "23": "ralf-borselius",
+    "25": "maria-borjesson",
+    "26": "iris-van-hees",
+    "27": "jan-dahlgren",
+    "28": "gabriella-dahlman",
+    "29": "sven-ake-ekberg",
+    "32": "eddie-tjeno-ericsson",
+    "33": "kerstin-eriksson",
+    "39": "margareta-forslund",
+    "47": "elna-karin-helgesson",
+    "49": "maria-hillfon",
+    "50": "jan-erik-holst",
+    "54": "eva-harstedt",
+    "58": "hasse-karlsson",
+    "59": "ia-karlsson",
+    "65": "maria-lancing",
+    "67": "jonas-larsen",
+    "71": "ann-margret-malmqist",
+    "78": "ann-louise-mansson",
+    "80": "charlotte-elm-ravn",
+    "85": "lena-pettersson",
+    "90": "jonas-rooth",
+    "93": "fredrik-jensner",
+    "97": "my-svennberg",
+    "101": "lisa-tofft",
+    "102": "eva-troedson",
+    "103": "irene-trotzig",
+    "110": "gerd-zinnerstrom",
+    "116": "per-olof-nilsson",
+    "124": "pia-carlstrom",
+    "126": "annika-fajersson",
+    "128": "gert-germeraad",
+    "138": "karel-becvar",
+    "139": "lina-karna-kippel",
+    "141": "clemens-ek",
+    "143": "karin-palola",
+    "147": "pernilla-persson-jahangiri",
+    "148": "teresa-rooth",
+    "149": "anna-rochegova",
+    "150": "lena-viredius",
+    "152": "gunilla-maria-akesson",
+    "154": "niklas-alexanderson",
+    "155": "elin-kristine-johansson",
+    "157": "elna-melusine-jolom",
+    "160": "robert-czysty",
+    "164": "kattarina-yxhufvud",
+    "166": "anja-richardt-krabbe",
+    "167": "charlotte-adde",
+    "169": "robina-doxi",
+    "171": "magnus-lonn",
+    "173": "sarah-selander",
+    "174": "celestine-soumah-stuermer",
+    "176": "anna-greta-lindstam",
+    "178": "echi-aberg",
+    "179": "helene-modigh",
+    "180": "ingalill-nystrom",
+    "183": "maria-daubenbuchel",
+    "184": "6257-2",
+    "187": "alexander-lervik",
+    "188": "anki-blomqvist",
+    "189": "carl-gustav-eriksson",
+    "190": "hans-jonsson",
+    "191": "lukas-carpelan",
+    "192": "pamela-nilsdotter",
+    "193": "sonya-hukaylo",
+    "194": "torun-bortz",
+    "195": "katarina-elvira-gudrunsdotter"
+  }
+}

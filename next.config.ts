@@ -1,13 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Optimize images
-  images: {
-    formats: ["image/webp"],
-    deviceSizes: [420, 640, 768],
-    imageSizes: [300],
-  },
-  // Reduce bundle size
+  // Bilderna är redan nedskalade av scripts/import_oskg_2027.py och serveras som de är.
+  images: { unoptimized: true },
   experimental: {
     optimizePackageImports: ["@vis.gl/react-google-maps"],
   },

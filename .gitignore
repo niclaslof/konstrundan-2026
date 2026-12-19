@@ -50,3 +50,6 @@ scripts/geocoded_results.json
 next-env.d.ts
 
 .vercel
+
+# mall för miljövariabler ska med
+!.env.example
