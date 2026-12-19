@@ -54,9 +54,9 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/elisabeth-ahlqvist/",
     image: {
       w: 960,
-      h: 720,
-      tint: "#74615e",
-      blur: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJZACdAB9sxme9vExKVy9LXIAA/n5R9hHi20V7Ko7YfTjuGN49PiXHkW3M2/F+TcXZp8C+3TvVHIrY9M4odz1PyNI8O/NaITtUQNmqmZPCtD7GD/EjU3ClpROZAwF4NarTrsfTUDRcwC8Ru0GlO3hWcSp6I8iT/Lu+rA44ndNs7tUl58ryrfm0BdhRrtKwaPQAAA=="
+      h: 679,
+      tint: "#71544b",
+      blur: "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoUAA4APt1apkyopSOiMAgBEBuJbACsAYxszrIJgyJdR5RTCzmrgAD+6ihdyOOfmeN4+4pKeRrzGfazqNQ/K4d7q7Ge5jDJN87z7ztX2rTfyg15MEoRK1K7w4ZyWt1pcEAj3TUf6VHl0ty0zxRMHktgeTi0W/s4BMtBymOkc9Erj0SsfAmbGGNYOLNLWF0bbZKitklsaIVDQOVgjwxEoVDpAAA="
     }
   },
   {
@@ -196,10 +196,10 @@ export const artists: Artist[] = [
     technique: "Grafik, måleri, skulptur",
     oskgUrl: "https://oskg.se/hakan-berg/",
     image: {
-      w: 727,
+      w: 730,
       h: 960,
-      tint: "#cccfda",
-      blur: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQAwCdASoPABQAPt1cp0yopSOiMAgBEBuJYwCw7CHfBraHEAD+9M5GHtpXEhWW2KoVU72XU5iRKNlNINLP58q8vr9v37xvz9D89ucLg6vwQQhZYAA="
+      tint: "#878fa8",
+      blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoPABQAPt1cp0yopSOiMAgBEBuJZACdACG8bVoC74EnXlgAAP7Ycgf3yfqERVKFV/I+rX0zNr2FyD2sl3uweBOzTXm5nU3LebpIecsj0ab/fJbUqQt7hh3dp/+C0OxvE/CWXlBOdfhDnrKAAAA="
     }
   },
   {
@@ -215,10 +215,10 @@ export const artists: Artist[] = [
     technique: "Kollage, teckning, fotografi",
     oskgUrl: "https://oskg.se/martin-klein/",
     image: {
-      w: 679,
+      w: 673,
       h: 960,
-      tint: "#897167",
-      blur: "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBACdASoOABQAPt1apkyopSOiMAgBEBuJQBOmUAS2Qt7yd5jtVLrEU5GUAAD0bGsACTrTxxHAzXqWurPQTdwrZuiDUT/hmqflyuYaG3qoJOlrW1T9gAJNqLJYiDg4HsgylSUT/W8w8z2ldoYO2MxLpQzsS8LL/03Guniv9zCoM1+KsSgzhjolJQEN6vXsrLCj80nVVpuACAqKaLVPLds7JwAAAA=="
+      tint: "#82695f",
+      blur: "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBACdASoOABQAPt1apkyopSOiMAgBEBuJQBOmUAS3Yt4wjUFl+LnTDKIAAP1Ojqyq28Ev4enYI/AxDqkrQ4F7kdpnHiaLF/WV4ePdwRuy1PImzJqUYF4hYcaQmAmkgD7qOWmu0r4OjKatTQuy57qw3fcS8Mo2Z5f8D/ccqjMrs1mqzM1ys5B838NnRfEX9/Td6SHHDhDYW/ExvmykuS/GTmvEOVeYAAA="
     }
   },
   {
@@ -298,9 +298,9 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/maria-blombarg/",
     image: {
       w: 960,
-      h: 722,
-      tint: "#958c7e",
-      blur: "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAA8APt1apkyopSOiMAgBEBuJYwAANUqk+Le+jIilRADh1sttYnWRcujKI94JrIAa6JcrnSPmfkR2kyWnfVBI7J6jqggMFTu+eSvFNV05FSmYlwQTNH4zUPmwoxeAExjxplqAAAA="
+      h: 708,
+      tint: "#968d80",
+      blur: "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwAwCdASoUAA8APt1apkyopSOiMAgBEBuJYwC/OAvaH1YWWOAA+Nbg32z5m53As5TmAXyh3/BFxaOnxrTsfnIW/s1zdJbfSyn5YRWuaGiocbYfRwUMMeFvWPLqVoGOT9KMSS3xAjjfEB9UJt19QAAA"
     }
   },
   {
@@ -459,9 +459,9 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/eddie-tjeno-ericsson/",
     image: {
       w: 960,
-      h: 856,
-      tint: "#9f8676",
-      blur: "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoUABIAPt1mq1EopSOiqAgBEBuJZACdM1julBvr9gKTV0T/+HTmKNVd7xqz/jAA+3JLZTLergUF64RzPHkmT/uX9+nuX2miBTdEZJQt9NI+O/Xh1915ah8DYcmzX3BIbwkJq/lGWFq7bwr4nrO1t6ooxCp9GXY4yoxMW7JxS4GLKTRsaYO+HZtf89z/msfJ5u0TyiZlfeHr9mKhsOjl+Xn8WMF8vFhHCIgR1eAIxjaAAA=="
+      h: 843,
+      tint: "#ab8a75",
+      blur: "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBQCdASoUABIAPt1mq1CopSOiqAgBEBuJZAC7L8IT+gN8zAeqck8pD3tva7fqeuJ0QosAAPvxr1dml56uPBz4UftKYH62rghUHhuiC3WBuzQ5q2c1TZnu3vKDJ79a+tmDph5e0N7yzqGLhox9k5bKmuJxIy3pdc06pzfmUKsLcpKsY0JfXUFaTK4Xij2zt3iYczOLUSgoZ2IKuphtyLuVg1nUYiwGBaYp3aH0hTRQAAAA"
     }
   },
   {
@@ -559,9 +559,9 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/jan-erik-holst/",
     image: {
       w: 960,
-      h: 720,
+      h: 698,
       tint: "#877560",
-      blur: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUAA8APt1apkyopSOiMAgBEBuJZgCdMoADf35BxvLSoEFqGOAA/CAPZWCiEkmVyLv+7qGoxH1hdtu/PpqsTp99Fa7oPiYHiqZVeLKcG0na8Cu3m+w3411B5ZPlkwkMQeiSzUXmueQu8iwyddzynFRQcxJlYfCFaEZ247poAAA="
+      blur: "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBACdASoUAA8APt1apkyopSOiMAgBEBuJZgCdMoADf4Z0yQfj8d3lyqKgcAD8IA9lYKISSZXIwtCS9qg2zhtBkpnysrWrjAPKMNfVS3Je/27b1FSt6KQteDz+LQPYY11B6FhxshCNj4nn72yAZHEhSxywx2S5Q1qKDxC+J7HhOISAWA4IDUCyIAA="
     }
   },
   {
@@ -906,10 +906,10 @@ export const artists: Artist[] = [
     technique: "Måleri, teckning, grafik",
     oskgUrl: "https://oskg.se/per-olof-nilsson/",
     image: {
-      w: 457,
-      h: 640,
-      tint: "#bbbcbc",
-      blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoOABQAPt1apkyopSOiMAgBEBuJaQAAUWQoPvoyN7AAAP7wi11xjtMhbmQ2//XeVmf3o92+N1lktpOefgwfrRfqlCszuxiem3Dqq3/r+mE9/3bM2lvp7MKRzMGATgAAAAA=",
+      w: 440,
+      h: 617,
+      tint: "#b5b7b6",
+      blur: "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoOABQAPt1cpkyopSOiMAgBEBuJaQATwAGMLopi8GxopAAA/vCl2b8YdxRmCUYg2pEm4jdKqWofshFhvzJx55sRoqRO8AuV+Kx/oLf2HO3LNlTt+d7fF0wmdPC/PUSXAe2CFgAA",
       small: true
     }
   },
@@ -1275,10 +1275,10 @@ export const artists: Artist[] = [
     technique: "Måleri, akvarell",
     oskgUrl: "https://oskg.se/anja-richardt-krabbe/",
     image: {
-      w: 720,
-      h: 960,
-      tint: "#a79d98",
-      blur: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoPABQAPt1apkyopSOiMAgBEBuJZgCsACHiDrLv3M1CsKVXMNSAAP5Zh2nZExd9/3v/18vbvibTYUpRcoc8s8KoA4vVQ3zB1ork00UwviKaHVQ1UQ5rKKNs+qC0vTcPmZ6+JUGcF/hXv0IY9G1rk4zO5BAAAA=="
+      w: 960,
+      h: 931,
+      tint: "#927c73",
+      blur: "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAAAwBgCdASoUABMAPt1mq1EopSOiqAgBEBuJbACdMoJYBtu5prK9T3REMezf/A8kieu95VFrz2owKcQAAMycXwLEH2df5nu7fwYkPJw2NiRC4BfesaqWjC44rXdXHjah6dn46+5OfH2FcZZZ65B5f/VmG/i6oqnYCYyUYYm83zbuuQRjkJeA+j1uFVCO5wEp9lBNC2dLsTcWrMwzJbVswWPwR9ukS1l76JhKTtV5iaFmnxv1Cv/iUpixn9xvz5/ZZOi2kHaUmjK5YHOmA7LCYA8yLIvWqifIx4d7t9Z/gHi4TORV25CIh08SROT+jhAA"
     }
   },
   {
@@ -1630,9 +1630,9 @@ export const artists: Artist[] = [
     oskgUrl: "https://oskg.se/pamela-nilsdotter/",
     image: {
       w: 960,
-      h: 960,
-      tint: "#b39e8e",
-      blur: "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoUABQAPt1mq1EopSOiqAgBEBuJZQCdMwnBqsSdSIxHAuk/X/ejkW1yOt8wAP2/K02PcTC8+JGxmrPkYvtYssNR/77wvkqpPWAUMJgeZYcS9OY05ELFforPt7V1h4fpEkk6Nj35WS3+kk/GXsPXriQYAAA="
+      h: 901,
+      tint: "#b8a292",
+      blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUABMAPt1ipk8opaMiKA1REBuJZQCsM1XBqhmObyVNBfZoMQBgRytKZGAAzjhXu86Su73uKKsDzFd5tzc+6TQLzbM+AMAefj0qGSjSGy37Qc4J2IuYz4g7ICu1K7LMC+Eby6520WAv6lKcAAA="
     }
   },
   {

@@ -20,12 +20,13 @@ export async function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
   url.pathname = "/kod";
   url.search = "";
-  if (pathname !== "/") url.searchParams.set("till", pathname + search);
+  // Följer med till kodsidan, så att en delad länk (/?nr=101, /?runda=…) öppnas rätt efter inloggning.
+  if (pathname !== "/" || search) url.searchParams.set("till", pathname + search);
   return hidden(NextResponse.redirect(url));
 }
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|_vercel|brand/|favicon-64\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|manifest\\.json|robots\\.txt).*)",
+    "/((?!_next/static|_next/image|_vercel|brand/|favicon-64\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|manifest\\.json|robots\\.txt|sw\\.js).*)",
   ],
 };

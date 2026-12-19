@@ -7,7 +7,8 @@ import { distanceKm, formatDistance } from "@/lib/geo";
 import { artistImage } from "@/lib/site";
 import { ArtistFacts, ArtistHeading, DirectionsButton } from "./ArtistDetails";
 import ArtistPicture from "./ArtistPicture";
-import { Ball, CloseIcon, HeartIcon, ShareIcon } from "./Icons";
+import { useLang } from "@/lib/i18n";
+import { Ball, CheckIcon, CloseIcon, HeartIcon, ShareIcon } from "./Icons";
 
 interface ArtistPanelProps {
   artist: Artist | null;
@@ -17,6 +18,8 @@ interface ArtistPanelProps {
   onClose: () => void;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  isVisited: boolean;
+  onToggleVisited: () => void;
 }
 
 /** Så långt måste panelen dras nedåt för att stängas. */
@@ -26,7 +29,17 @@ const CLOSE_AFTER = 110;
  * Konstnärens verk och uppgifter. Kartan ligger kvar bredvid (ovanför på mobilen)
  * och går att använda, så att man kan gå från nål till nål utan att stänga panelen.
  */
-export default function ArtistPanel({ artist, all, onSelect, onClose, isFavorite, onToggleFavorite }: ArtistPanelProps) {
+export default function ArtistPanel({
+  artist,
+  all,
+  onSelect,
+  onClose,
+  isFavorite,
+  onToggleFavorite,
+  isVisited,
+  onToggleVisited,
+}: ArtistPanelProps) {
+  const { t, lang } = useLang();
   const [copied, setCopied] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -138,7 +151,7 @@ export default function ArtistPanel({ artist, all, onSelect, onClose, isFavorite
           />
           <button
             onClick={onClose}
-            aria-label="Stäng"
+            aria-label={t.close}
             className="absolute top-3 right-3 w-11 h-11 rounded-full flex items-center justify-center bg-panel text-ink shadow-[0_1px_6px_rgb(0_0_0/0.25)] hover:bg-chip transition-colors"
           >
             <CloseIcon className="w-5 h-5" />
@@ -147,9 +160,21 @@ export default function ArtistPanel({ artist, all, onSelect, onClose, isFavorite
 
         <div className="px-5 pt-5 pb-6">
           <ArtistHeading artist={artist} />
+          {!artist.isHall && (
+            <button
+              onClick={onToggleVisited}
+              aria-pressed={isVisited}
+              className={`mt-4 inline-flex items-center gap-2 h-10 pl-3 pr-4 rounded-lg border text-sm font-semibold transition-colors ${
+                isVisited ? "bg-ink text-panel border-ink" : "border-line hover:border-ink"
+              }`}
+            >
+              <CheckIcon className="w-4 h-4" />
+              {isVisited ? t.visited : t.markVisited}
+            </button>
+          )}
           <ArtistFacts artist={artist} />
 
-          <h3 className="mt-7 mb-1 font-bold">I närheten</h3>
+          <h3 className="mt-7 mb-1 font-bold">{t.nearby}</h3>
           <ul>
             {nearby.map(({ artist: other, km }) => (
               <li key={other.id} className="border-b border-line last:border-b-0">
@@ -174,16 +199,14 @@ export default function ArtistPanel({ artist, all, onSelect, onClose, isFavorite
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold leading-snug truncate">{other.name}</span>
-                    <span className="block text-sm text-muted truncate">
-                      Nr {other.id}, {other.location}
-                    </span>
+                    <span className="block text-sm text-muted truncate">{t.nr(other.id, other.location)}</span>
                   </span>
-                  <span className="shrink-0 text-sm text-muted tabular-nums">{formatDistance(km)}</span>
+                  <span className="shrink-0 text-sm text-muted tabular-nums">{formatDistance(km, lang, t.samePlace)}</span>
                 </button>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[0.8125rem] text-muted">Avstånden är fågelvägen.</p>
+          <p className="mt-2 text-[0.8125rem] text-muted">{t.asCrowFlies}</p>
         </div>
       </div>
 
@@ -191,16 +214,16 @@ export default function ArtistPanel({ artist, all, onSelect, onClose, isFavorite
         <DirectionsButton artist={artist} className="flex-1 min-w-0" />
         <button onClick={onToggleFavorite} aria-pressed={isFavorite} className={`${secondary} px-4`}>
           <HeartIcon className={`w-[1.125rem] h-[1.125rem] ${isFavorite ? "text-oskg-red" : ""}`} filled={isFavorite} />
-          {isFavorite ? "Sparad" : "Spara"}
+          {isFavorite ? t.saved : t.save}
         </button>
-        <button onClick={share} aria-label="Dela" title="Dela" className={`${secondary} w-12 relative`}>
+        <button onClick={share} aria-label={t.share} title={t.share} className={`${secondary} w-12 relative`}>
           <ShareIcon className="w-[1.125rem] h-[1.125rem]" />
           {copied && (
             <span
               role="status"
               className="fade-in absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md bg-ink text-panel text-xs font-medium px-2.5 py-1.5"
             >
-              Länken är kopierad
+              {t.linkCopied}
             </span>
           )}
         </button>

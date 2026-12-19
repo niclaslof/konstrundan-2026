@@ -2,90 +2,37 @@
 
 import { useState } from "react";
 import type { Artist } from "@/lib/types";
-import { CloseIcon, PinIcon, RouteIcon } from "./Icons";
+import { distanceKm, formatDistance, shortestOrder } from "@/lib/geo";
+import { useLang } from "@/lib/i18n";
+import { CloseIcon, PinIcon, RouteIcon, ShareIcon } from "./Icons";
 
 interface RoutePlannerProps {
-  favorites: Artist[];
+  /** Favoriterna i den ordning rundan körs. */
+  route: Artist[];
   isOpen: boolean;
   onClose: () => void;
   onSelectArtist: (artist: Artist) => void;
-}
-
-function optimizeRoute(artists: Artist[], startLat?: number, startLng?: number): Artist[] {
-  if (artists.length <= 1) return artists;
-
-  const remaining = [...artists];
-  const route: Artist[] = [];
-
-  // If we have a start position, find nearest to that first
-  if (startLat !== undefined && startLng !== undefined) {
-    let nearestIdx = 0;
-    let nearestDist = Infinity;
-    remaining.forEach((a, i) => {
-      const dist = Math.sqrt(Math.pow(a.lat - startLat, 2) + Math.pow(a.lng - startLng, 2));
-      if (dist < nearestDist) {
-        nearestDist = dist;
-        nearestIdx = i;
-      }
-    });
-    route.push(remaining.splice(nearestIdx, 1)[0]);
-  } else {
-    route.push(remaining.shift()!);
-  }
-
-  // Nearest-neighbor for rest
-  while (remaining.length > 0) {
-    const last = route[route.length - 1];
-    let nearestIdx = 0;
-    let nearestDist = Infinity;
-    remaining.forEach((a, i) => {
-      const dist = Math.sqrt(Math.pow(a.lat - last.lat, 2) + Math.pow(a.lng - last.lng, 2));
-      if (dist < nearestDist) {
-        nearestDist = dist;
-        nearestIdx = i;
-      }
-    });
-    route.push(remaining.splice(nearestIdx, 1)[0]);
-  }
-
-  return route;
-}
-
-function calcDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const R = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLng = ((lng2 - lng1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLng / 2) *
-      Math.sin(dLng / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-function totalRouteDistance(route: Artist[]): number {
-  let total = 0;
-  for (let i = 0; i < route.length - 1; i++) {
-    total += calcDistance(route[i].lat, route[i].lng, route[i + 1].lat, route[i + 1].lng);
-  }
-  return total;
+  /** Ny ordning på rundan, som konstnärsnummer. */
+  onReorder: (ids: number[]) => void;
+  onShowOnMap: () => void;
 }
 
 export default function RoutePlanner({
-  favorites,
+  route,
   isOpen,
   onClose,
   onSelectArtist,
+  onReorder,
+  onShowOnMap,
 }: RoutePlannerProps) {
-  // Den sorterade ordningen gäller bara så länge urvalet av favoriter är detsamma.
-  const favKey = favorites.map((a) => a.id).join(",");
-  const [optimized, setOptimized] = useState<{ key: string; route: Artist[] } | null>(null);
+  const { t, lang } = useLang();
   const [userPos, setUserPos] = useState<{ lat: number; lng: number } | null>(null);
   const [gettingPos, setGettingPos] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const route = optimized?.key === favKey ? optimized.route : favorites;
-  const distance = route.length > 1 ? totalRouteDistance(route) : 0;
+  const legs = route.map((stop, i) => (i === 0 ? 0 : distanceKm(route[i - 1], stop)));
+  const distance = legs.reduce((sum, km) => sum + km, 0);
+  // Grov uppskattning: fågelvägen i 50 km/h.
   const driveTime = Math.round((distance / 50) * 60);
 
   const handleGetPosition = () => {
@@ -98,10 +45,6 @@ export default function RoutePlanner({
       () => setGettingPos(false),
       { enableHighAccuracy: true, timeout: 10000 }
     );
-  };
-
-  const handleOptimize = () => {
-    setOptimized({ key: favKey, route: optimizeRoute(favorites, userPos?.lat, userPos?.lng) });
   };
 
   const handleOpenGoogleMaps = () => {
@@ -123,39 +66,58 @@ export default function RoutePlanner({
     window.open(url, "_blank");
   };
 
-  if (!isOpen || favorites.length === 0) return null;
+  // Länken bär bara konstnärsnumren. Mottagaren får frågan om de ska läggas till bland favoriterna.
+  const handleShare = async () => {
+    const url = `${window.location.origin}/?runda=${route.map((a) => a.id).join(",")}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: t.shareRoundTitle, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Besökaren avbröt delningen.
+    }
+  };
+
+  if (!isOpen || route.length === 0) return null;
+
+  const secondary =
+    "h-12 rounded-lg border border-line text-[0.9375rem] font-semibold hover:border-ink transition-colors inline-flex items-center justify-center gap-2";
 
   return (
     <>
       <div className="fade-in fixed inset-0 bg-black/40 z-[70]" onClick={onClose} />
 
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] max-w-[95vw] max-h-[85vh] bg-panel rounded-xl shadow-[0_20px_60px_rgb(0_0_0/0.35)] z-[71] overflow-hidden flex flex-col">
-        {/* Header */}
+      <div
+        role="dialog"
+        aria-label={t.planRound}
+        className="fade-in fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] max-w-[95vw] max-h-[88vh] bg-panel rounded-xl shadow-[0_20px_60px_rgb(0_0_0/0.35)] z-[71] overflow-hidden flex flex-col"
+      >
         <div className="px-5 py-4 flex items-center justify-between shrink-0 border-b border-line">
           <div>
-            <h2 className="text-[1.375rem] leading-tight font-bold tracking-[-0.01em]">Planera din runda</h2>
-            <p className="text-sm text-muted mt-0.5">
-              {favorites.length} {favorites.length === 1 ? "favorit" : "favoriter"}
-            </p>
+            <h2 className="text-[1.375rem] leading-tight font-bold tracking-[-0.01em]">{t.planRound}</h2>
+            <p className="text-sm text-muted mt-0.5">{t.favoriteCount(route.length)}</p>
           </div>
           <button
             onClick={onClose}
-            aria-label="Stäng"
+            aria-label={t.close}
             className="w-11 h-11 -mr-3 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-chip"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Start position */}
         <div className="px-5 py-3 border-b border-line shrink-0">
           {userPos ? (
             <div className="flex items-center gap-3 text-sm">
               <span className="inline-flex items-center gap-1.5">
-                <PinIcon className="w-4 h-4" /> Rutten börjar där du är
+                <PinIcon className="w-4 h-4" /> {t.startsHere}
               </span>
               <button onClick={() => setUserPos(null)} className="link text-sm text-muted hover:text-ink">
-                Ta bort
+                {t.remove}
               </button>
             </div>
           ) : (
@@ -165,79 +127,94 @@ export default function RoutePlanner({
               className="inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-line text-sm font-medium hover:border-ink transition-colors disabled:opacity-50"
             >
               <PinIcon className="w-4 h-4" />
-              {gettingPos ? "Hämtar din position…" : "Börja där jag är"}
+              {gettingPos ? t.gettingPosition : t.startWhereIAm}
             </button>
           )}
         </div>
 
-        {/* Stats */}
         {route.length > 1 && (
           <div className="flex gap-6 px-5 py-3 bg-chip border-b border-line shrink-0">
             <div>
               <div className="text-lg font-bold leading-tight tabular-nums">{route.length}</div>
-              <div className="text-[0.8125rem] text-muted">Stopp</div>
+              <div className="text-[0.8125rem] text-muted">{t.stops}</div>
             </div>
             <div>
-              <div className="text-lg font-bold leading-tight tabular-nums">ca {distance.toFixed(0)} km</div>
-              <div className="text-[0.8125rem] text-muted">Fågelvägen</div>
+              <div className="text-lg font-bold leading-tight tabular-nums">{t.approxKm(distance.toFixed(0))}</div>
+              <div className="text-[0.8125rem] text-muted">{t.crowFlies}</div>
             </div>
             <div>
-              <div className="text-lg font-bold leading-tight tabular-nums">ca {driveTime} min</div>
-              <div className="text-[0.8125rem] text-muted">Körtid</div>
+              <div className="text-lg font-bold leading-tight tabular-nums">{t.approxMin(driveTime)}</div>
+              <div className="text-[0.8125rem] text-muted">{t.driveTime}</div>
             </div>
           </div>
         )}
 
-        {/* Route list */}
-        <div className="overflow-y-auto flex-1 px-2 py-2">
+        <ol className="overflow-y-auto flex-1 px-2 py-2">
           {route.map((artist, i) => (
-            <div
-              key={artist.id}
-              onClick={() => onSelectArtist(artist)}
-              className="flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer hover:bg-chip transition-colors"
-            >
-              <div className="flex flex-col items-center shrink-0">
-                <span className="w-7 h-7 rounded-full bg-ink text-panel flex items-center justify-center text-[0.8125rem] font-bold tabular-nums">
-                  {i + 1}
+            <li key={artist.id}>
+              <button
+                onClick={() => onSelectArtist(artist)}
+                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left hover:bg-chip transition-colors"
+              >
+                <span className="flex flex-col items-center shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-ink text-panel flex items-center justify-center text-[0.8125rem] font-bold tabular-nums">
+                    {i + 1}
+                  </span>
+                  {i < route.length - 1 && <span className="w-0.5 h-4 bg-line mt-1" />}
                 </span>
-                {i < route.length - 1 && <div className="w-0.5 h-4 bg-line mt-1" />}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="font-semibold truncate">{artist.name}</div>
-                <div className="text-sm text-muted truncate">
-                  Nr {artist.id}, {artist.location}
-                </div>
-              </div>
-              {i > 0 && (
-                <div className="ml-auto text-sm text-muted shrink-0 tabular-nums">
-                  {calcDistance(route[i - 1].lat, route[i - 1].lng, artist.lat, artist.lng).toFixed(1)} km
-                </div>
-              )}
-            </div>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold truncate">{artist.name}</span>
+                  <span className="block text-sm text-muted truncate">{t.nr(artist.id, artist.location)}</span>
+                </span>
+                {i > 0 && (
+                  <span className="ml-auto text-sm text-muted shrink-0 tabular-nums">
+                    {formatDistance(legs[i], lang)}
+                  </span>
+                )}
+              </button>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* Actions */}
         <div className="px-5 py-4 border-t border-line flex flex-col gap-2 shrink-0">
           {route.length > 2 && (
             <button
-              onClick={handleOptimize}
-              className="w-full h-12 rounded-lg border border-line text-[0.9375rem] font-semibold hover:border-ink transition-colors"
+              onClick={() => onReorder(shortestOrder(route, userPos ?? undefined).map((a) => a.id))}
+              className={`${secondary} w-full`}
             >
-              Sortera i kortaste ordning
+              {t.sortShortest}
             </button>
           )}
+          <div className="flex gap-2">
+            {route.length > 1 && (
+              <button onClick={onShowOnMap} className={`${secondary} flex-1 min-w-0 px-2`}>
+                {t.showRoundOnMap}
+              </button>
+            )}
+            <button
+              onClick={handleShare}
+              title={t.shareRound}
+              className={`${secondary} relative ${route.length > 1 ? "px-4" : "flex-1"}`}
+            >
+              <ShareIcon className="w-4 h-4" />
+              {route.length > 1 ? <span className="sr-only">{t.shareRound}</span> : t.shareRound}
+              {copied && (
+                <span
+                  role="status"
+                  className="fade-in absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md bg-ink text-panel text-xs font-medium px-2.5 py-1.5"
+                >
+                  {t.linkCopied}
+                </span>
+              )}
+            </button>
+          </div>
           <button
             onClick={handleOpenGoogleMaps}
             className="w-full h-12 rounded-lg bg-ink text-panel text-[0.9375rem] font-semibold hover:opacity-85 transition-opacity inline-flex items-center justify-center gap-2"
           >
-            <RouteIcon className="w-4 h-4" /> Öppna rutten i Google Maps
+            <RouteIcon className="w-4 h-4" /> {t.openInGoogleMaps}
           </button>
-          {route.length > 10 && (
-            <p className="text-[0.8125rem] text-muted text-center">
-              Google Maps tar tio stopp åt gången, så länken innehåller de tio första.
-            </p>
-          )}
+          {route.length > 10 && <p className="text-[0.8125rem] text-muted text-center">{t.tenStops}</p>}
         </div>
       </div>
     </>

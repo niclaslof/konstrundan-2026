@@ -32,13 +32,21 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: { icon: "/favicon-64.png", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Konstrundan" },
-  openGraph: { title: `${SITE.title} – ${SITE.orgShort}`, description, locale: "sv_SE", type: "website" },
+  openGraph: {
+    title: `${SITE.title} – ${SITE.orgShort}`,
+    description,
+    locale: "sv_SE",
+    type: "website",
+    // Bilden görs av scripts/make_og.py. Konstnärssidorna har i stället konstnärens egen bild.
+    images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: `${SITE.title}, ${SITE.dates}` }],
+  },
+  twitter: { card: "summary_large_image" },
   // Inget ska hamna i sökmotorer förrän kartan släpps.
   robots: IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-// Sätter mörkt läge innan sidan ritas, så att den inte blinkar ljust först.
-const themeScript = `try{var s=localStorage.getItem("konstrundan-dark");if(s==="true"||(s===null&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+// Sätter mörkt läge och språk innan sidan ritas, så att den inte blinkar ljust först.
+const themeScript = `try{var s=localStorage.getItem("konstrundan-dark");if(s==="true"||(s===null&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");if(localStorage.getItem("konstrundan-sprak")==="en")document.documentElement.lang="en"}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

@@ -142,3 +142,9 @@ export const Ball = ({ size = 16, className }: { size?: number; className?: stri
     <path d="M12 0a12 12 0 0 1 0 24z" fill="#E30713" />
   </svg>
 );
+
+export const CheckIcon = ({ className }: P) => (
+  <svg {...base} strokeWidth={2.5} className={className}>
+    <path d="M4.5 12.5l5 5 10-11" />
+  </svg>
+);

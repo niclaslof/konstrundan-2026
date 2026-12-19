@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { APIProvider, Map as GoogleMap, useMap } from "@vis.gl/react-google-maps";
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 import type { Artist } from "@/lib/types";
+import { distanceKm } from "@/lib/geo";
+import { useT } from "@/lib/i18n";
 import { clusterIcon, pinIcon, type PinIcon } from "@/lib/pin";
 import { artistImage } from "@/lib/site";
+import { CloseIcon } from "./Icons";
 
 interface MapProps {
   /** Alla konstnärer. Nålarna skapas en gång, av dem. */
@@ -17,7 +20,30 @@ interface MapProps {
   /** Klick på kartan, utanför nålarna. */
   onBackgroundClick: () => void;
   isFavorite: (id: number) => boolean;
+  isVisited: (id: number) => boolean;
+  /** Rundan som ska ritas som en linje, i ordning. null: ingen linje. */
+  route: Artist[] | null;
+  onHideRoute: () => void;
+  onOpenList: () => void;
   isDark: boolean;
+}
+
+function subscribeOnline(listener: () => void) {
+  window.addEventListener("online", listener);
+  window.addEventListener("offline", listener);
+  return () => {
+    window.removeEventListener("online", listener);
+    window.removeEventListener("offline", listener);
+  };
+}
+
+/** Om webbläsaren har uppkoppling just nu. */
+function useOnline() {
+  return useSyncExternalStore(
+    subscribeOnline,
+    () => navigator.onLine,
+    () => true
+  );
 }
 
 function toGoogleIcon(pin: PinIcon): google.maps.Icon {
@@ -29,6 +55,13 @@ function toGoogleIcon(pin: PinIcon): google.maps.Icon {
 }
 
 const isWide = () => window.matchMedia("(min-width: 768px)").matches;
+const hasMouse = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/**
+ * Första vyn visar konstnärerna inom den här radien från konsthallen. De få som ligger
+ * längre bort (mot Kristianstad och Sjöbo) syns när man zoomar ut, och finns i listan.
+ */
+const START_RADIUS_KM = 30;
 
 /** Hämtar konstnärens bild i förväg när pekaren är över nålen, så att panelen öppnas direkt. */
 const preloaded = new Set<number>();
@@ -38,33 +71,68 @@ function preloadImage(artist: Artist) {
   new window.Image().src = artistImage(artist.id);
 }
 
-function MarkerLayer({ all, artists, selectedArtist, onSelectArtist, onBackgroundClick, isFavorite }: MapProps) {
+function fitTo(map: google.maps.Map, points: { lat: number; lng: number }[]) {
+  const bounds = new google.maps.LatLngBounds();
+  points.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
+  map.fitBounds(
+    bounds,
+    isWide() ? { top: 48, right: 40, bottom: 88, left: 40 } : { top: 28, right: 14, bottom: 88, left: 14 }
+  );
+}
+
+function MarkerLayer({
+  all,
+  artists,
+  selectedArtist,
+  onSelectArtist,
+  onBackgroundClick,
+  isFavorite,
+  isVisited,
+  route,
+  isDark,
+}: MapProps) {
   const map = useMap();
+  const t = useT();
   const markersRef = useRef(new Map<number, google.maps.Marker>());
   const iconStateRef = useRef(new Map<number, string>());
   const clustererRef = useRef<MarkerClusterer | null>(null);
+  const lineRef = useRef<google.maps.Polyline | null>(null);
+  const clusterTitle = useRef(t.cluster);
+  const [hover, setHover] = useState<{ artist: Artist; x: number; y: number } | null>(null);
   const selectedId = selectedArtist?.id;
+
+  useEffect(() => {
+    clusterTitle.current = t.cluster;
+  }, [t]);
 
   // Nålarna skapas en gång. Sökning, filter, favoriter och markering ändrar bara det som behövs.
   useEffect(() => {
     if (!map) return;
     const markers = markersRef.current;
     const iconState = iconStateRef.current;
-    const bounds = new google.maps.LatLngBounds();
+    const hall = all.find((a) => a.isHall) ?? all[0];
 
     all.forEach((artist) => {
       const marker = new google.maps.Marker({
         position: { lat: artist.lat, lng: artist.lng },
-        title: artist.isHall ? artist.name : `${artist.id} ${artist.name}`,
         icon: toGoogleIcon(pinIcon(artist.id, { hall: artist.isHall })),
         zIndex: artist.isHall ? 500 : undefined,
         optimized: true,
       });
-      marker.addListener("click", () => onSelectArtist(artist));
-      marker.addListener("mouseover", () => preloadImage(artist));
+      marker.addListener("click", () => {
+        setHover(null);
+        onSelectArtist(artist);
+      });
+      // Med mus: visa namnet vid nålen och hämta bilden i förväg.
+      marker.addListener("mouseover", (e: google.maps.MapMouseEvent) => {
+        if (!hasMouse()) return;
+        preloadImage(artist);
+        const ev = e.domEvent;
+        if ("clientX" in ev) setHover({ artist, x: ev.clientX, y: ev.clientY });
+      });
+      marker.addListener("mouseout", () => setHover(null));
       markers.set(artist.id, marker);
       iconState.set(artist.id, "");
-      bounds.extend({ lat: artist.lat, lng: artist.lng });
     });
 
     const clusterer = new MarkerClusterer({
@@ -75,15 +143,17 @@ function MarkerLayer({ all, artists, selectedArtist, onSelectArtist, onBackgroun
           new google.maps.Marker({
             position,
             icon: toGoogleIcon(clusterIcon(count)),
-            title: `${count} konstnärer`,
+            title: clusterTitle.current(count),
             zIndex: Number(google.maps.Marker.MAX_ZINDEX) + count,
           }),
       },
     });
     clustererRef.current = clusterer;
 
-    // Första vyn: hela området med alla nålar.
-    map.fitBounds(bounds, { top: 40, right: 32, bottom: 84, left: 32 });
+    fitTo(
+      map,
+      all.filter((a) => distanceKm(hall, a) <= START_RADIUS_KM)
+    );
     const clickListener = map.addListener("click", onBackgroundClick);
 
     return () => {
@@ -119,13 +189,14 @@ function MarkerLayer({ all, artists, selectedArtist, onSelectArtist, onBackgroun
       if (!marker) return;
       const selected = selectedId === artist.id;
       const favorite = isFavorite(artist.id);
-      const state = `${favorite ? "f" : ""}${selected ? "s" : ""}`;
+      const visited = isVisited(artist.id);
+      const state = `${favorite ? "f" : ""}${selected ? "s" : ""}${visited ? "v" : ""}`;
       if (iconStateRef.current.get(artist.id) === state) return;
       iconStateRef.current.set(artist.id, state);
-      marker.setIcon(toGoogleIcon(pinIcon(artist.id, { hall: artist.isHall, favorite, selected })));
+      marker.setIcon(toGoogleIcon(pinIcon(artist.id, { hall: artist.isHall, favorite, selected, visited })));
       marker.setZIndex(selected ? 1000 : artist.isHall ? 500 : undefined);
     });
-  }, [map, all, selectedId, isFavorite]);
+  }, [map, all, selectedId, isFavorite, isVisited]);
 
   // Flytta kartan till den valda nålen. På mobilen täcker panelen nedre delen av kartan,
   // så nålen läggs i remsan ovanför den.
@@ -154,11 +225,51 @@ function MarkerLayer({ all, artists, selectedArtist, onSelectArtist, onBackgroun
     map.panTo(target);
   }, [map, selectedArtist]);
 
-  return null;
+  // Rundan: en streckad linje mellan stoppen, i ordning. Den går fågelvägen, inte längs vägarna.
+  useEffect(() => {
+    if (!map || !route || route.length < 2) return;
+    const line = new google.maps.Polyline({
+      map,
+      path: route.map((a) => ({ lat: a.lat, lng: a.lng })),
+      strokeOpacity: 0,
+      clickable: false,
+      zIndex: 1,
+    });
+    lineRef.current = line;
+    fitTo(map, route);
+    return () => {
+      line.setMap(null);
+      lineRef.current = null;
+    };
+  }, [map, route]);
+
+  useEffect(() => {
+    lineRef.current?.setOptions({
+      icons: [
+        {
+          icon: { path: "M 0,-1 0,1", strokeOpacity: 0.9, strokeColor: isDark ? "#ffffff" : "#000000", scale: 3 },
+          offset: "0",
+          repeat: "13px",
+        },
+      ],
+    });
+  }, [map, route, isDark]);
+
+  if (!hover) return null;
+  return (
+    <div
+      className="fixed z-20 pointer-events-none -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md bg-ink text-panel text-sm font-semibold px-2.5 py-1.5 shadow-[0_2px_10px_rgb(0_0_0/0.3)]"
+      style={{ left: hover.x, top: hover.y - 22 }}
+    >
+      {hover.artist.name}
+      <span className="font-normal opacity-75">, {hover.artist.location}</span>
+    </div>
+  );
 }
 
 function UserLocationDot() {
   const map = useMap();
+  const t = useT();
   const markerRef = useRef<google.maps.Marker | null>(null);
   const posRef = useRef<{ lat: number; lng: number } | null>(null);
 
@@ -212,8 +323,8 @@ function UserLocationDot() {
     <button
       onClick={centerOnMe}
       className="fixed bottom-5 left-3 z-10 w-12 h-12 rounded-full bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.25)] flex items-center justify-center hover:bg-chip transition-colors"
-      aria-label="Visa var jag är"
-      title="Visa var jag är"
+      aria-label={t.myLocation}
+      title={t.myLocation}
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4285f4" strokeWidth="2.5" strokeLinecap="round">
         <circle cx="12" cy="12" r="3" fill="#4285f4" />
@@ -223,9 +334,12 @@ function UserLocationDot() {
   );
 }
 
-function MapTypeToggle() {
+/** Knapparna uppe till vänster: karta/satellit, och rundan när den visas. */
+function MapControls({ routeShown, onHideRoute }: { routeShown: boolean; onHideRoute: () => void }) {
   const map = useMap();
+  const t = useT();
   const [isSatellite, setIsSatellite] = useState(false);
+  const pill = "h-10 rounded-full bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.25)] text-sm font-semibold";
 
   const toggle = () => {
     if (!map) return;
@@ -234,12 +348,24 @@ function MapTypeToggle() {
   };
 
   return (
-    <button
-      onClick={toggle}
-      className="fixed top-[calc(var(--top)+12px)] left-3 z-10 h-10 px-4 rounded-full bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.25)] text-sm font-semibold hover:bg-chip transition-colors"
-    >
-      {isSatellite ? "Karta" : "Satellit"}
-    </button>
+    <div className="fixed top-[calc(var(--top)+12px)] left-3 z-10 flex gap-2">
+      <button onClick={toggle} className={`${pill} px-4 hover:bg-chip transition-colors`}>
+        {isSatellite ? t.roadmap : t.satellite}
+      </button>
+      {routeShown && (
+        <span className={`${pill} inline-flex items-center pl-4 pr-1`}>
+          {t.roundShown}
+          <button
+            onClick={onHideRoute}
+            aria-label={t.hide}
+            title={t.hide}
+            className="ml-1 w-8 h-8 rounded-full flex items-center justify-center hover:bg-chip"
+          >
+            <CloseIcon className="w-4 h-4" />
+          </button>
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -279,12 +405,16 @@ const DARK_MAP: google.maps.MapTypeStyle[] = [
 ];
 
 export default function MapComponent(props: MapProps) {
+  const t = useT();
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const online = useOnline();
   // På pekskärm zoomar man med fingrarna; knapparna behövs bara med mus.
   const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
   // På stora skärmar ligger konstnärspanelen bredvid kartan, inte ovanpå den.
   const frame = `fixed top-[var(--top)] left-0 bottom-0 right-0 ${props.selectedArtist ? "md:right-[var(--side)]" : ""}`;
+  const routeShown = Boolean(props.route && props.route.length > 1);
 
   if (!apiKey) {
     return (
@@ -303,14 +433,43 @@ export default function MapComponent(props: MapProps) {
   return (
     <>
       {!mapLoaded && (
-        <div className={`${frame} flex items-center justify-center bg-paper z-10`}>
-          <p className="text-sm text-muted">Hämtar kartan…</p>
+        <div className={`${frame} flex items-center justify-center bg-paper z-10 p-6`}>
+          {failed ? (
+            // Utan uppkoppling kan Google-kartan inte hämtas, men resten av sidan finns sparad.
+            <div className="text-center max-w-xs">
+              <p className="font-bold text-lg">{t.mapOffline}</p>
+              <p className="text-muted mt-1">{t.mapOfflineBody}</p>
+              <button
+                onClick={props.onOpenList}
+                className="mt-4 h-12 px-5 rounded-lg bg-ink text-panel text-[0.9375rem] font-semibold"
+              >
+                {t.openList}
+              </button>
+            </div>
+          ) : (
+            <p className="text-sm text-muted">{t.loadingMap}</p>
+          )}
         </div>
       )}
+      {/* Kartan är laddad men nätet saknas: nålarna finns kvar, kartbilden kanske inte. */}
+      {mapLoaded && !online && (
+        <p
+          role="status"
+          className="fixed z-10 top-[calc(var(--top)+64px)] left-3 right-3 md:right-auto md:max-w-sm rounded-lg bg-ink text-panel text-sm font-medium px-3.5 py-2.5 shadow-[0_2px_10px_rgb(0_0_0/0.3)]"
+        >
+          {t.offlineBanner}
+        </p>
+      )}
       <div className={`${frame} z-0`}>
-        <APIProvider apiKey={apiKey} language="sv" region="SE" onLoad={() => setMapLoaded(true)}>
+        <APIProvider
+          apiKey={apiKey}
+          language="sv"
+          region="SE"
+          onLoad={() => setMapLoaded(true)}
+          onError={() => setFailed(true)}
+        >
           <GoogleMap
-            defaultCenter={{ lat: 55.66, lng: 14.15 }}
+            defaultCenter={{ lat: 55.6, lng: 14.15 }}
             defaultZoom={10}
             gestureHandling="greedy"
             mapTypeControl={false}
@@ -325,7 +484,7 @@ export default function MapComponent(props: MapProps) {
           >
             <MarkerLayer {...props} />
             <UserLocationDot />
-            <MapTypeToggle />
+            <MapControls routeShown={routeShown} onHideRoute={props.onHideRoute} />
           </GoogleMap>
         </APIProvider>
       </div>

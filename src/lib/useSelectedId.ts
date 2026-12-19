@@ -26,6 +26,26 @@ function subscribe(listener: () => void) {
 
 const notify = () => window.dispatchEvent(new Event(EVENT));
 
+function readRound(): string | null {
+  return new URLSearchParams(window.location.search).get("runda");
+}
+
+/**
+ * En delad runda ligger i adressen som /?runda=2,17,101. Värdet läses som text
+ * och tolkas av den som använder det.
+ */
+export function useSharedRound() {
+  const raw = useSyncExternalStore(subscribe, readRound, () => null);
+  const dismiss = useCallback(() => {
+    const params = new URLSearchParams(window.location.search);
+    params.delete("runda");
+    const query = params.toString();
+    window.history.replaceState({ [FLAG]: Boolean(window.history.state?.[FLAG]) }, "", query ? `/?${query}` : "/");
+    notify();
+  }, []);
+  return { raw, dismiss };
+}
+
 export function useSelectedId() {
   const selectedId = useSyncExternalStore(subscribe, read, () => null);
 

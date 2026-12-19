@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import type { Artist } from "@/lib/types";
 import { artistImage } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 import { Ball, CloseIcon } from "./Icons";
 
 /**
@@ -27,13 +28,16 @@ export default function ArtistPicture({
   /** Bilden är det första besökaren ser: hämta den direkt. */
   eager?: boolean;
 }) {
+  const t = useT();
   const [zoomed, setZoomed] = useState(false);
+  // Utan uppkoppling finns kanske bara den lilla bilden sparad: visa den hellre än ingenting.
+  const [failedId, setFailedId] = useState<number | null>(null);
 
   if (!artist.image) {
     return (
       <div className={`art-wall ${FRAME[variant]} flex flex-col items-center justify-center gap-3`}>
         <Ball size={72} />
-        {artist.isHall && <p className="text-sm text-muted">Samlingsutställning</p>}
+        {artist.isHall && <p className="text-sm text-muted">{t.groupExhibition}</p>}
       </div>
     );
   }
@@ -45,14 +49,15 @@ export default function ArtistPicture({
         <button
           type="button"
           onClick={() => setZoomed(true)}
-          aria-label={`Visa verket av ${artist.name} i helskärm`}
+          aria-label={t.showFullScreen(artist.name)}
           className="absolute inset-0 flex items-center justify-center p-4 md:p-6 cursor-zoom-in"
         >
           <Image
             // Ny bild för varje konstnär, så att den förra aldrig ligger kvar medan nästa laddas.
             key={artist.id}
-            src={artistImage(artist.id)}
-            alt={`Verk av ${artist.name}`}
+            src={artistImage(artist.id, failedId === artist.id ? "t" : "m")}
+            onError={() => setFailedId(artist.id)}
+            alt={t.workBy(artist.name)}
             width={w}
             height={h}
             unoptimized
@@ -70,6 +75,7 @@ export default function ArtistPicture({
 }
 
 function Lightbox({ artist, onClose }: { artist: Artist; onClose: () => void }) {
+  const t = useT();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -87,14 +93,14 @@ function Lightbox({ artist, onClose }: { artist: Artist; onClose: () => void }) 
   return (
     <div
       role="dialog"
-      aria-label={`Verk av ${artist.name}`}
+      aria-label={t.workBy(artist.name)}
       onClick={onClose}
       className="fade-in fixed inset-0 z-[90] bg-black flex flex-col cursor-zoom-out"
     >
       <div className="flex-1 min-h-0 flex items-center justify-center p-3 md:p-8">
         <Image
           src={artistImage(artist.id, "l")}
-          alt={`Verk av ${artist.name}`}
+          alt={t.workBy(artist.name)}
           width={w}
           height={h}
           unoptimized
@@ -108,7 +114,7 @@ function Lightbox({ artist, onClose }: { artist: Artist; onClose: () => void }) 
       <button
         type="button"
         onClick={onClose}
-        aria-label="Stäng bilden"
+        aria-label={t.closeImage}
         className="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25"
       >
         <CloseIcon className="w-5 h-5" />

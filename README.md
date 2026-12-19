@@ -38,6 +38,10 @@ python scripts/import_oskg_2027.py <konstnarlista.xlsx> <bildmapp>
 Skriptet skriver `src/data/artists.ts` och `public/images/artists/`. Ändra inte de filerna för hand.
 
 - **Rättelser** (felstavningar, ort som saknas, Instagram-konton) läggs i `data/oskg-2027/overrides.json`.
+- **Beskärning av bilder** läggs också i `overrides.json`. `crop` är en fast ruta per nummer
+  (`[vänster, topp, höger, botten]` som andelar av bilden) och används för bilder som är avfotograferade
+  med kanter, bakgrund eller annat som inte hör till verket. `trim` tar bort vit kant runt verket.
+  Originalen i bildmappen rörs aldrig.
 - **Koordinater** för nya eller flyttade adresser läggs i samma fil under `coords`. Finns ingen där
   används 2026 års koordinat från `data/oskg-2027/base-2026.json`.
 - **Bilder** paras ihop med konstnären via filnamnet. Stämmer inte namnet anges filen under `image`.
@@ -62,8 +66,47 @@ Där finns också två val:
   `<nr>-l.webp` (helskärm). Alla verk visas i samma ram, hela och utan beskärning. Ramens höjd
   ställs i `src/components/ArtistPicture.tsx`.
 
+## Språk
+
+Alla texter i gränssnittet finns på svenska och engelska i `src/lib/i18n.ts`. Svenska är förvalt, och
+knappen "EN" i sidhuvudet byter. Valet sparas i besökarens webbläsare. Konstnärernas egna uppgifter
+översätts inte. En ny text läggs in på båda språken i den filen; TypeScript säger till om en saknas.
+
+## Besökarens egna val
+
+Favoriter ("Min runda"), besökta ateljéer, mörkt läge och språk sparas i besökarens webbläsare och
+ingen annanstans. Det finns inga konton och ingenting skickas till någon server.
+
+## Stöd för dålig täckning
+
+`public/sw.js` sparar sidan, skripten och konstnärernas småbilder i telefonen en stund efter första
+besöket. Sedan går listan och konstnärernas uppgifter att läsa utan uppkoppling. Google-kartan kräver
+alltid nät: saknas det visas ett meddelande med en knapp till listan.
+
+- Sidor hämtas alltid från nätet först, så ändringar syns direkt. Den sparade sidan används bara när
+  nätet saknas eller inte svarar inom några sekunder.
+- Töm det som sparats hos besökarna: byt `VERSION` överst i `public/sw.js`.
+- Stänga av helt: ersätt innehållet i `public/sw.js` med raderna nedan och ta bort `<OfflineSupport />`
+  i `src/app/page.tsx`. Filen måste ligga kvar ett tag så att besökarnas webbläsare hinner hämta den.
+
+  ```js
+  self.addEventListener("install", () => self.skipWaiting());
+  self.addEventListener("activate", async () => {
+    for (const name of await caches.keys()) await caches.delete(name);
+    await self.registration.unregister();
+  });
+  ```
+
+## Delningsbild
+
+`public/brand/og.png` är bilden som visas när länken till kartan klistras in i Facebook, sms eller
+mejl. Den görs om med `python scripts/make_og.py` efter ett bygge och hämtar titel, datum och antal
+från koden. Konstnärssidorna visar i stället konstnärens egen bild.
+
 ## Länkar
 
+- `/?runda=2,17,101` är en delad runda. Den som öppnar länken får frågan om konstnärerna ska läggas
+  till bland de egna favoriterna.
 - `/?nr=101` öppnar kartan med konstnär nr 101 vald. Adressen följer med när man klickar runt,
   så bakåtknappen stänger panelen.
 - `/artist/101` är konstnärens egen sida. Det är den som delas från panelen, eftersom den har

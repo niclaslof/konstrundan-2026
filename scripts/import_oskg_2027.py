@@ -15,7 +15,7 @@ import base64, io, json, os, re, sys, unicodedata, difflib
 from pathlib import Path
 
 import openpyxl
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageChops
 
 try:
     import pillow_heif
@@ -109,6 +109,25 @@ def find_image(nr, name, files):
     return best if score >= 0.72 else None
 
 
+def crop_image(im, nr):
+    """Beskär enligt overrides.json: "crop" är en fast ruta, "trim" tar bort vit kant."""
+    w, h = im.size
+    box = OVR.get("crop", {}).get(str(nr))
+    if box:
+        l, t, r, b = box
+        return im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+    margin = OVR.get("trim", {}).get(str(nr))
+    if margin is not None:
+        # Allt som inte är nästan vitt räknas som verket.
+        mask = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L")
+        bbox = mask.point(lambda v: 255 if v > 24 else 0).getbbox()
+        if bbox:
+            l, t, r, b = bbox
+            pad = round(margin * max(r - l, b - t))
+            return im.crop((max(0, l - pad), max(0, t - pad), min(w, r + pad), min(h, b + pad)))
+    return im
+
+
 def process_image(src, nr):
     im = Image.open(src)
     im.load()
@@ -120,6 +139,7 @@ def process_image(src, nr):
         im = bg
     elif im.mode != "RGB":
         im = im.convert("RGB")
+    im = crop_image(im, nr)
     # l: helskärmsvisning, m: konstnärspanelen, t: listan och den suddiga platshållaren
     for suffix, side, quality in (("-l", 1800, 80), ("", 960, 78), ("-t", 320, 72)):
         v = im.copy()

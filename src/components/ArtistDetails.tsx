@@ -1,21 +1,26 @@
+"use client";
+
 import type { ReactNode } from "react";
 import type { Artist } from "@/lib/types";
 import { directionsUrl, displayUrl, SITE, telHref } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 import { AccessibleIcon, BusIcon, RouteIcon } from "./Icons";
 
 /** Konstnärens nummer, samma som på nålen och på den tryckta Konstkartan. */
 export function NumberTag({ id, className = "" }: { id: number; className?: string }) {
+  const t = useT();
   return (
     <span
       className={`inline-flex items-center justify-center min-w-9 h-7 px-1.5 rounded-[3px] bg-oskg-yellow text-black text-[0.9375rem] font-bold leading-none tabular-nums ${className}`}
     >
-      <span className="sr-only">Nummer </span>
+      <span className="sr-only">{t.number} </span>
       {id}
     </span>
   );
 }
 
 export function ArtistHeading({ artist, as: Tag = "h2" }: { artist: Artist; as?: "h1" | "h2" }) {
+  const t = useT();
   return (
     <div>
       <p className="flex items-center gap-2.5 text-[0.9375rem] text-muted">
@@ -29,12 +34,12 @@ export function ArtistHeading({ artist, as: Tag = "h2" }: { artist: Artist; as?:
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {artist.accessible && (
             <li className="inline-flex items-center gap-1.5">
-              <AccessibleIcon className="w-4 h-4" /> Tillgängligt
+              <AccessibleIcon className="w-4 h-4" /> {t.accessible}
             </li>
           )}
           {artist.bus && (
             <li className="inline-flex items-center gap-1.5">
-              <BusIcon className="w-4 h-4" /> Tar emot bussar
+              <BusIcon className="w-4 h-4" /> {t.bus}
             </li>
           )}
         </ul>
@@ -54,40 +59,32 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 
 /** Adress och kontaktuppgifter, uppställda som på en verksskylt. */
 export function ArtistFacts({ artist }: { artist: Artist }) {
+  const t = useT();
   const firstName = artist.name.split(" ")[0];
   return (
     <>
-      {artist.isHall && (
-        <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
-          Samlingsutställning med ett verk av varje deltagande konstnär. Börja gärna här och åk sedan vidare ut till
-          ateljéerna.
-        </p>
-      )}
+      {artist.isHall && <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{t.hallIntro}</p>}
 
       <dl className="mt-5 border-b border-line">
-        <Fact label="Adress">
+        <Fact label={t.address}>
           {artist.address}
-          {artist.approx && (
-            <span className="block text-[0.8125rem] text-muted mt-0.5">
-              Nålen visar byn, följ skyltningen sista biten.
-            </span>
-          )}
+          {artist.approx && <span className="block text-[0.8125rem] text-muted mt-0.5">{t.approx}</span>}
         </Fact>
-        {SITE.showTechnique && artist.technique && <Fact label="Teknik">{artist.technique}</Fact>}
-        <Fact label="Telefon">
+        {SITE.showTechnique && artist.technique && <Fact label={t.technique}>{artist.technique}</Fact>}
+        <Fact label={t.phone}>
           <a href={telHref(artist.phone)} className="link tabular-nums">
             {artist.phone}
           </a>
         </Fact>
         {artist.email && (
-          <Fact label="E-post">
+          <Fact label={t.email}>
             <a href={`mailto:${artist.email}`} className="link">
               {artist.email}
             </a>
           </Fact>
         )}
         {artist.website && (
-          <Fact label="Webb">
+          <Fact label={t.web}>
             <a href={`https://${artist.website}`} target="_blank" rel="noopener noreferrer" className="link">
               {displayUrl(artist.website)}
             </a>
@@ -108,7 +105,7 @@ export function ArtistFacts({ artist }: { artist: Artist }) {
         {artist.oskgUrl && (
           <Fact label="ÖSKG">
             <a href={artist.oskgUrl} target="_blank" rel="noopener noreferrer" className="link">
-              Mer om {firstName} på oskg.se
+              {t.moreAtOskg(firstName)}
             </a>
           </Fact>
         )}
@@ -118,6 +115,7 @@ export function ArtistFacts({ artist }: { artist: Artist }) {
 }
 
 export function DirectionsButton({ artist, className = "" }: { artist: Artist; className?: string }) {
+  const t = useT();
   return (
     <a
       href={directionsUrl(artist.lat, artist.lng)}
@@ -125,7 +123,7 @@ export function DirectionsButton({ artist, className = "" }: { artist: Artist; c
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-ink text-panel text-[0.9375rem] font-semibold hover:opacity-85 transition-opacity ${className}`}
     >
-      <RouteIcon className="w-[1.125rem] h-[1.125rem]" /> Vägbeskrivning
+      <RouteIcon className="w-[1.125rem] h-[1.125rem]" /> {t.directions}
     </a>
   );
 }

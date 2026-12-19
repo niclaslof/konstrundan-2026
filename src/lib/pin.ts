@@ -13,6 +13,8 @@ interface PinState {
   favorite?: boolean;
   selected?: boolean;
   hall?: boolean;
+  /** Besökt: nålen tonas ned och får en bock. */
+  visited?: boolean;
 }
 
 const FONT = "system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
@@ -36,7 +38,9 @@ function platePin(label: string, s: PinState): PinIcon {
   const k = s.selected ? 1.22 : 1;
   const r = (s.hall ? 15 : 12) * k;
   const ow = s.selected ? 3 : 2;
-  const text = (s.favorite ? "♥ " : "") + label;
+  const text = (s.visited ? "✓ " : s.favorite ? "♥ " : "") + label;
+  // En besökt nål tonas ned, utom när den är vald.
+  const dim = s.visited && !s.selected ? 0.5 : 1;
   const fs = 10.5 * k;
   const pw = Math.max(18, text.length * fs * 0.62 + 10) * (k > 1 ? 1.02 : 1);
   const ph = 14 * k;
@@ -50,10 +54,11 @@ function platePin(label: string, s: PinState): PinIcon {
   const plateText = s.hall && !s.favorite ? BRAND.ink : "#fff";
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+    `<g opacity="${dim}">` +
     ball(cx, cy, r, s.selected ? BRAND.ink : "#fff", ow) +
     `<rect x="${cx - pw / 2}" y="${py}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${plateFill}" stroke="#fff" stroke-width="1.2"/>` +
     `<text x="${cx}" y="${py + ph / 2}" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-weight="700" font-size="${fs}" fill="${plateText}">${text}</text>` +
-    `</svg>`;
+    `</g></svg>`;
   return toIcon(svg, w, h, cx, cy);
 }
 
@@ -68,10 +73,11 @@ function ringPin(label: string, s: PinState): PinIcon {
   const fs = (label.length > 2 ? 9.5 : 11) * k;
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${w}" viewBox="0 0 ${w} ${w}">` +
+    `<g opacity="${s.visited && !s.selected ? 0.5 : 1}">` +
     ball(c, c, r, s.selected ? BRAND.ink : "#fff", ow) +
     `<circle cx="${c}" cy="${c}" r="${r * 0.66}" fill="${s.favorite ? BRAND.ink : "#fff"}"/>` +
     `<text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-weight="700" font-size="${fs}" fill="${s.favorite ? "#fff" : BRAND.ink}">${s.favorite ? "♥" : label}</text>` +
-    `</svg>`;
+    `</g></svg>`;
   return toIcon(svg, w, w, c, c);
 }
 
@@ -79,7 +85,7 @@ const pinCache = new Map<string, PinIcon>();
 
 /** Samma nål ritas bara en gång: bilden sparas per nummer och läge. */
 export function pinIcon(id: number, state: PinState = {}, style: "plate" | "ring" = SITE.pinStyle): PinIcon {
-  const key = `${style}:${id}:${state.hall ? "h" : ""}${state.favorite ? "f" : ""}${state.selected ? "s" : ""}`;
+  const key = `${style}:${id}:${state.hall ? "h" : ""}${state.favorite ? "f" : ""}${state.selected ? "s" : ""}${state.visited ? "v" : ""}`;
   let icon = pinCache.get(key);
   if (!icon) {
     icon = style === "ring" ? ringPin(String(id), state) : platePin(String(id), state);
