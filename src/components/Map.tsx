@@ -245,13 +245,13 @@ function MapTypeToggle() {
 
 /** Ljus karta: neutral grund, så att nålarna och vägarna är det som syns. */
 const LIGHT_MAP: google.maps.MapTypeStyle[] = [
-  { elementType: "geometry", stylers: [{ color: "#f1f1ee" }] },
+  { elementType: "geometry", stylers: [{ color: "#ecece8" }] },
   { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
   { elementType: "labels.text.fill", stylers: [{ color: "#55554f" }] },
   { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#1c1c1a" }] },
-  { featureType: "landscape.natural.landcover", elementType: "geometry", stylers: [{ color: "#e6ebdd" }] },
+  { featureType: "landscape.natural.landcover", elementType: "geometry", stylers: [{ color: "#e3e9d9" }] },
   { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#deded9" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#cfcfc8" }] },
   { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#fbf3bf" }] },
   { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#e2d78f" }] },
   { featureType: "water", elementType: "geometry", stylers: [{ color: "#bcd8e8" }] },
@@ -315,11 +315,12 @@ export default function MapComponent(props: MapProps) {
             gestureHandling="greedy"
             mapTypeControl={false}
             zoomControl={!touch}
+            cameraControl={false}
             streetViewControl={false}
             fullscreenControl={false}
             clickableIcons={false}
             className="w-full h-full"
-            backgroundColor={props.isDark ? "#1d1d1c" : "#f1f1ee"}
+            backgroundColor={props.isDark ? "#1d1d1c" : "#ecece8"}
             styles={props.isDark ? DARK_MAP : LIGHT_MAP}
           >
             <MarkerLayer {...props} />
