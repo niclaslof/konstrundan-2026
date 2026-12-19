@@ -71,6 +71,35 @@ function preloadImage(artist: Artist) {
   new window.Image().src = artistImage(artist.id);
 }
 
+/**
+ * Konstnärer som delar adress får nålarna lagda i en liten ring (ca 12 m) runt punkten.
+ * Annars ligger de exakt ovanpå varandra och bara den översta går att trycka på.
+ * Vägbeskrivningen använder alltid den riktiga koordinaten.
+ */
+function pinPositions(all: Artist[]) {
+  const groups = new Map<string, Artist[]>();
+  all.forEach((a) => {
+    const key = `${a.lat.toFixed(5)},${a.lng.toFixed(5)}`;
+    groups.set(key, [...(groups.get(key) ?? []), a]);
+  });
+  const positions = new Map<number, { lat: number; lng: number }>();
+  groups.forEach((group) => {
+    group.forEach((a, i) => {
+      if (group.length === 1) {
+        positions.set(a.id, { lat: a.lat, lng: a.lng });
+        return;
+      }
+      const angle = (2 * Math.PI * i) / group.length;
+      const r = 0.00011;
+      positions.set(a.id, {
+        lat: a.lat + r * Math.sin(angle),
+        lng: a.lng + (r * Math.cos(angle)) / Math.cos((a.lat * Math.PI) / 180),
+      });
+    });
+  });
+  return positions;
+}
+
 function fitTo(map: google.maps.Map, points: { lat: number; lng: number }[]) {
   const bounds = new google.maps.LatLngBounds();
   points.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
@@ -111,10 +140,11 @@ function MarkerLayer({
     const markers = markersRef.current;
     const iconState = iconStateRef.current;
     const hall = all.find((a) => a.isHall) ?? all[0];
+    const positions = pinPositions(all);
 
     all.forEach((artist) => {
       const marker = new google.maps.Marker({
-        position: { lat: artist.lat, lng: artist.lng },
+        position: positions.get(artist.id),
         icon: toGoogleIcon(pinIcon(artist.id, { hall: artist.isHall })),
         zIndex: artist.isHall ? 500 : undefined,
         optimized: true,
@@ -204,7 +234,8 @@ function MarkerLayer({
       if (iconStateRef.current.get(artist.id) === state) return;
       iconStateRef.current.set(artist.id, state);
       marker.setIcon(toGoogleIcon(pinIcon(artist.id, { hall: artist.isHall, favorite, selected, visited })));
-      marker.setZIndex(selected ? 1000 : artist.isHall ? 500 : undefined);
+      // Vald överst, sedan favoriter, sedan konsthallen.
+      marker.setZIndex(selected ? 1000 : favorite ? 700 : artist.isHall ? 500 : undefined);
     });
   }, [map, all, selectedId, isFavorite, isVisited]);
 
